@@ -44,18 +44,14 @@ EasyPrivacy is enabled.
 
 ## Remaining work
 
-- Add the account-wide Settings value and update state. Initialize the cadence
-  from the bundled file's installation time when there is no previous check.
-- Coordinate refreshes across Xaga instances through the existing
-  [account lock](../../xaga/docs/architecture/single_writer_account_lock.md#who-takes-it).
-  Follow the [crash consistency policy](../../xaga/docs/architecture/crash_consistency.md)
-  for the installed file and persisted metadata.
-- Verify that checks run only at launch. Cover the minimum interval, longer
-  settings, disabled state, a due check for an installed file with absent or
-  mismatched metadata, cadence after that check finds no newer revision,
-  recovery of a missing file with a recent saved timestamp,
-  successful replacement, unchanged and older revisions, and retry at the next
-  enabled launch after a failed request or write.
+- Land [Xaga PR #90](https://github.com/reedable/xaga/pull/90), then update
+  [Xaga PR #91](https://github.com/reedable/xaga/pull/91) against main and
+  complete review and merge.
+- Verify the launch check end to end on macOS with an isolated account. Make
+  the saved check due and observe a proxied fetch at launch. Confirm that
+  changing the interval or toggling EasyPrivacy in Settings does not trigger a
+  fetch. Force a request failure, then relaunch and verify the check retries
+  with the installed bytes and previous success timestamps preserved.
 
 ## References
 

@@ -32,15 +32,13 @@ libraries used by the same macOS user.
 
 ## Remaining work
 
-- Fetch and record the initial snapshot. Configure the app bundle to include
-  the file and its license notices.
-- Reuse the same installation operation at startup, when enabling in Settings,
-  and for missing-file recovery in the refresh story.
-- Verify that the bundled file matches the recorded SHA-256 and includes the
-  license notices. Verify that first launch and enabling in Settings install
-  matching bytes and record the installation time when the file is missing,
-  and that launch while disabled skips installation. Verify that reinstalling
-  Xaga and switching libraries both reuse the existing file and timestamp.
+- Complete review and merge [Xaga PR #90](https://github.com/reedable/xaga/pull/90).
+- In an isolated macOS account, launch the packaged app with no installed list
+  and verify that it installs the bundled bytes and writes revision and timestamp
+  metadata. Disable EasyPrivacy, remove the test account's installed list, and
+  relaunch. Verify that the file stays absent until enabling EasyPrivacy in
+  Settings. Reinstall the app and switch libraries, then compare the list hash
+  and timestamp to confirm they were preserved.
 
 ## References
 

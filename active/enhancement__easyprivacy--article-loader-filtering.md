@@ -31,15 +31,17 @@ requests during remote article loading on macOS.
 
 ## Remaining work
 
-- Use the existing WebKit image policy as the integration point for compiling
-  and attaching a separate EasyPrivacy content rule list. Reuse compiled rules
-  for the same revision.
-- Verify request arrival with EasyPrivacy on and off using the
-  [native loader verification harness](../../xaga/docs/architecture/security/fetching_remote_content.md#native-loader-lifecycle-verification).
-  Cover matching requests and redirects on each loader path, legitimate
-  same-host requests, upstream exceptions, the image policy, and article
-  capture. Verify that preparation failure prevents navigation, that
-  a refresh affects new loads, and that disabling skips rule installation.
+- Implement EasyPrivacy rule translation and document the supported syntax.
+  Determine which upstream exceptions WebKit can represent and omit blocking
+  rules whose applicable exceptions cannot be preserved.
+- Connect production loads to the installed revision and the account
+  preference. Reuse the revision-specific WebKit rule list and route rule
+  preparation errors through the loader's existing setup failure.
+- Verify matching requests and redirects with filtering on and off for initial
+  navigation, subresources, favicon acquisition, and direct image recovery.
+  Cover same-host requests, upstream exceptions, image policy, and article
+  capture. Verify that preparation failure prevents navigation, refresh
+  affects only new loads, and disabling skips rule installation.
 
 ## References
 
