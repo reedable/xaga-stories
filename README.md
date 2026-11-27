@@ -53,9 +53,18 @@ Include only information needed to implement or verify the task. State each poin
 Transient task documents use these sections, in order:
 
 - **Summary** — the problem or desired outcome and the scope of the remaining task.
+  Use an optional **Evidence and examples** subsection for concrete details
+  needed to understand the issue, reproduce it, or verify the fix. Include
+  triggering inputs or URLs, fixtures, exact errors or prompts, observed
+  behavior, and measurements or estimates with their conditions as applicable.
 - **Requirements** — the conditions the remaining work must satisfy.
 - **Remaining work** — concrete outstanding changes, investigations, and dependencies. Describe current behavior only when needed to explain a gap.
 - **References** — links to relevant durable documentation, code, and related tasks.
+
+When reformatting a story, preserve the evidence and examples that still matter
+to implementation or verification. Keep the details in the story even when a
+reference also points to their source. Distinguish observed results from
+estimates and behavior that still needs verification.
 
 Keep transient tasks focused on remaining work. Do not include completed-work summaries, implementation history, or lists of resolved items. Remove work as it is completed. Lasting decisions and descriptions of implemented behavior belong in durable documentation.
 

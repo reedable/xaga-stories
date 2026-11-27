@@ -13,6 +13,7 @@ validation failures as genuinely empty collections.
   define their user-facing reporting alongside other rejected results. Cover
   backend failures and omissions as well as payload validation in the adapter,
   so rejection before IPC does not disappear from the reporting contract.
+- Preserve the [existing recovery behavior](../../xaga/docs/architecture/persisted_entity_identity.md#derived-data-and-discovery-failure) when discovery is unreliable. Reconcile valid records and withhold absence-based deletions.
 - Before this story is ready for implementation, obtain the user's decision on
   the UI presentation and record it here. Define where and how partial-result
   status, all-invalid results, and request failures appear, including retry
@@ -42,6 +43,10 @@ validation failures as genuinely empty collections.
   results, and recovery reporting. Preserve the distinction between an absent
   record and a rejected record. Diagnostics must identify the file and both IDs
   without dumping content; keep technical details out of primary UI copy.
+- Trace omissions by operation. [Feed discovery](../../xaga/crates/xaga-core/src/persistence/feeds.rs#L430-L443)
+  drops discovery metadata before IPC. [Semantic search](../../xaga/src-tauri/src/commands/embeddings.rs#L47-L67)
+  reads the derived index, which cannot enumerate matching records that never
+  entered it. Define what each operation can report from its own results.
 - Groom the UI presentation with the user: present alternatives for the affected
   list and search views, agree on placement and behavior for each outcome, and
   record the chosen design and its verification criteria before implementation.

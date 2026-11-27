@@ -2,7 +2,19 @@
 
 ## Summary
 
-Bundled macOS builds have no configured signing identity. WKWebView can request access to its per-application WebCrypto master key, and an unstable ad-hoc signature can cause the keychain authorization prompt to recur across builds.
+Xaga has shown a recurring WebCrypto keychain prompt across local macOS
+rebuilds. The bundle configuration selects ad-hoc signing, and the
+[release workflow](../../xaga/docs/development/release_cycle.md#distribution-boundary)
+verifies the signature for bundle integrity.
+
+### Evidence and examples
+
+Loading `bbc.com` in Xaga showed this prompt:
+
+> Xaga wants to use your confidential information stored in "Xaga WebCrypto Master Key" in your keychain.
+
+The prompt recurred across local ad-hoc rebuilds after choosing **Always Allow**.
+Current reproduction remains unverified.
 
 ## Requirements
 
@@ -13,14 +25,23 @@ Bundled macOS builds have no configured signing identity. WKWebView can request 
 
 ## Remaining work
 
-- Decide whether the target is local-only development signing or external macOS distribution.
+- Try the original `bbc.com` example in Xaga. Record the exact URL, prompt
+  text, macOS version, relevant loader settings, and steps if it reproduces.
+  If the site no longer triggers the prompt, use a minimal page that stores a
+  WebCrypto `CryptoKey` in IndexedDB through the same loader.
+- Load the same page in two successive ad-hoc builds and record whether the
+  prompt recurs. For downloaded builds, record whether quarantine was removed
+  before launch. Distinguish the page-load keychain prompt from any Gatekeeper
+  warning at launch.
+- Decide whether stable identity applies to local development bundles, the existing public release workflow, or both.
 - Provision the corresponding self-signed or Apple-issued identity outside the repository.
 - Configure the build environment to select the identity and fail when a required release identity is unavailable.
-- Build and install two successive bundles with the same identity and verify WebCrypto keychain access across them.
+- Build and install two successive bundles with the selected stable identity.
+  Load the same page in both and verify that the second build accesses the
+  WebCrypto key without asking for authorization again.
 - Document the release signing and verification commands without recording secrets or a developer-specific certificate name.
 
 ## References
 
-- `src-tauri/tauri.conf.json`
-- `package.json`
-- `docs/architecture/security/handling_persisted_content.md`
+- [macOS bundle configuration](../../xaga/src-tauri/tauri.conf.json)
+- [Current release verification and installation](../../xaga/docs/installation.md#recommended-verify-and-open-from-terminal)
