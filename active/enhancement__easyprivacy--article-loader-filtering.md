@@ -17,6 +17,7 @@ requests during remote article loading on macOS.
   refreshed revision for new loads and keep in-flight loads on the revision
   they started with.
 - Preserve applicable upstream exceptions for the blocking rules included.
+  Omit a blocking rule if its applicable exceptions cannot be preserved.
   Document supported syntax and any omitted coverage.
 
 ## Remaining work
@@ -29,10 +30,13 @@ requests during remote article loading on macOS.
   does if it cannot prepare the rules while EasyPrivacy is enabled.
 - Verify request arrival with EasyPrivacy on and off using the native loader.
   Cover matching requests, redirects, legitimate same-host requests, upstream
-  exceptions, the image policy, and article capture. Verify that a refresh
+  exceptions, the image policy, favicon acquisition, image recovery, and
+  article capture. Verify that a refresh
   affects new loads and that a disabled setting skips rule installation.
 
 ## References
+
+- [EasyPrivacy WebKit findings](../ideas/easyprivacy-webkit-findings.md)
 
 - [Bundle and install EasyPrivacy data](enhancement__easyprivacy--bundle-and-install.md)
 - [Refresh installed EasyPrivacy data](enhancement__easyprivacy--refresh-installed-data.md)
