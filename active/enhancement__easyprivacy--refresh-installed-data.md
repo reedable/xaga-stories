@@ -47,11 +47,21 @@ EasyPrivacy is enabled.
 - Land [Xaga PR #90](https://github.com/reedable/xaga/pull/90), then update
   [Xaga PR #91](https://github.com/reedable/xaga/pull/91) against main and
   complete review and merge.
-- Verify the launch check end to end on macOS with an isolated account. Make
-  the saved check due and observe a proxied fetch at launch. Confirm that
+
+### Verification handoff
+
+- Use commit `a68e40d` from [PR #91](https://github.com/reedable/xaga/pull/91)
+  in an isolated macOS desktop account. Build the app with
+  `npm exec tauri -- build --debug --bundles app`.
+- Quit Xaga and set the matching revision's `checked_at` in `easyprivacy.json`
+  to zero. Launch with EasyPrivacy enabled and verify the saved successful
+  check or replacement timestamp advances. Confirm that
   changing the interval or toggling EasyPrivacy in Settings does not trigger a
   fetch. Force a request failure, then relaunch and verify the check retries
-  with the installed bytes and previous success timestamps preserved.
+  with the installed bytes and previous success timestamps preserved. Disable
+  network access for the failed launch, then restore it before retrying. Record
+  the list hash, installed revision, and timestamps before failure, after
+  failure, and after retry.
 
 ## References
 

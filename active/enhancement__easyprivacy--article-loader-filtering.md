@@ -31,17 +31,14 @@ requests during remote article loading on macOS.
 
 ## Remaining work
 
-- Implement EasyPrivacy rule translation and document the supported syntax.
-  Determine which upstream exceptions WebKit can represent and omit blocking
-  rules whose applicable exceptions cannot be preserved.
-- Connect production loads to the installed revision and the account
-  preference. Reuse the revision-specific WebKit rule list and route rule
-  preparation errors through the loader's existing setup failure.
-- Verify matching requests and redirects with filtering on and off for initial
-  navigation, subresources, favicon acquisition, and direct image recovery.
-  Cover same-host requests, upstream exceptions, image policy, and article
-  capture. Verify that preparation failure prevents navigation, refresh
-  affects only new loads, and disabling skips rule installation.
+- Complete review and merge [Xaga PR #92](https://github.com/reedable/xaga/pull/92)
+  after the [bundle/install](https://github.com/reedable/xaga/pull/90) and
+  [launch refresh](https://github.com/reedable/xaga/pull/91) changes land.
+- In the packaged app, run an enabled article load across a successful
+  EasyPrivacy replacement. Verify that the open loader retains its rules and
+  a new loader uses the replacement. Verify direct matching requests are
+  blocked and requests covered by upstream exceptions still arrive.
+  Record the tested list revisions and server request counts.
 
 ## References
 
