@@ -26,4 +26,3 @@ logic while keeping row construction and job scheduling in each path.
 
 - [Fresh recovery dispatch](../../xaga/crates/xaga-core/src/recovery/dispatch.rs)
 - [DRY principle](../../xaga/docs/principles/dry.md)
-- [Related indexing refactors](../backlog/refactor__dry-consolidation.md)
