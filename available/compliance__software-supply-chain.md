@@ -1,22 +1,23 @@
-# Prevent and respond to compromised Xaga releases
+# Assess Xaga release supply-chain controls
 
 ## Summary
 
-Define a strategy for malicious code entering Xaga through frontend or Rust
+Assess how malicious code could enter a Xaga release through frontend or Rust
 dependencies, first-party source changes, build tooling, CI, or release
 infrastructure. Bundled frontend code already has the app origin's trust and
 can attempt permitted native commands. Bundled Rust code runs with the app
 process's OS permissions. The browser CSP cannot establish the integrity of
-either component.
+either component. Trace one published macOS release and use two tabletop
+scenarios to identify gaps and scope follow-up work.
 
 ## Requirements
 
 - Cover prevention, detection, and response from source and dependency changes
   through building, signing, and distribution.
-- Make it possible to trace a published artifact to its source revision,
-  resolved inputs, and build run, and to identify other releases that share
-  a suspect input. Distinguish artifact integrity and provenance from evidence
-  that the inputs were safe.
+- Trace one published artifact to its source revision, resolved inputs, and
+  build run using available records. Identify which records can link other
+  releases to a suspect input and what evidence is missing. Distinguish
+  artifact integrity and provenance from evidence that the inputs were safe.
 - Define who can pause distribution and publish a replacement, how users learn
   whether their version is affected, and how to recover when the normal
   release workflow or its credentials may be compromised.
@@ -27,11 +28,11 @@ either component.
   dependencies, release tarballs, and code that runs during installation or
   build. Map GitHub Actions, release credentials, signing, and distribution.
   Record current controls and where an attacker could introduce a change.
-- Choose preventive controls proportionate to those paths. Evaluate dependency
+- Compare preventive controls proportionate to those paths. Evaluate dependency
   review and automated alerts, verification of pinned inputs and CI actions,
   least-privilege build and release jobs, credential separation, and release
-  provenance. Decide which checks should block a release, who can approve
-  exceptions, and what evidence each release should retain.
+  provenance. Record options and trade-offs for release-blocking checks,
+  exception approval, and evidence retention.
 - Draft an incident runbook for a suspect dependency and for a compromised
   build or release system. Cover triage, evidence preservation, affected
   versions and platforms, pausing or withdrawing distribution, credential
@@ -39,14 +40,16 @@ either component.
   Define how to publish an advisory and how users with an installed copy can
   verify and move to a clean release. Include how to assess possible exposure
   of local library data and credentials.
-- Walk through both scenarios using a past release as a stand-in. Verify that
-  the team can trace its inputs, identify affected artifacts, and explain how
-  it would publish a trusted replacement. Use the gaps to scope follow-up
-  implementation and keep the agreed strategy and runbook in durable docs.
+- Walk through both scenarios using the selected release and its published
+  `release.json`. Record which steps existing controls support, where either
+  scenario stalls, and what follow-up work would close each gap. Finish with
+  the release trace, both walkthroughs, and a draft runbook with open decisions
+  marked. Make production control changes in follow-up work.
 
 ## References
 
 - [Development, build, and release cycle](../../xaga/docs/development/release_cycle.md)
 - [Shared release pipeline](../../xaga/.github/workflows/release-pipeline.yml)
 - [Tauri command boundary](../../xaga/docs/architecture/security/command_surface.md)
-- [Article loader script policy](../active/compliance__article-loader-script-policy.md)
+- [Release artifact sealing](../../xaga/scripts/prepare-release.mjs)
+- [Release artifact verification and publication](../../xaga/scripts/publish-release.mjs)
