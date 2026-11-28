@@ -65,6 +65,55 @@ download.
   successful removal follows the missing-model flow without starting a
   download, even if another required file in the incomplete set is invalid.
 
+### Verification handoff
+
+Verify [PR #104](https://github.com/reedable/xaga/pull/104) at commit
+`b3f831cd1aadcb6cb30aa98c1044969534553e32` on
+`compliance__embedding-model--oobe-download-consent`. Use a disposable macOS
+login or VM with a desktop session, a compatible populated test Library with an
+existing embeddings database, and no production Library, settings, or model
+files. Build the branch with `npm run build:alpha -- --bundles app` and launch
+the built app in that account. Use only the disposable account's
+`~/Library/Application Support/xaga` for the following fixtures.
+
+1. Start with the model directory
+   `models/Qdrant--all-MiniLM-L6-v2-onnx` absent and the prompt preference
+   unset. Identify the Xaga process's loopback proxy listening port with
+   `lsof -a -p <pid> -iTCP -sTCP:LISTEN`. Capture CONNECT requests to that port
+   on `lo0` during launch, decline, and relaunch. Confirm browsing works,
+   Settings → General shows prompts off, and capture contains no
+   `CONNECT huggingface.co:443`. Enable the switch, reopen, and confirm the
+   dialog returns. Confirm download and retain the corresponding CONNECT as a
+   positive control. Check the ready state and semantic search without restart.
+2. With files absent, hold an exclusive advisory lock on the disposable
+   account's `settings.json` from another process. Confirm download and verify
+   Xaga reports contention without contacting the host. Release the lock and
+   verify no attempt starts until Retry is confirmed. Disconnect networking
+   before a confirmed attempt, restore connectivity after failure, and verify
+   browsing, the failure message, and the requirement to confirm a fresh retry.
+3. Repeat the missing-model launch with another Xaga process holding the
+   populated test Library's write lock. Open a second app instance with
+   `open -na <path-to-Xaga.app>`. Confirm the model prompt waits for
+   **Continue read-only**. Confirm download in the read-only instance and verify
+   semantic search without Library write access. With all instances closed,
+   reopen with the valid model installed and confirm no prompt or model-host
+   CONNECT.
+4. In the disposable account only, back up the valid model directory. With
+   Xaga closed, replace `model.onnx` and `tokenizer.json` with invalid bytes.
+   Launch while another process holds the account lock and confirm normal use
+   is blocked, the dialog reports contention, and both files remain. Reopen
+   after releasing the lock. Confirm the first invalid file is removed and the
+   second remains. Reopen again and verify the incomplete set follows the
+   missing-model flow without any model-host request before confirmation.
+   Restore the valid backup and repeat the invalid-file test with the model
+   directory unwritable to the test user. Verify removal failure is reported
+   and the file remains. Restore permissions and the backup afterward.
+
+Record the build commit, launch mode, UI outcomes, timestamps and CONNECT
+observations, and model directory contents before and after each corruption
+case. The local Rust fixtures exercise the valid replacement recheck and
+single-process request admission independently of the desktop smoke procedure.
+
 ## References
 
 - `crates/xaga-core/src/embeddings/model.rs`
