@@ -68,7 +68,7 @@ download.
 ### Verification handoff
 
 Verify [PR #104](https://github.com/reedable/xaga/pull/104) at commit
-`b3f831cd1aadcb6cb30aa98c1044969534553e32` on
+`2340a0efe1d989d8d84f0a12998a144d81e9f00a` on
 `compliance__embedding-model--oobe-download-consent`. Use a disposable macOS
 login or VM with a desktop session, a compatible populated test Library with an
 existing embeddings database, and no production Library, settings, or model
