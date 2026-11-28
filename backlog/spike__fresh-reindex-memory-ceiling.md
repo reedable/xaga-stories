@@ -1,9 +1,10 @@
-# Bound fresh-reindex memory
+# Measure fresh-reindex memory and evaluate bounded dispatch
 
 ## Summary
 
 Fresh recovery collects domain objects and enqueues content-carrying embedding
-jobs for the corpus. Bound memory used by recovery and its queued work.
+jobs for the corpus. Measure peak memory at the design target and identify
+which dispatch designs can bound recovery and queued work.
 
 ### Evidence and examples
 
@@ -13,7 +14,7 @@ at the design target.
 
 ## Requirements
 
-- Bound peak recovery and queued-payload memory independently of corpus size.
+- Evaluate whether each candidate bounds peak recovery and queued-payload memory independently of corpus size.
 - Preserve the rule that embedding consumes the authoritative object produced by the recovery read unless a different consistency model is explicitly selected.
 - Keep bulk database insertion and embedding backpressure compatible with priority-tier fairness and shutdown behavior.
 - Do not replace memory pressure with unbounded file rereads or queued identifiers.
@@ -22,8 +23,10 @@ at the design target.
 
 - Measure peak memory and queue depth at the [multi-million-Entry design target](../../xaga/docs/architecture/design_scale.md). Include corpus-sized collections retained outside the embedding queue, such as the Topic list used for reverse-index reconciliation.
 - Compare bounded channels, producer-consumer chunking, and staged recovery batches, including their consistency and throughput costs. The [service loop](../../xaga/crates/xaga-core/src/embeddings/service.rs#L464-L473) awaits dispatch inline, so an enqueue that waits for room in a full queue cannot rely on that loop to drain it.
-- Select a backpressure and ownership model.
-- Implement bounded dispatch and verify memory, cancellation, restart, and Interactive-tier responsiveness.
+- Record the measured peak and where memory accumulates. Compare the options
+  and recommend a backpressure and ownership model for a follow-up story,
+  including how to verify memory, cancellation, restart, and Interactive-tier
+  responsiveness.
 
 ## References
 
