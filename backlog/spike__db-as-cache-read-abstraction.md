@@ -21,7 +21,9 @@ Commands and queries call `EmbeddingsDb` directly even though durable files are 
 ## References
 
 - `crates/xaga-core/src/embeddings/db/mod.rs`
-- `crates/xaga-core/src/query/items.rs`
+- `crates/xaga-core/src/query/entities.rs`
+- `crates/xaga-core/src/query/sites.rs`
+- `src-tauri/src/commands/library.rs`
 - `src-tauri/src/lib.rs`
 - `src-tauri/src/commands`
 - `docs/principles/single_source_of_truth.md`
