@@ -12,7 +12,8 @@ On macOS 27.2.1 (26B131), a 10,487,908-byte PNG produced two requests. The
 fixture server wrote the full first response and 20,975,816 body bytes in
 total before the loader returned no image payload. Favicon stalls before
 headers and after one body byte returned their captured articles at about
-five seconds and passed cleanup assertions.
+five seconds and passed cleanup assertions. The focused and full native
+lifecycle runs observed the same byte counts.
 
 ## Requirements
 
@@ -34,12 +35,6 @@ five seconds and passed cleanup assertions.
   A metadata check preserves browser navigation but gives limited coverage
   for responses without trustworthy length information.
 - Implement and verify the selected policy, if enforcement is required.
-- Resume the full native loader lifecycle suite when desktop validation is
-  authorized. Run it from [draft PR #106](https://github.com/reedable/xaga/pull/106)
-  at the investigation commit, or at the final enforcement commit if that work
-  is included. Use `cargo test -p xaga --test loader_lifecycle_webview --locked`
-  on macOS with a desktop session. Record the oversize and stall lines,
-  preserved article results, and teardown outcomes.
 
 ## References
 
