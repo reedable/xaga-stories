@@ -10,6 +10,8 @@ assuming the trusted UI's CSP protects the article loader.
 
 ## Requirements
 
+- Keep enforcement within Xaga's app. Require no system extension or changes
+  to system network settings.
 - Enforce restrictions before a prohibited connection reaches a local service.
   Observe the destination as well as the proxy; do not attribute CSP refusals
   to the proxy or treat absent proxy observations as proof of no connection.
@@ -33,6 +35,11 @@ assuming the trusted UI's CSP protects the article loader.
 - Choose and implement enforcement for uncovered paths. Evaluate native WebKit
   content-blocking rules for the loader and CSP/navigation restrictions for the
   trusted UI without assuming either candidate is a complete solution.
+  Reuse the loader's pre-navigation content-rule installation for URL-based
+  blocking where it provides coverage. A content rule matches the request URL
+  and cannot enforce a policy based on the resolved destination address. Any
+  request outside the proxy's address validation needs an enforcement point
+  that can see the destination before it connects.
 - Verify startup ordering, proxy-unavailable behavior, and refusal diagnostics.
   Regression checks must show no prohibited destination connection while local
   app resources, IPC, and permitted loader retrieval continue working.
@@ -108,6 +115,16 @@ assuming the trusted UI's CSP protects the article loader.
   https://bugs.webkit.org/show_bug.cgi?id=324190
 - These sources concern website access to local networks generally. They have
   not been established as reports of this exact configured-proxy bypass.
+- [WebKit content rule matching](https://webkit.org/blog/4062/targeting-domains-with-content-blockers/)
+  and [Apple's connection-level content filtering API](https://developer.apple.com/documentation/networkextension/nefilterdataprovider)
+  describe distinct enforcement layers. Apple's connection-level filter is
+  outside scope because it requires a system extension. Apple's URL filter
+  starts at macOS 26, above Xaga's macOS 14 minimum. See
+  [provider deployment](https://developer.apple.com/documentation/technotes/tn3134-network-extension-provider-deployment).
+- [App-Bound Domains](https://webkit.org/blog/10882/app-bound-domains/) limits
+  top-level navigation to a fixed set of domains when enabled. This cannot
+  preserve arbitrary publisher navigation or enforce a subresource destination
+  policy.
 
 ### Reproduction
 
@@ -129,6 +146,7 @@ observations complete, even when they demonstrate a bypass.
 - `crates/xaga-core/src/network_proxy.rs`
 - `src-tauri/src/ui_network.rs`, `src-tauri/src/webview_policy.rs`
 - `src-tauri/src/article_loader.rs`, `src-tauri/src/lib.rs`
+- `src-tauri/src/loader_image_policy.rs` (pre-navigation content rule installation)
 - `src-tauri/tauri.conf.json`
 - `src-tauri/tests/ui_network_webview.rs`, `src-tauri/tests/svg_webview.rs`
 - `src-tauri/tests/fixtures/svg_probe.ts`, `scripts/verify-svg-webview.mjs`

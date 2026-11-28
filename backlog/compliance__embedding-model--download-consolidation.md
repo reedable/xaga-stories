@@ -2,11 +2,17 @@
 
 ## Summary
 
-Reduce the attack surface from separate reqwest and WebKit external retrieval
-interfaces. Move embedding model downloads to the article loader's downloader,
-with model validation and visible failures through the shared download lifecycle.
-Cover the app and CLI download entry points so a separate reqwest path does not
-remain after migration.
+Move embedding model downloads to the article loader's WebKit downloader.
+From Hugging Face's perspective, a browser downloading a model file is ordinary
+behavior. A browser-like request signature may make Xaga less distinguishable
+than its current reqwest requests. The pinned revision, requested files, and
+request order can still distinguish the download. Verify what the model host
+sees on the initial request and redirects.
+
+Reuse the loader's download lifecycle for model validation and visible
+failures. Cover the app and CLI model download entry points. Atom polling
+continues to use reqwest because repeated feed requests with a WebKit
+signature could make Xaga stand out to feed publishers.
 
 ## Requirements
 

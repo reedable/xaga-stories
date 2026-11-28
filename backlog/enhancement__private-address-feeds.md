@@ -28,8 +28,8 @@ known WebKit loopback bypass is a containment defect, not an opt-in mechanism.
   than the shared article-loader policy where possible. Define hostname and CIDR
   matching, DNS rebinding behavior, redirect handling, settings, and user-facing
   disclosure.
-- Implement and verify the selected behavior after feed retrieval moves to the
-  article loader. Tests must observe both the proxy and controlled destinations.
+- Implement and verify the selected behavior for the reqwest feed path.
+  Tests must observe both the proxy and controlled destinations.
 
 ## References
 
@@ -37,4 +37,3 @@ known WebKit loopback bypass is a containment defect, not an opt-in mechanism.
 - [Remote-content policy](../../docs/architecture/security/fetching_remote_content.md)
 - [Secure by default](../../docs/principles/secure_by_default.md)
 - [Loopback containment task](compliance__loopback-proxy-bypass.md)
-- [Feed retrieval migration](compliance__eliminate-reqwest.md)

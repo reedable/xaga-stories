@@ -34,4 +34,3 @@ not establish redirect count, especially for HTTPS tunnels and reused connection
 - [Network proxy](../../crates/xaga-core/src/network_proxy.rs)
 - [Remote-content policy](../../docs/architecture/security/fetching_remote_content.md)
 - [Fetch-policy settings UI](enhancement__user-settings.md)
-- [Feed retrieval migration](../backlog/compliance__eliminate-reqwest.md)
