@@ -94,4 +94,4 @@ signature could make Xaga stand out to feed publishers.
 - [Platform events](../../xaga/src/platform/events.ts)
 - [Model trust](../../xaga/docs/architecture/security/embedding_model_trust.md)
 - [Remote content policy](../../xaga/docs/architecture/security/fetching_remote_content.md)
-- [Model download consent](compliance__embedding-model--oobe-download-consent.md)
+- [Model download consent](../active/compliance__embedding-model--oobe-download-consent.md)
