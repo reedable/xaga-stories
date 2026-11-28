@@ -2,8 +2,8 @@
 
 ## Summary
 
-Indexing retains parallel per-kind implementations for row synchronization,
-vector embedding, row construction, and embedding-text selection.
+Indexing retains parallel per-kind implementations for vector embedding, row
+construction, and embedding-text selection.
 
 ## Requirements
 
@@ -14,7 +14,6 @@ vector embedding, row construction, and embedding-text selection.
 
 ## Remaining work
 
-- Compare `sync_entry_row` with `sync_topic_row` and identify the exact shared and kind-specific steps.
 - Compare `embed_entry_vector`, `embed_topic_vector`, and `embed_feed`, including where checksum gating occurs.
 - Compare the three `EmbeddingEntry` row builders.
 - Compare the text-selection contracts. Article text falls back to the body
@@ -30,3 +29,4 @@ vector embedding, row construction, and embedding-text selection.
 - `crates/xaga-core/src/recovery/dispatch.rs`
 - [Fresh-recovery batch flushing](../available/refactor__dry-consolidation--recovery-batches.md)
 - [Article construction](../available/refactor__dry-consolidation--article-construction.md)
+- [Article and Topic row sync](../available/refactor__dry-consolidation--row-sync.md)
