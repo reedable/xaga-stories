@@ -26,5 +26,5 @@ Scope and behavior need to be agreed before implementation.
 
 ## References
 
-- [Embedding model download prompts](../active/compliance__embedding-model--oobe-download-consent.md)
+- [Embedding model download prompts](../available/compliance__embedding-model--oobe-download-consent.md)
 - [Single Source of Truth](../../xaga/docs/principles/single_source_of_truth.md)
