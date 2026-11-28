@@ -35,19 +35,6 @@ requests during remote article loading on macOS.
   after the [bundle/install](https://github.com/reedable/xaga/pull/90) and
   [launch refresh](https://github.com/reedable/xaga/pull/91) changes land.
 
-### Verification handoff
-
-- Build commit `7c5cb43` from [PR #92](https://github.com/reedable/xaga/pull/92)
-  with `npm exec tauri -- build --debug --bundles app` and use an isolated
-  macOS desktop account.
-- Keep the original site open in an article loader with EasyPrivacy enabled
-  while replacing the installed list with a valid test revision. Use two
-  revisions with different rule sets and a controlled HTTP(S) server with
-  distinct matched and excepted request destinations. Verify that the open loader retains its rules and
-  a new loader uses the replacement. Verify direct matching requests are
-  blocked and requests covered by upstream exceptions still arrive.
-  Record the tested list revisions and server request counts.
-
 ## References
 
 - [EasyPrivacy WebKit findings](../ideas/easyprivacy-webkit-findings.md)

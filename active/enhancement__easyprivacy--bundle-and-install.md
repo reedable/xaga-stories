@@ -34,19 +34,6 @@ libraries used by the same macOS user.
 
 - Complete review and merge [Xaga PR #90](https://github.com/reedable/xaga/pull/90).
 
-### Verification handoff
-
-- Use commit `46140ff` from [PR #90](https://github.com/reedable/xaga/pull/90)
-  in an isolated macOS desktop account. Build the app with
-  `npm exec tauri -- build --debug --bundles app`.
-- Launch the packaged app with no installed list
-  and verify that it installs the bundled bytes and writes revision and timestamp
-  metadata. Disable EasyPrivacy, remove the test account's installed list, and
-  relaunch. Verify that the file stays absent until enabling EasyPrivacy in
-  Settings. Reinstall the app and switch libraries, then compare the list hash
-  and timestamp to confirm they were preserved. Record the hash, list revision,
-  and timestamps before and after each step.
-
 ## References
 
 - [Official EasyPrivacy download](https://easylist.to/easylist/easyprivacy.txt)
