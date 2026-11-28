@@ -2,10 +2,17 @@
 
 ## Summary
 
-Determine whether WebKit resource management and the loader deadline sufficiently
-bound oversized image-document navigation and stalled resource responses before
-Rust receives bytes for validation. Implement a pre-validation limit only if the
-existing bounds are insufficient.
+Choose an enforcement policy for WebKit image-document navigation before Rust
+receives bytes. The existing 8 MiB application limit bounds readback and
+validation. It does not cap the first WebKit transfer.
+
+### Evidence and examples
+
+On macOS 27.2.1 (26B131), a 10,487,908-byte PNG produced two requests. The
+fixture server wrote the full first response and 20,975,816 body bytes in
+total before the loader returned no image payload. Favicon stalls before
+headers and after one body byte returned their captured articles at about
+five seconds and passed cleanup assertions.
 
 ## Requirements
 
@@ -20,11 +27,19 @@ existing bounds are insufficient.
 
 ## Remaining work
 
-- Add native cases for oversized image documents and stalled resource responses.
-- Determine whether WebKit resource management plus the loader deadline provides
-  an adequate bound.
-- If it does not, present enforcement options and their tradeoffs for decision.
-- Implement and verify the selected limit, if one is required.
+- Decide whether image recovery can use a bounded native fetch, whether to
+  retain WebKit and reject image documents based on response metadata, or
+  whether to accept the observed transfer behavior. A native fetch can enforce
+  streamed bytes before decoding but may lose browser-dependent responses.
+  A metadata check preserves browser navigation but gives limited coverage
+  for responses without trustworthy length information.
+- Implement and verify the selected policy, if enforcement is required.
+- Resume the full native loader lifecycle suite when desktop validation is
+  authorized. Run it from [draft PR #106](https://github.com/reedable/xaga/pull/106)
+  at the investigation commit, or at the final enforcement commit if that work
+  is included. Use `cargo test -p xaga --test loader_lifecycle_webview --locked`
+  on macOS with a desktop session. Record the oversize and stall lines,
+  preserved article results, and teardown outcomes.
 
 ## References
 
