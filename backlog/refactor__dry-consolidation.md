@@ -2,7 +2,7 @@
 
 ## Summary
 
-Indexing retains parallel per-kind implementations for row synchronization, vector embedding, fresh-recovery batching, row construction, and embedding-text selection. `Article` is also constructed independently in `md_to_article`, `article_from_fm`, and `set_entry_tags`.
+Indexing retains parallel per-kind implementations for row synchronization, vector embedding, row construction, and embedding-text selection. `Article` is also constructed independently in `md_to_article`, `article_from_fm`, and `set_entry_tags`.
 
 ## Requirements
 
@@ -15,7 +15,7 @@ Indexing retains parallel per-kind implementations for row synchronization, vect
 
 - Compare `sync_entry_row` with `sync_topic_row` and identify the exact shared and kind-specific steps.
 - Compare `embed_entry_vector`, `embed_topic_vector`, and `embed_feed`, including where checksum gating occurs.
-- Compare the article/topic bulk-insert loops and the three `EmbeddingEntry` row builders.
+- Compare the three `EmbeddingEntry` row builders.
 - Determine whether the three embedding-text helpers contain shared logic or only share shape.
 - Compare the `Article` construction paths and identify possible shared domain conversion boundaries.
 - Present consolidation, parameterization, and documented-duplication options for each group before implementation.
@@ -29,3 +29,4 @@ Indexing retains parallel per-kind implementations for row synchronization, vect
 - `crates/xaga-core/src/md.rs`
 - `crates/xaga-core/src/persistence/articles.rs`
 - `crates/xaga-core/src/persistence/entries.rs`
+- [Fresh-recovery batch flushing](../available/refactor__dry-consolidation--recovery-batches.md)
