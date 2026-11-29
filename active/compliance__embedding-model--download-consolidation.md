@@ -42,16 +42,20 @@ signature could make Xaga stand out to feed publishers.
   override for model requests, including renderable JSON companion files; select
   validation from the native request purpose and manifest, not the response name.
   Update Xaga's Wry pin to include the required policy and download API changes.
-- Adapt the injectable `ByteValidator` staging and validation interface for model files. Its current
-  `finish` reads the whole file into memory and deletes staging after validation;
-  support file-based checksum validation and transfer of accepted staged files to
-  the model installer without losing the existing bounded-memory behavior.
+- Add a model checksum validator using `ByteValidator::validate_file` and return
+  the accepted `StagedFile` owner to the model installer. Keep checksum reads
+  incremental and retain staging ownership until installation or cancellation.
 - Enforce the existing 256 MiB per-file limit on received content during
   transfer, including when the response length is missing or inaccurate.
   The existing staged-file monitor samples file size and can observe an
   overrun after bytes have been written. Establish an enforcement path that
-  bounds staged bytes before relying on it for model files. Verify cancellation
-  and cleanup when the limit is exceeded.
+  bounds staged bytes before relying on it for model files. The public
+  `WKDownloadDelegate` API provides a destination URL and cancellation, not
+  interception before each write. A bounded temporary disk-image volume can
+  enforce a filesystem limit but adds image creation, mounting, and cleanup;
+  native WebKit compatibility and crash recovery need verification before using
+  that approach. Choose the enforcement mechanism before replacing the current
+  model transfer. Verify cancellation and cleanup when the limit is exceeded.
 - Replace the app's model client and connect completion to atomic model-set
   installation and embedding-service startup. Choose a model-appropriate deadline
   using the loader timeout mechanism; the article deadline is not a model-download
@@ -70,8 +74,6 @@ signature could make Xaga stand out to feed publishers.
   native Xaga adapter. Expose bytes received and total when known and show
   indeterminate progress when the total is unavailable. Keep validation and
   installation status distinct from transfer completion.
-- Remove CLI model acquisition code and update command help and documentation.
-  Direct users who need to download the model to the desktop app.
 - Verify successful multi-file installation, checksum rejection, interrupted and
   timed-out downloads, size-limit rejection, lock contention, retry, and service
   startup failure. Check progress and error visibility, staging cleanup, and
@@ -88,10 +90,11 @@ signature could make Xaga stand out to feed publishers.
 - [Loader download consumers](../../xaga/src-tauri/src/loader_download.rs)
 - [Injectable validation and staging](../../xaga/src-tauri/src/resource_download.rs)
 - [Article loader lifecycle](../../xaga/src-tauri/src/article_loader.rs)
+- [WebKit download destination requirements](<https://developer.apple.com/documentation/webkit/wkdownloaddelegate/download(_:decidedestinationusing:suggestedfilename:completionhandler:)>)
 - [Wry navigation policy](https://github.com/reedable/wry/blob/343436e2f856f941fb311cde9299fbc95a372901/src/wkwebview/navigation.rs)
 - [Domain events](../../xaga/crates/xaga-core/src/events.rs)
 - [Shared Tauri event handler](../../xaga/src-tauri/src/events.rs)
 - [Platform events](../../xaga/src/platform/events.ts)
 - [Model trust](../../xaga/docs/architecture/security/embedding_model_trust.md)
 - [Remote content policy](../../xaga/docs/architecture/security/fetching_remote_content.md)
-- [Model download consent](compliance__embedding-model--oobe-download-consent.md)
+- [Model download consent and startup](../../xaga/docs/architecture/security/embedding_model_trust.md#download-consent-and-startup)
