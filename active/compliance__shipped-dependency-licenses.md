@@ -34,34 +34,102 @@ source instructions, and the BSD-2-Clause AVIF test fixture.
 
 ## Remaining work
 
-- Configure a reproducible process to generate and package compliance
-  material for the complete shipped dependency inventory.
-- Inspect each packaged target for included dependencies, notices, source instructions, and test fixtures.
-- Add a scripted release completion check. Use the most recent published
-  release with a passing record for the same target and channel (release
-  candidate or final), across release branches. Retain the inventory and
-  compliance file manifest with the published release, covering both the app
-  archive and DMG. Only successful publication can advance the baseline.
-  Run the full check automatically if no verified baseline exists or if a
-  shipped dependency changes. Compare resolved versions and source or content
-  identities so patched or replaced inputs trigger the check at the same
-  version. Provide a manual entry point to run the full check on the final
-  packages, including to verify intentional notice changes on an unchanged
-  dependency inventory before publishing.
-- On every release, check the final packages for the expected notice files
-  and source instructions before publication, including when the dependency
-  inventory has not changed. Block release draft creation or asset upload if
-  an expected file is absent or differs from the verified compliance file
-  manifest. Bind automatic and manual check results to the exact asset hashes
-  used by the release workflow. Preserve the existing manual publication of
-  the verified draft. Verify the gate by removing a notice from a package with
-  an unchanged inventory.
-- When the check runs, inspect the final package and fail the release gate if
-  required notices, source instructions, or fixture attributions are missing.
-  Verify that a missing baseline or a dependency version upgrade triggers the
-  check, an unchanged inventory skips the automatic run, a failed check
-  leaves the baseline intact, and a manual run works in all cases.
-- Obtain legal review before external distribution if the intended notice or source-offer mechanism remains uncertain.
+- Establish the license and distribution permission for the shipped
+  `@reedable/lliwio-css` 0.0.5 package. Its installed package has neither a
+  license declaration nor a license text; the upstream license API returned
+  HTTP 404. Do not infer its terms from other Reedable software.
+- Supply matching copyright and license material for these installed Rust
+  package versions, with content-pinned supplements and immutable upstream
+  provenance. The local source packages omit their full license text, and
+  upstream retrieval is currently unavailable:
+
+  - `alloc-stdlib@0.3.0`
+  - `block2@0.6.2`
+  - `convert_case@0.4.0`
+  - `jieba-macros@0.10.4`
+  - `jieba-rs@0.10.4`
+  - `kanaria@0.2.0`
+  - `lindera@3.0.7`
+  - `lindera-dictionary@3.0.7`
+  - `never@0.1.0`
+  - `number_prefix@0.4.0`
+  - `objc2@0.6.4`
+  - `objc2-encode@4.1.0`
+  - `phf@0.8.0`
+  - `phf@0.10.1`
+  - `phf_generator@0.10.0`
+  - `phf_macros@0.10.0`
+  - `phf_shared@0.8.0`
+  - `phf_shared@0.10.0`
+  - `seahash@4.1.0`
+
+- Complete the native distribution inventory and review all bundled native
+  components and data against the generated inventory. In particular,
+  `ort-sys` 2.0.0-rc.4 downloads ONNX Runtime 1.18.1 outside Cargo. The
+  `aarch64-apple-darwin` archive in its `dist.txt` has SHA-256
+  `B42BE76AFB9495983A6D5D498D56D5E685B018F1011EF4C5B8C56124B192FD37`.
+  Obtain its exact upstream license, third-party notices, source identities,
+  and any required matching covered source. Review the actual Pyke-distributed
+  archive rather than assuming that the nominal upstream version completely
+  identifies its contents. Record reviewed input and source content identities
+  in `compliance/supplements.json`. Upstream ONNX Runtime license retrieval
+  currently returns HTTP 404 from this environment.
+- Review the selected license terms against the actual preserved texts and
+  attributions for the complete inventory. Generation must finish without
+  unresolved inputs before packaging or external distribution. Obtain legal
+  review if the intended mechanism remains uncertain.
+- Verify the final Xaga app archive and DMG, including notice coverage,
+  matching source, fixture attribution, automatic baseline behavior, and the
+  unchanged-inventory missing-notice gate, using the handoff below. Keep the
+  story active until this passes.
+
+### Verification handoff
+
+Use Xaga commit `52071fd266d205ea2b0f37368fb8d2118e3521d7` on published branch
+`compliance__shipped-dependency-licenses` as the implementation starting point.
+Resolve the remaining licensing inputs in follow-up commits and record the
+exact final commit verified. The checks below require macOS Apple Silicon,
+Node.js 24, the supported Rust toolchain and target, Protocol Buffers, installed
+JavaScript dependencies, disk-image mounting, and access to the matching source
+and license material. Release baseline lookup additionally requires authenticated
+GitHub read access to `reedable/xaga`.
+
+1. Run `npm ci`,
+   `cargo fetch --locked --target aarch64-apple-darwin`,
+   `npm run ui:build`, and `npm run licenses:generate`. Require zero
+   unresolved inputs; inspect `target/compliance/unresolved.json` when it
+   fails. Retain the resulting inventory and verify the specific AVIF-chain
+   cases in this story against the chosen terms, preserved notices, and
+   matching source.
+2. Build with `npm run tauri -- build --target aarch64-apple-darwin`.
+   Inspect the generated `Xaga.app` and DMG under
+   `target/aarch64-apple-darwin/release/bundle/`. Both must contain the
+   generated inventory, complete notice manifest, source instructions, and
+   matching covered source. Inspect every included native component and
+   determine whether test fixture bytes are present; preserve the bundled
+   fixture attribution in either case. Record component counts, relevant
+   paths, source identities, and package hashes.
+3. After integrating the resolved implementation, use the documented RC or
+   final release workflow to seal the exact final assets and create their
+   verified draft. Confirm that both final asset hashes and the prepared
+   commit match `compliance.json`, that the record is uploaded with
+   `release.json`, and that publication remains manual. No verified RC or
+   final baseline currently exists, so the first run in each channel must
+   report a full check.
+4. With the workflow's retained directory supplied as `RELEASE_PACKAGE`,
+   run `npm run licenses:verify` to force inspection of both exact final
+   packages. Check that an unchanged inventory can reuse a published passing
+   manifest, a version or same-version content replacement requires a full
+   check, and intentional notice changes require a manual full check.
+   Removing a notice from a package with an unchanged dependency inventory
+   must fail before draft creation or asset upload; use an isolated copy of
+   the retained package for destructive verification. Preserve the previous
+   published baseline and record the failure evidence. Do not publish a
+   verification-only or damaged package.
+5. Retain the passing inventory, compliance manifest, exact final asset hashes,
+   selected baseline identity, and automatic/manual results with the release.
+   Keep the story open if any real-artifact or licensing requirement remains
+   unverified.
 
 ## References
 
