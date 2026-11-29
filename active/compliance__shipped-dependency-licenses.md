@@ -34,35 +34,6 @@ source instructions, and the BSD-2-Clause AVIF test fixture.
 
 ## Remaining work
 
-- Establish the license and distribution permission for the shipped
-  `@reedable/lliwio-css` 0.0.5 package. Its installed package has neither a
-  license declaration nor a license text; the upstream license API returned
-  HTTP 404. Do not infer its terms from other Reedable software.
-- Supply matching copyright and license material for these installed Rust
-  package versions, with content-pinned supplements and immutable upstream
-  provenance. The local source packages omit their full license text, and
-  upstream retrieval is currently unavailable:
-
-  - `alloc-stdlib@0.3.0`
-  - `block2@0.6.2`
-  - `convert_case@0.4.0`
-  - `jieba-macros@0.10.4`
-  - `jieba-rs@0.10.4`
-  - `kanaria@0.2.0`
-  - `lindera@3.0.7`
-  - `lindera-dictionary@3.0.7`
-  - `never@0.1.0`
-  - `number_prefix@0.4.0`
-  - `objc2@0.6.4`
-  - `objc2-encode@4.1.0`
-  - `phf@0.8.0`
-  - `phf@0.10.1`
-  - `phf_generator@0.10.0`
-  - `phf_macros@0.10.0`
-  - `phf_shared@0.8.0`
-  - `phf_shared@0.10.0`
-  - `seahash@4.1.0`
-
 - Complete the native distribution inventory and review all bundled native
   components and data against the generated inventory. In particular,
   `ort-sys` 2.0.0-rc.4 downloads ONNX Runtime 1.18.1 outside Cargo. The
@@ -85,7 +56,7 @@ source instructions, and the BSD-2-Clause AVIF test fixture.
 
 ### Verification handoff
 
-Use Xaga commit `52071fd266d205ea2b0f37368fb8d2118e3521d7` on published branch
+Use Xaga commit `7670f27` on published branch
 `compliance__shipped-dependency-licenses` as the implementation starting point.
 Resolve the remaining licensing inputs in follow-up commits and record the
 exact final commit verified. The checks below require macOS Apple Silicon,
