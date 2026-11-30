@@ -44,6 +44,12 @@ states. There is no `done` state: delete the task when its remaining work is
 resolved rather than retaining a completion report or task history. Code and
 durable documentation must not cite transient tasks in any state.
 
+Treat work that must land in sequence as parts of the same story. Use
+a shared group slug with a distinct modifier for each part and record the
+order in each part. Both can live in `available/` once their scope and prerequisite
+decisions are settled. Claim the dependent story only after its prerequisite
+work lands.
+
 ## Transient task structure
 
 The purpose of a transient task document is to define the limits of work: what must change, what is out of scope where ambiguous, and how to tell when the task is complete. It is a working specification, not a progress report or a pitch.
@@ -57,6 +63,7 @@ Transient task documents use these sections, in order:
   needed to understand the issue, reproduce it, or verify the fix. Include
   triggering inputs or URLs, fixtures, exact errors or prompts, observed
   behavior, and measurements or estimates with their conditions as applicable.
+- **Sequencing** (optional) — the order in which related stories must land.
 - **Requirements** — the conditions the remaining work must satisfy.
 - **Remaining work** — concrete outstanding changes, investigations, and dependencies. Describe current behavior only when needed to explain a gap.
 - **References** — links to relevant durable documentation, code, and related tasks.

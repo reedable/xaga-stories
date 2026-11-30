@@ -6,6 +6,11 @@ Let users move Articles to a library-local Trash, browse trashed Articles, and
 permanently remove them by emptying Trash. Define the effect on related data
 and on the list and reader currently open.
 
+## Sequencing
+
+Land this story before [Reading history](enhancement__article-lifecycle--reading-history.md)
+starts.
+
 ## Requirements
 
 - Provide a "Move to Trash" action for an Article.

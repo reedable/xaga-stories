@@ -6,6 +6,11 @@ Provide opt-in reading history, distinct from the navigation stack used by the
 forward and back buttons. Present time-based Collections in a History sidebar
 expander alongside Feeds and Topics.
 
+## Sequencing
+
+Start this story after [Article deletion](enhancement__article-lifecycle--deletion.md) lands.
+Reading history uses its Trash, Restore, and permanent deletion paths.
+
 ## Requirements
 
 - Enable History through a library-scoped Settings preference that defaults
@@ -81,11 +86,10 @@ expander alongside Feeds and Topics.
 ## References
 
 - [Navigation](../../xaga/src/hooks/useRouter.tsx)
-- [Persistent navigation history](enhancement__history--navigation-persistence.md)
+- [Persistent navigation history](../backlog/enhancement__history--navigation-persistence.md)
 - [Secure by default](../../xaga/docs/principles/secure_by_default.md)
 - [Collections](../../xaga/docs/architecture/organization_model.md#collections-and-identity)
 - [ListView behavior](../../xaga/docs/architecture/list_view.md)
 - [Library pins](../../xaga/docs/architecture/pins.md)
 - [Library layout](../../xaga/docs/architecture/library_layout.md)
 - [Design scale](../../xaga/docs/architecture/design_scale.md)
-- [Article deletion](../available/enhancement__delete-articles.md)
