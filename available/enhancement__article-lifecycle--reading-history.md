@@ -62,7 +62,8 @@ Reading history uses its Trash, Restore, and permanent deletion paths.
   library write access. This takes precedence over the button's normal enabled
   state; explain unavailable actions without preventing article reading.
 - Keep reading history local and out of logs and diagnostics.
-- Keep reading history distinct from forward and back navigation history even if they share storage or events.
+- Keep Back/Forward navigation session-local. Reading History Collections
+  persist across launches.
 - Increment the library storage minor version while the app remains at major
   version 0.
 
@@ -86,7 +87,6 @@ Reading history uses its Trash, Restore, and permanent deletion paths.
 ## References
 
 - [Navigation](../../xaga/src/hooks/useRouter.tsx)
-- [Persistent navigation history](../backlog/enhancement__history--navigation-persistence.md)
 - [Secure by default](../../xaga/docs/principles/secure_by_default.md)
 - [Collections](../../xaga/docs/architecture/organization_model.md#collections-and-identity)
 - [ListView behavior](../../xaga/docs/architecture/list_view.md)
