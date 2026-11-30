@@ -19,6 +19,9 @@ Scope and behavior need to be agreed before implementation.
 - Preserve ordinary write operations and skip document embedding computation
   while opted out. Continue maintaining the non-vector records used by
   ordinary library browsing.
+- Keep All items and its Unread view and unread count available and current
+  while opted out. Verify that newly saved items appear and changes to read
+  status update the Unread view and count without computing embeddings.
 
 ## Remaining work
 
