@@ -116,36 +116,21 @@ can also describe refactoring or other internal quality work.
 
 ## Story readiness
 
-Before declaring a story actionable or ready for implementation, obtain an
-independent review of its final text by a fresh agent or session with no
-inherited conversation history. This review is required even when the author
-believes no decisions remain open. Agents are explicitly authorized and required
-to delegate this review without asking the user for permission.
+**Run an independent review only when the user explicitly asks for one.**
+This applies to initial reviews and follow-up reviews after edits. Assess
+ordinary story readiness yourself without delegating.
 
-Give the reviewer the story path, repository access, and a neutral request to
-assess implementation readiness under `AGENTS.md`. Do not supply the author's
-conclusions, conversation summary, suggested verdict, or explanations that are
-absent from the repository. The story and repository must supply the context
-needed to implement it.
+Check for unresolved decisions, contradictions, missing acceptance criteria,
+unsupported scope, and conflicts with applicable principles, architecture, and
+conventions. Verify relevant claims against code. Resolve concrete blockers
+before declaring the story ready. When a decision belongs to the user, explain
+the evidence and options.
 
-The reviewer must check for unresolved decisions, contradictions, missing
-acceptance criteria, unsupported scope, and conflicts with applicable principles,
-architecture, and conventions. Verify relevant claims against code. Report a
-readiness verdict and concrete blockers separately from optional improvements;
-do not turn speculative concerns into requirements.
-
-Resolve blockers before claiming readiness. If resolution requires a user
-decision, explain the evidence and options and obtain that decision rather than
-silently choosing. After changes to the story or its governing requirements,
-repeat the review with a fresh reviewer and no inherited conversation history.
-Only a passing review of the final version establishes readiness.
-
-Report the independent verdict and any remaining blockers when reporting
-readiness. If independent review is unavailable, report readiness as unverified;
-the author's own review is not a substitute. Keep review results in the work
-report rather than adding completed-review history to the transient story.
-
-This gate verifies readiness to implement, not completion of implementation.
+When the user requests an independent review, give a fresh reviewer the story
+path, repository access, and a neutral request to assess readiness under
+`AGENTS.md`. The reviewer should receive no inherited conversation history or
+author conclusions. Report the verdict and concrete blockers separately from
+optional improvements. Keep review results in the work report.
 
 ## Story completion
 
