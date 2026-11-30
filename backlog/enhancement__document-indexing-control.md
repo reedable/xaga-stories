@@ -10,15 +10,22 @@ Scope and behavior need to be agreed before implementation.
 
 - Provide a user-controlled way to enable or disable document indexing.
 - Keep this control independent of the prompt to download the embedding model.
+- Hide and disable Text Search while the user is opted out.
+- Keep the list's text Filter available while opted out.
+- Preserve ordinary write operations and skip document embedding computation
+  while opted out. Continue maintaining the non-vector records used by
+  ordinary library browsing.
 
 ## Remaining work
 
-- Define which indexing operations the control governs. Identify how disabling
-  indexing affects queued and running work, new and changed documents, and
-  startup and recovery.
-- Decide what happens to existing index data and which search and browsing
-  features remain available while indexing is disabled. Determine how Xaga
-  catches up when indexing is enabled again.
+- Define how the opt-out takes effect for queued and running embedding work,
+  including during startup and recovery.
+- Decide whether the remaining similarity reads can use saved vectors while
+  opted out: Topic automatic members and counts, Topic result relevance sort,
+  Inspector Related, Topic picker relevance sort, and the similar-Topic check
+  during creation. Define the corresponding fallbacks if disabled.
+- Decide how to retain existing vectors and catch up when indexing is enabled
+  again.
 - Define where the preference is stored, which libraries it affects, and how
   the UI explains the setting and its consequences.
 - Agree on the expected behavior before defining implementation and verification
