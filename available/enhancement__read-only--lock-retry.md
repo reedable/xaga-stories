@@ -16,7 +16,9 @@ change in the running instance so the user can keep browsing.
   contention or later lost write ownership. Check library compatibility and
   make one nonblocking acquisition attempt if compatible. An instance that
   opened with an incompatible library must reopen it after conversion,
-  including when another process performed the conversion. Defer acquisition while
+  including when another process performed the conversion. An empty library
+  that lost the initialization lock race counts as lock contention. It
+  becomes eligible after its manifest shows a completed compatible version. Defer acquisition while
   the embedding model is unavailable or still initializing. Remain read-only
   without holding a write lock in those cases. Focus triggers acquisition
   without polling or a new prompt.
@@ -31,8 +33,9 @@ change in the running instance so the user can keep browsing.
 - If ownership cannot be validated, immediately stop admitting writes and
   fail queued writes that have not started. Stop write services and prevent
   in-flight operations from starting further live file commits or database
-  mutations once failure is detected. An atomic rename already submitted to
-  the OS or a database mutation already submitted to LanceDB may finish.
+  mutations once failure is detected. Any live filesystem mutation already
+  submitted to the OS, including rename or removal, or any database mutation
+  already submitted to LanceDB may finish.
   Staged files whose rename has not been submitted must not be published.
   Report failed operations and preserve committed changes for recovery.
   Complete teardown before a later focus can try acquisition again, with
@@ -52,9 +55,11 @@ change in the running instance so the user can keep browsing.
   focus after writer exit enables writes, and invalidated ownership disables
   writes. Cover queued and active writes, initialization failure, repeated
   focus events, incompatible libraries, the startup choice, model readiness,
-  recovery completion and failure (including an unreadable source), later focus after teardown, and shutdown
+  recovery completion and failure (including an unreadable source), concurrent
+  empty-library initialization, later focus after teardown, and shutdown
   during a transition. Verify ownership loss between successive commits and
-  after a commit is already submitted.
+  after a commit is already submitted. Cover live file deletion as well as
+  file replacement and database mutations.
 - Document the focus checks, transitions, and limits of advisory locking.
 
 ## References
