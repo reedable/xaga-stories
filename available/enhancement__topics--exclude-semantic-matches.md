@@ -69,5 +69,5 @@ discovered results.
 - `crates/xaga-core/src/query/topics.rs`
 - `src-tauri/src/commands/topics.rs`
 - `src/components/dialogs/EditTopicDialog.tsx`
-- `available/enhancement__add-to-topic--inline-topic-creation.md`
+- [Shared Topic form](../../xaga/src/components/dialogs/TopicFormFields.tsx)
 - `docs/principles/single_source_of_truth.md`
