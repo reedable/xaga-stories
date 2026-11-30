@@ -14,11 +14,12 @@ change in the running instance so the user can keep browsing.
   and the **Continue read-only** flow. The focus handler skips lock checks
   while startup is in progress, including while the startup choice is pending.
   A later focus event may check ownership after startup completes.
-- Allow focus-based acquisition only for an instance whose existing startup
-  outcome was read-only due to lock contention, or which lost write ownership
-  at runtime. Use the startup outcome as it stands, including during concurrent
-  empty-library initialization. Libraries opened read-only for a format issue
-  must reopen after conversion.
+- Use the existing `LibraryStatus` read-only cause observed at startup to
+  determine focus acquisition eligibility. Only a startup cause of
+  `LockUnavailable` or a later loss of runtime write ownership qualifies.
+  An instance classified as `Unversioned` at startup remains ineligible
+  even if another process subsequently publishes a compatible manifest.
+  Libraries opened read-only for a format issue must reopen after conversion.
 - For eligible read-only instances, check library compatibility and make one
   nonblocking acquisition attempt if compatible. Defer acquisition while the
   embedding model is unavailable or still initializing. Remain read-only
