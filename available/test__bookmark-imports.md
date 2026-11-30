@@ -1,0 +1,34 @@
+# Verify bookmark imports
+
+## Summary
+
+Verify bookmark import through the macOS File menu in a disposable library.
+Import may be broken. No failure has been confirmed.
+
+## Requirements
+
+- Limit work to verification, test coverage, and reporting. Record any
+  confirmed defect separately with its fixture, reproduction steps, expected
+  behavior, and observed result.
+- Use synthetic bookmark HTML and isolated library and account data.
+- Verify a new URL creates a bookmarked entry, an existing URL updates its
+  bookmark color while preserving article content and annotations, and
+  duplicate normalized URLs use the first occurrence in the file.
+- Verify the documented Blue fallback and an explicitly supplied palette
+  color. Check saved files and confirm the affected entries appear in Saved.
+- Verify cancellation leaves the library unchanged and import failures are
+  surfaced to the user.
+
+## Remaining work
+
+- Run the existing core bookmark import test and exercise the native File
+  menu, file chooser, import, and Saved workflow in a macOS desktop session.
+  Add regression coverage where existing tests miss verified behavior.
+- Report which scenarios passed, any failures found, and any checks that
+  require a verification handoff.
+
+## References
+
+- [Bookmark parser and core test](../../xaga/crates/xaga-core/src/persistence/bookmarks.rs)
+- [Native import and index updates](../../xaga/src-tauri/src/native/bookmarks.rs)
+- [Bookmark colors](../../xaga/docs/architecture/organization_model.md#reading-state-bookmarks-and-color)
