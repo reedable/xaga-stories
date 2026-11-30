@@ -16,8 +16,10 @@ Import may be broken. No failure has been confirmed.
   duplicate normalized URLs use the first occurrence in the file.
 - Verify the documented Blue fallback and an explicitly supplied palette
   color. Check saved files and confirm the affected entries appear in Saved.
-- Verify cancellation leaves the library unchanged and import failures are
-  surfaced to the user.
+- Verify cancelling the chooser leaves the library unchanged. Set the test
+  account’s import limit to 1 MiB and choose a fixture larger than that limit.
+  Verify the size error is visible and the library remains unchanged. Use the
+  existing frontend coverage for partial import failures.
 
 ## Remaining work
 
