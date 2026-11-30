@@ -13,7 +13,7 @@ Scope and behavior need to be agreed before implementation.
 - Hide and disable Text Search and Topics while the user is opted out.
   This includes Topic navigation, membership controls, relevance ordering,
   and the similarity check during Topic creation. Preserve saved Topic data.
-- Hide Sites while opted out.
+- Hide Sites and Tags while opted out.
 - Hide the Inspector’s Related tab while opted out. Skip its similarity
   lookup even if Related was the selected tab.
 - Keep the list's text Filter available while opted out.
