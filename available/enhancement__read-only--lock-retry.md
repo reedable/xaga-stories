@@ -10,16 +10,18 @@ change in the running instance so the user can keep browsing.
 - If writable, validate the existing held lock against the current library
   lock file. Keep the handle when valid. Use the held file's identity and
   the identity at the lock path to validate ownership.
-- Keep the existing startup **Continue read-only** choice. Start focus-based
-  acquisition only after the user continues past that startup choice.
-- Allow acquisition for instances that opened read-only due to lock
-  contention or later lost write ownership. Check library compatibility and
-  make one nonblocking acquisition attempt if compatible. An instance that
-  opened with an incompatible library must reopen it after conversion,
-  including when another process performed the conversion. An empty library
-  that lost the initialization lock race counts as lock contention. It
-  becomes eligible after its manifest shows a completed compatible version. Defer acquisition while
-  the embedding model is unavailable or still initializing. Remain read-only
+- Preserve existing startup lock acquisition, read-only cause classification,
+  and the **Continue read-only** flow. The focus handler skips lock checks
+  while startup is in progress, including while the startup choice is pending.
+  A later focus event may check ownership after startup completes.
+- Allow focus-based acquisition only for an instance whose existing startup
+  outcome was read-only due to lock contention, or which lost write ownership
+  at runtime. Use the startup outcome as it stands, including during concurrent
+  empty-library initialization. Libraries opened read-only for a format issue
+  must reopen after conversion.
+- For eligible read-only instances, check library compatibility and make one
+  nonblocking acquisition attempt if compatible. Defer acquisition while the
+  embedding model is unavailable or still initializing. Remain read-only
   without holding a write lock in those cases. Focus triggers acquisition
   without polling or a new prompt.
 - After acquisition, recheck compatibility under the lock, refresh the
@@ -54,9 +56,9 @@ change in the running instance so the user can keep browsing.
 - Verify valid ownership is retained, contention leaves the app read-only,
   focus after writer exit enables writes, and invalidated ownership disables
   writes. Cover queued and active writes, initialization failure, repeated
-  focus events, incompatible libraries, the startup choice, model readiness,
-  recovery completion and failure (including an unreadable source), concurrent
-  empty-library initialization, later focus after teardown, and shutdown
+  focus events, incompatible libraries, focus during startup and after it
+  completes, model readiness, recovery completion and failure (including an
+  unreadable source), later focus after teardown, and shutdown
   during a transition. Verify ownership loss between successive commits and
   after a commit is already submitted. Cover live file deletion as well as
   file replacement and database mutations.
