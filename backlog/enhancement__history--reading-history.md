@@ -2,28 +2,90 @@
 
 ## Summary
 
-Provide a history of previously read entries, distinct from the navigation stack used by the forward and back buttons. Make recent reading discoverable through time-based lists such as Today, Last three days, and Last one week.
+Provide opt-in reading history, distinct from the navigation stack used by the
+forward and back buttons. Present time-based Collections in a History sidebar
+expander alongside Feeds and Topics.
 
 ## Requirements
 
-- Define which interaction places an entry in reading history.
-- Show each entry once and order entries by their most recent qualifying interaction.
-- Support useful recent time windows, including Today, Last three days, and Last one week.
-- Define whether reading history is one sidebar list with selectable time windows or a set of lists that can be pinned to the sidebar.
-- Provide a way to clear reading history.
+- Enable History through a library-scoped Settings preference that defaults
+  to false. While disabled, do not record visits or show the History expander
+  in the sidebar.
+  Disabling pauses recording without deleting retained history; enabling it
+  makes retained history available again.
+- Record a visit when an article opens successfully, including articles already
+  marked read, except when it is opened from a History Collection. Opening an
+  article from History must not add a visit or update prior visit times.
+  Opening the same article through another route records a visit normally.
+  Carry the origin of the opening through navigation and loading rather than
+  inferring it from whichever sidebar section happens to be selected later.
+  Back/Forward to an article opened from History preserves that origin and
+  does not record a visit. Following a link from that article to a different
+  article records a visit when the destination opens successfully.
+  Bulk Mark read does not record visits.
+- Show each entry once per History Collection, ordered by its latest qualifying
+  visit within that period. A qualifying visit in a later year does not remove
+  the article from a prior year's Collection.
+- Provide Today, Last 7 days, Last 30 days, YTD, and one Collection per prior
+  year with recorded history. The periods overlap; an article may appear in
+  multiple time-window Collections.
+- Use local calendar boundaries for Today, YTD, and annual Collections, and
+  elapsed time for Last 7 days and Last 30 days.
+- Allow History Collections to be pinned through the central pin store.
+  Disabling History hides its shortcuts without deleting their pins; enabling
+  it restores their visibility. Opening a History shortcut has History origin.
+- In History Collections, hide the Unread filter and treat a retained Unread
+  selection as All. Keep All, Saved, and text filtering available without
+  changing the retained reading-state filter for other Collections.
+- Preserve recorded history on disk across application restarts, including
+  while recording is disabled. Retain history indefinitely until cleared.
+- Scope recorded history to its library and include it in library backups.
+  Keep authoritative history outside the disposable derived database; recovery
+  must preserve it and rebuild any derived history queries from it.
+- Hide trashed articles from fresh History queries while retaining their visits;
+  Restore makes those visits visible again. Permanent article deletion removes
+  its recorded history. Preserve the established list-stability and permanent
+  deletion behavior.
+- Provide a separate **Clear History** button in Settings that removes all
+  recorded reading history without changing the recording preference. Keep
+  the button enabled whenever recording is enabled, including when history is
+  empty. When recording is disabled, enable the button only if history exists
+  on disk; otherwise disable it and show helper text explaining that there is
+  no history on disk.
+- In read-only libraries, allow History browsing when enabled but skip visit
+  writes. Recording, preference changes, pin changes, and Clear History require
+  library write access. This takes precedence over the button's normal enabled
+  state; explain unavailable actions without preventing article reading.
 - Keep reading history local and out of logs and diagnostics.
 - Keep reading history distinct from forward and back navigation history even if they share storage or events.
+- Increment the library storage minor version while the app remains at major
+  version 0.
 
 ## Remaining work
 
-- Decide which time windows to provide and whether their boundaries use calendar days or elapsed time.
-- Decide how reading history appears in the sidebar and how pinning works.
-- Decide how repeat visits, deleted entries, multiple libraries, and clearing are handled.
-- Determine whether reading history and persistent navigation history should share any underlying representation.
-- Implement and test recording, listing, time windows, pinning, and clearing.
+- Implement the authoritative history store, library-scoped preference, and
+  derived period queries using library paths, writer serialization, and
+  recoverable source-first writes. Keep recording and listing bounded in
+  memory at the declared design scale despite indefinite on-disk retention.
+- Carry visit origin and successful-open completion through article navigation,
+  Back/Forward, shortcuts, and link following. Add the History expander,
+  Collection navigation, filters, pin targets, and Settings controls.
+- Verify period boundaries and overlap, repeat visits across years, origin
+  suppression, successful versus failed openings, filters, library isolation,
+  backup/recovery, restart persistence, pause/resume, and Clear History button
+  states. Cover read-only libraries, pin visibility, Trash/Restore, permanent
+  deletion, interruption, and writes racing with clearing or disabling.
+- Document History ownership, recording semantics, Settings, navigation,
+  retention, and the storage-format change in durable documentation.
 
 ## References
 
-- `src/hooks/useRouter.tsx`
-- `backlog/enhancement__history--navigation-persistence.md`
-- `docs/principles/secure_by_default.md`
+- [Navigation](../../xaga/src/hooks/useRouter.tsx)
+- [Persistent navigation history](enhancement__history--navigation-persistence.md)
+- [Secure by default](../../xaga/docs/principles/secure_by_default.md)
+- [Collections](../../xaga/docs/architecture/organization_model.md#collections-and-identity)
+- [ListView behavior](../../xaga/docs/architecture/list_view.md)
+- [Library pins](../../xaga/docs/architecture/pins.md)
+- [Library layout](../../xaga/docs/architecture/library_layout.md)
+- [Design scale](../../xaga/docs/architecture/design_scale.md)
+- [Article deletion](../available/enhancement__delete-articles.md)
