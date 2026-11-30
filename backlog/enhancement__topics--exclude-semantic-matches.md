@@ -27,6 +27,12 @@ discovered results.
   exclusion embedding derived and recoverable from that durable definition.
 - Recompute the derived exclusion embedding when the exclusion text changes,
   remove it when the text is cleared, and rebuild it during embedding recovery.
+- If an exclusion has yet to be indexed, apply no exclusion. When existing
+  exclusion text changes, keep the last indexed exclusion active until the
+  replacement is ready. Clearing the text stops exclusion immediately.
+  An obsolete indexing result must not restore a cleared or superseded rule.
+- Increment the library storage minor version while the app remains at major
+  version 0.
 - Apply the same inclusion and exclusion semantics wherever Topic membership
   and counts are derived so the sidebar count and opened Topic list agree.
 
@@ -47,7 +53,8 @@ discovered results.
   dialog and inline **Add to Topic** creation flow.
 - Cover absent and cleared exclusions, positive-only matches, excluded matches,
   matches close to both descriptions, manual members that match the exclusion,
-  edits, recovery, counts, filters, and persisted-library compatibility.
+  edits while indexing is pending, clearing with work in flight, recovery,
+  counts, filters, and persisted-library compatibility.
 - Run Rust and frontend formatting, lint, tests, and the production build.
 - Document Topic inclusion, exclusion, manual-membership precedence, and derived
   embedding ownership in the durable architecture documentation.
