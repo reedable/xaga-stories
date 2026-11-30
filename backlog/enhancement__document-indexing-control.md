@@ -14,12 +14,15 @@ Scope and behavior need to be agreed before implementation.
   This includes Topic navigation, membership controls, relevance ordering,
   and the similarity check during Topic creation. Preserve saved Topic data.
 - Hide Sites and Tags while opted out.
-- Hide the Inspector’s Related tab while opted out. Skip its similarity
-  lookup even if Related was the selected tab.
+- Hide the entire Inspector and its entry points while opted out, for both
+  articles and annotations. Skip reads for the Related, Topics, and Tags
+  views, including when the Inspector was open at the time of opt-out.
 - Keep the list's text Filter available while opted out.
-- Preserve ordinary write operations and skip document embedding computation
-  while opted out. Continue maintaining the non-vector records used by
-  ordinary library browsing.
+- Preserve ordinary file writes while opted out. Skip embedding computation
+  and all LanceDB activity, including updates to non-vector records.
+- Keep All items and Feeds available from saved library files. Use the shared
+  Entry discovery path for All items and resolve saved Feed membership to
+  Entry records for Feeds.
 - Hide all unread counts while opted out, including All items and Feed
   counts. Suppress the count reads rather than displaying a zero fallback.
 
