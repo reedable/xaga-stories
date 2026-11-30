@@ -13,6 +13,8 @@ Scope and behavior need to be agreed before implementation.
 - Hide and disable Text Search and Topics while the user is opted out.
   This includes Topic navigation, membership controls, relevance ordering,
   and the similarity check during Topic creation. Preserve saved Topic data.
+- Hide the Inspector’s Related tab while opted out. Skip its similarity
+  lookup even if Related was the selected tab.
 - Keep the list's text Filter available while opted out.
 - Preserve ordinary write operations and skip document embedding computation
   while opted out. Continue maintaining the non-vector records used by
@@ -22,8 +24,6 @@ Scope and behavior need to be agreed before implementation.
 
 - Define how the opt-out takes effect for queued and running embedding work,
   including during startup and recovery.
-- Decide whether the Inspector’s Related tab can use saved vectors while
-  opted out.
 - Decide how to retain existing vectors and catch up when indexing is enabled
   again.
 - Define where the preference is stored, which libraries it affects, and how
