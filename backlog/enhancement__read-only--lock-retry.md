@@ -10,20 +10,39 @@ change in the running instance so the user can keep browsing.
 - If writable, validate the existing held lock against the current library
   lock file. Keep the handle when valid. Use the held file's identity and
   the identity at the lock path to validate ownership.
-- If read-only due to lock contention, check library compatibility and make
-  one nonblocking acquisition attempt if compatible. Remain read-only if
-  acquisition fails. Focus is the trigger, with no polling or prompt.
-- On acquisition, refresh the library read state and initialize write
-  services before admitting writes. Release the acquired lock and remain
-  read-only if the transition fails.
+- Keep the existing startup **Continue read-only** choice. Start focus-based
+  acquisition only after the user continues past that startup choice.
+- Allow acquisition for instances that opened read-only due to lock
+  contention or later lost write ownership. Check library compatibility and
+  make one nonblocking acquisition attempt if compatible. An instance that
+  opened with an incompatible library must reopen it after conversion,
+  including when another process performed the conversion. Defer acquisition while
+  the embedding model is unavailable or still initializing. Remain read-only
+  without holding a write lock in those cases. Focus triggers acquisition
+  without polling or a new prompt.
+- After acquisition, recheck compatibility under the lock, refresh the
+  library read state, initialize write services, and wait for recovery to
+  reconcile index records with saved files before admitting writes. Deferred
+  vector computation can continue afterward. An incomplete source walk
+  that withholds absence-based deletions does not satisfy this check, even
+  if ordinary startup recovery would report success. If any step
+  fails, stop partially initialized write services, release the lock, and
+  remain read-only.
 - If ownership cannot be validated, immediately stop admitting writes and
   fail queued writes that have not started. Stop write services and prevent
-  in-flight operations from starting further durable writes once failure is
-  detected. Report failed operations and preserve already committed changes
-  for recovery. Ordinary shutdown with a valid lock retains its drain behavior.
+  in-flight operations from starting further live file commits or database
+  mutations once failure is detected. An atomic rename already submitted to
+  the OS or a database mutation already submitted to LanceDB may finish.
+  Staged files whose rename has not been submitted must not be published.
+  Report failed operations and preserve committed changes for recovery.
+  Complete teardown before a later focus can try acquisition again, with
+  the same compatibility and model checks. Ordinary shutdown with a valid
+  lock retains its drain behavior.
 - Keep the writer as the source of write availability. Serialize focus checks
-  with transitions and shutdown. Publish `library:mode-changed` only when
-  the corresponding state is established.
+  with transitions, explicit library upgrade, library switching, and shutdown.
+  Preserve the existing restart requirement after explicit upgrade. Publish `library:mode-changed` only when
+  the corresponding state is established. Refresh the read-only explanation,
+  write controls, and native import menu in both directions.
 
 ## Remaining work
 
@@ -32,7 +51,10 @@ change in the running instance so the user can keep browsing.
 - Verify valid ownership is retained, contention leaves the app read-only,
   focus after writer exit enables writes, and invalidated ownership disables
   writes. Cover queued and active writes, initialization failure, repeated
-  focus events, incompatible libraries, and shutdown during a transition.
+  focus events, incompatible libraries, the startup choice, model readiness,
+  recovery completion and failure (including an unreadable source), later focus after teardown, and shutdown
+  during a transition. Verify ownership loss between successive commits and
+  after a commit is already submitted.
 - Document the focus checks, transitions, and limits of advisory locking.
 
 ## References
