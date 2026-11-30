@@ -22,15 +22,13 @@ Scope and behavior need to be agreed before implementation.
 - Hide all unread counts while opted out, including All items and Feed
   counts. Suppress the count reads rather than displaying a zero fallback.
 
-- Rule out filesystem scans that read every Entry and parse its URL to
-  build Sites while opted out. That approach does not meet Xaga’s
-  multi-million-Entry design target.
-
 ## Remaining work
 
 - Define how the opt-out takes effect for queued and running embedding work,
   including during startup and recovery.
-- Decide how Sites should behave while opted out.
+- Decide how Sites should behave while opted out. Rebuilding Sites by
+  reading every Entry and parsing its URL was ruled out at Xaga’s
+  multi-million-Entry design target.
 - Decide how to retain existing vectors and catch up when indexing is enabled
   again.
 - Define where the preference is stored, which libraries it affects, and how
