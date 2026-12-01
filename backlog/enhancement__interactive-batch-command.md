@@ -4,6 +4,14 @@
 
 Feed refresh, feed import, bookmark import, bulk state changes, and rapid Topic membership edits enqueue per-item Interactive jobs. Each state or membership job can replace rows independently, increasing commit and compaction work during bursts.
 
+### Evidence and examples
+
+The original incident involved delayed read-state updates and slow list reads
+during sustained Interactive work. The service now compacts during Interactive
+work. The user reports not seeing the slowdown for months. The current story
+has no measurements showing a user-visible benefit from batching after the
+compaction fix.
+
 ## Requirements
 
 - Preserve Interactive precedence, writer serialization, per-entry domain events, and backend-authoritative UI state.
