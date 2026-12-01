@@ -73,11 +73,15 @@ starts.
 
 ## Remaining work
 
-- Trace article ownership, membership references, annotation storage, cache
-  removal, and navigation to identify the changes required for deletion.
-- Preserve the existing Feed-independent Article identity and serialized
-  create-if-absent ingestion behavior when adding Trash lookup support.
-- Refine the implementation and verification work from the chosen behavior.
+- Implement Trash lookup and writer operations while preserving Feed-independent
+  Article identity and serialized create-if-absent ingestion.
+- Verify that Move to Trash and Restore preserve article content, annotations,
+  and favicon display. Verify that Empty Trash retains shared icons with a
+  surviving reference, removes an icon after its last reference is deleted, and
+  skips icon removal when a read fails or an in-progress save makes the
+  reference check inconclusive.
+- Verify reader and list behavior, read-only gating, authoritative reference
+  cleanup, Feed refresh races, interruption, and recovery.
 
 ## References
 
