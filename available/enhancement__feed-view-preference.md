@@ -22,6 +22,10 @@ Feed the user opened it from.
 - Use the opening Feed’s preference for both article loading and reading
   pane presentation. Opening an article without a Feed context uses the
   global default. Preserve the opening context through Back/Forward.
+- Offer a Summary/Reader switch in the article pane for a temporary
+  override of the currently open article’s view. Keep the choice in
+  presentation state. Opening another article uses its applicable default.
+  The switch leaves both the Feed preference and global default intact.
 - Clearing a Feed override restores inheritance. Changing a Feed override
   leaves the global setting intact. Preserve existing fallback when the
   preferred article content is unavailable.
@@ -34,7 +38,8 @@ Feed the user opened it from.
   resolution between article loading and presentation.
 - Verify inheritance, both explicit choices, clearing an override, opening
   the same article from different Feeds and from All items, Back/Forward,
-  refresh, and read-only behavior. Update the User Guide and storage docs.
+  refresh, temporary switching without changing saved defaults, and
+  read-only behavior. Update the User Guide and storage docs.
 
 ## References
 
