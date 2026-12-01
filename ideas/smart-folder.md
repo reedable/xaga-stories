@@ -9,17 +9,23 @@ membership changes as the library changes.
 - Let users save the criteria behind a view under a name and reopen it
   from Shortcuts without rebuilding the filter. Shortcuts and Smart Folders
   are available only while indexing is enabled.
-- Store the criteria. Derive membership from the library
-  when the view is opened and follow the applicable ListView update rules
-  while it is open.
+- Create Smart Folders from the existing Shortcuts section header action,
+  alongside creation of regular shortcut groups.
+- Store the criteria. Derive membership from the library when the view is
+  opened and follow the applicable ListView update rules while it is open.
 - Combine all supplied criteria with AND:
-  - Topics: match every selected Topic.
+  - Topics: reference every selected Topic by its stable ID. Use the same
+    membership logic as Topic browsing so changes to that logic apply to
+    Smart Folders automatically.
   - Tags: match every selected Tag by its stable ID. Resolve its current
     name for display so renaming a Tag leaves the criterion intact.
   - Read status: match Read or Unread, as selected.
   - Colors: match any selected color.
   - Document type: match Text or PDF, as selected.
-  - Date range: match a relative or absolute date range.
+  - Date range: match a relative or absolute range against the effective
+    date used for display. Share one date-precedence rule with display. The
+    current order is updated, published, then created. Changes to the rule
+    apply to both uses.
 - Let users inspect and edit the saved criteria, rename the view, and
   remove the Smart Folder without deleting its matching items.
 - Before deleting a Tag or Topic, warn the user by naming the Smart Folders
@@ -43,15 +49,17 @@ membership changes as the library changes.
 
 ## Questions for review
 
-- Which date should a range apply to, and which relative ranges should the
-  UI offer?
-- Where should users create Smart Folders?
+- Which relative ranges should the UI offer?
+- Consider renaming shortcut Group to Folder in the UI so the creation
+  choices can read Folder and Smart Folder.
 - Does a read-later workflow also need reminders? A Smart Folder supplies
   the list. Reminder timing and delivery are separate questions.
 
 ## References
 
 - [Finder Smart Folders](https://support.apple.com/en-ie/guide/mac-help/mchlp2804/27/mac/27)
+- [Shortcuts header action](../../xaga/src/components/sidebar/ShortcutList.tsx)
+- [Display date precedence](../../xaga/src/utils/formatDate.ts)
 - [ListView behavior](../../xaga/docs/architecture/list_view.md)
 - [Combined text and tag filter](../available/enhancement__tags--filter-current-list.md)
 - [Sidebar and EntityList filter review](../available/spike__tags--filter-cohesion.md)
