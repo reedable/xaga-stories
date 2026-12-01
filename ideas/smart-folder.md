@@ -14,13 +14,24 @@ membership changes as the library changes.
   while it is open.
 - Combine all supplied criteria with AND:
   - Topics: match every selected Topic.
-  - Tags: match every selected Tag.
+  - Tags: match every selected Tag by its stable ID. Resolve its current
+    name for display so renaming a Tag leaves the criterion intact.
   - Read status: match Read or Unread, as selected.
   - Colors: match any selected color.
   - Document type: match Text or PDF, as selected.
   - Date range: match a relative or absolute date range.
 - Let users inspect and edit the saved criteria, rename the view, and
   remove the Smart Folder without deleting its matching items.
+- Before deleting a Tag or Topic, warn the user by naming the Smart Folders
+  that reference it. After deletion, those folders enter an informational
+  Error state and remain unusable until the user updates their criteria.
+  Keep the affected folders visible in Shortcuts while indexing is enabled.
+  Show the state on the folder and explain which criterion needs attention.
+  The deletion warning is the point at which Xaga calls for attention; the
+  later Error state requires no additional alert.
+- Treat a Tag merge as deletion of the retired Tag ID for Smart Folders.
+  Name affected folders in the merge warning and put them in Error after
+  the merge. Criteria that reference the surviving ID remain usable.
 
 ## Examples
 
@@ -35,7 +46,6 @@ membership changes as the library changes.
 - Which date should a range apply to, and which relative ranges should the
   UI offer?
 - Where should users create Smart Folders?
-- How should saved criteria behave when a referenced Topic or Tag becomes unavailable?
 - Does a read-later workflow also need reminders? A Smart Folder supplies
   the list. Reminder timing and delivery are separate questions.
 
