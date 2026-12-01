@@ -5,7 +5,10 @@
 Reproduce the conditions of the earlier Interactive queue slowdown using
 today’s code and report the result to the user.
 
-### Motivation
+### Question
+
+Does sustained Interactive work still delay read-state updates, slow list
+reads, or stall embedding progress?
 
 In the original incident, sustained Interactive work coincided with delayed
 read-state changes, stalled embeddings, and slow list reads. Xaga now compacts
@@ -20,10 +23,11 @@ Include Interactive queue depth or drain time, read-state visibility latency,
 list latency, commit and compaction timings, and embedding progress. Include
 reproduction steps and any limits of a negative result.
 
-### Possible decisions
+### Implications
 
-The report can inform closing the batching proposal, keeping it for larger
-workloads, or scoping a follow-up to a measured bottleneck.
+If the slowdown reproduces, the measurements can identify the bottleneck
+and inform a follow-up. If it does not reproduce, the report establishes
+which workloads were tested and what remains unverified.
 
 ## Requirements
 

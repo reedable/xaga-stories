@@ -68,9 +68,9 @@ Transient task documents use these sections, in order:
 - **Remaining work** — concrete outstanding changes, investigations, and dependencies. Describe current behavior only when needed to explain a gap.
 - **References** — links to relevant durable documentation, code, and related tasks.
 
-Every `test__` story states its **Motivation**, **Outcome**, and **Possible
-decisions**. Explain why the test is needed, what evidence the report to the
-user must contain, and what decisions the results could inform. Keep product
+Every `test__` story states its **Question**, **Outcome**, and **Implications**.
+State what the test should confirm or find out, what evidence the report to the
+user must contain, and what the possible results would mean. Keep product
 changes in a separate story.
 
 When reformatting a story, preserve the evidence and examples that still matter
