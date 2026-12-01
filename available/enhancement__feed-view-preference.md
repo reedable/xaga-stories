@@ -14,8 +14,11 @@ Feed the user opened it from.
 ## Requirements
 
 - Offer Use global default, Summary, and Reader in Feed settings.
-- Store the preference with the local Feed record and preserve it through
-  refresh and reopening. Existing Feeds inherit the global default.
+- Store the override as a local Feed-level extension in the existing
+  `urn:xaga:atom` namespace in `<library>/metadata/feeds/<id>.atom`. Store
+  Summary or Reader explicitly. An absent field means Use global default.
+  Preserve the local value across refresh and reopening. Incoming Feed
+  content cannot set or overwrite it.
 - Use the opening Feed’s preference for both article loading and reading
   pane presentation. Opening an article without a Feed context uses the
   global default. Preserve the opening context through Back/Forward.
@@ -36,6 +39,7 @@ Feed the user opened it from.
 ## References
 
 - [Default article view](../../xaga/docs/user_guide.md)
+- [Local Feed metadata](../../xaga/docs/architecture/feed_refresh.md)
 - [Feed settings dialog](../../xaga/src/components/dialogs/EditFeedDialog.tsx)
 - [Article loading and view selection](../../xaga/src/components/content/EntityView.tsx)
 - [ListView navigation](../../xaga/docs/architecture/list_view.md)
