@@ -1,0 +1,49 @@
+# Test responsiveness during sustained Interactive work
+
+## Summary
+
+Reproduce the conditions of the earlier Interactive queue slowdown using
+today’s code and report the result to the user.
+
+### Motivation
+
+In the original incident, sustained Interactive work coincided with delayed
+read-state changes, stalled embeddings, and slow list reads. Xaga now compacts
+during Interactive work. The user has not seen the slowdown for months, so
+test whether a similar condition still occurs before pursuing batching.
+
+### Outcome
+
+Report the tested commit, environment, fixture size and workload, and elapsed
+time. State whether the symptoms reproduced and under what conditions.
+Include Interactive queue depth or drain time, read-state visibility latency,
+list latency, commit and compaction timings, and embedding progress. Include
+reproduction steps and any limits of a negative result.
+
+### Possible decisions
+
+The report can inform closing the batching proposal, keeping it for larger
+workloads, or scoping a follow-up to a measured bottleneck.
+
+## Requirements
+
+- Use an isolated, disposable library and synthetic input. Exercise sustained
+  Interactive ingestion or state updates while reading lists and marking
+  individual entries read. Include a baseline without the burst and test at
+  Xaga’s declared design scale or report the largest scale reached.
+- Exercise the current compaction schedule and production queue behavior.
+  Limit changes to fixtures, test coverage, and measurement.
+
+## Remaining work
+
+- Run the baseline and burst scenarios. Verify committed read state reaches
+  the UI and check whether list reads or embedding progress degrade as work
+  accumulates.
+- Deliver the report to the user.
+
+## References
+
+- [Original incident](https://github.com/reedable/xaga/blob/a72c7a4/docs/backlog/interactive_batch_command.md)
+- [Current Interactive service loop](../../xaga/crates/xaga-core/src/embeddings/service.rs)
+- [Design scale](../../xaga/docs/architecture/design_scale.md)
+- [Batching proposal](../backlog/enhancement__interactive-batch-command.md)
