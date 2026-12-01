@@ -9,8 +9,9 @@ membership changes as the library changes.
 - Let users save the criteria behind a view under a name and reopen it
   from Shortcuts without rebuilding the filter. Shortcuts and Smart Folders
   are available only while indexing is enabled.
-- Create Smart Folders from the existing Shortcuts section header action,
-  alongside creation of regular shortcut groups.
+- Rename shortcut Group to Folder in the user interface. The existing
+  Shortcuts section header action offers Folder and Smart Folder as its
+  creation choices.
 - Store the criteria. Derive membership from the library when the view is
   opened and follow the applicable ListView update rules while it is open.
 - Combine all supplied criteria with AND:
@@ -50,8 +51,6 @@ membership changes as the library changes.
 ## Questions for review
 
 - Which relative ranges should the UI offer?
-- Consider renaming shortcut Group to Folder in the UI so the creation
-  choices can read Folder and Smart Folder.
 - Does a read-later workflow also need reminders? A Smart Folder supplies
   the list. Reminder timing and delivery are separate questions.
 
