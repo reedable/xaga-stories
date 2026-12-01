@@ -68,6 +68,11 @@ Transient task documents use these sections, in order:
 - **Remaining work** — concrete outstanding changes, investigations, and dependencies. Describe current behavior only when needed to explain a gap.
 - **References** — links to relevant durable documentation, code, and related tasks.
 
+Every `test__` story states its **Motivation**, **Outcome**, and **Possible
+decisions**. Explain why the test is needed, what evidence the report to the
+user must contain, and what decisions the results could inform. Keep product
+changes in a separate story.
+
 When reformatting a story, preserve the evidence and examples that still matter
 to implementation or verification. Keep the details in the story even when a
 reference also points to their source. Distinguish observed results from
@@ -95,13 +100,14 @@ from sorting together; standalone stories do not need one. A category names why
 the item was raised, rather than the kind of implementation needed to finish it. Two tasks requiring
 the same kind of code change can therefore carry different categories.
 
-The label is one of five words:
+The label is one of six words:
 
-- **`compliance`** — raised by a security, accessibility, policy, or legal concern. This category takes precedence over the other four; accessibility is a requirement, not an enhancement.
+- **`compliance`** — raised by a security, accessibility, policy, or legal concern. This category takes precedence over the other categories; accessibility is a requirement, not an enhancement.
 - **`defect`** — raised because current behavior is defective relative to its documented or intended behavior.
 - **`enhancement`** — raised because new or better product capability is wanted, whether the capability is entirely new or changes existing behavior.
 - **`refactor`** — raised because of an internal structure or quality concern with a known target and no intended behavior change.
 - **`spike`** — raised because an open design decision, unverified assumption, or unmeasured behavior must be resolved before the work can be scoped.
+- **`test`** — test-only work to verify current behavior and report the results to the user.
 
 `compliance` wins when more than one category applies. Among the remaining categories,
 classify by why the item was raised rather than guessing how it will eventually be
