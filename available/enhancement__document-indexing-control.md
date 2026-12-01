@@ -16,7 +16,8 @@ available for libraries with indexing off.
 - Hide and disable Text Search and Topics while the user is opted out.
   This includes Topic navigation, membership controls, relevance ordering,
   and the similarity check during Topic creation. Preserve saved Topic data.
-- Hide Sites and Tags while opted out.
+- Hide Sites, Tags, and Shortcuts while opted out. Shortcut navigation is
+  available only while indexing is enabled.
 - Hide the entire Inspector and its entry points while opted out, for both
   articles and annotations. Skip reads for the Related, Topics, and Tags
   views, including when the Inspector was open at the time of opt-out.
