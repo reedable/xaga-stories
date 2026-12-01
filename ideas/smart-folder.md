@@ -7,7 +7,7 @@ membership changes as the library changes.
 ## Draft requirements
 
 - Let users save the criteria behind a view under a name and reopen it
-  later without rebuilding the filter.
+  from Shortcuts without rebuilding the filter.
 - Store the criteria. Derive membership from the library
   when the view is opened and follow the applicable ListView update rules
   while it is open.
@@ -33,8 +33,7 @@ membership changes as the library changes.
 
 - Which date should a range apply to, and which relative ranges should the
   UI offer?
-- Where should users create and open Smart Folders? Should they be pinnable
-  alongside other library views?
+- Where should users create Smart Folders?
 - How should saved criteria behave when a referenced Topic or Tag becomes unavailable, or indexing is disabled?
 - Does a read-later workflow also need reminders? A Smart Folder supplies
   the list. Reminder timing and delivery are separate questions.
