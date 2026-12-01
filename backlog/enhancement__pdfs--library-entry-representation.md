@@ -1,4 +1,4 @@
-# Represent stored PDFs as library Entries
+# Extract and index text from stored PDFs
 
 ## Summary
 
