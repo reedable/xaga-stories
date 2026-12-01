@@ -1,16 +1,14 @@
 # Tagging Beyond Entries
 
-The more specific [tag filters and annotation tagging idea](tag-filters-and-annotation-tagging.md)
-explores filtering within existing browsing views and directly tagging Annotations.
-
-Tags can theoretically organize Feeds, Topics, Sites, Notes, and annotations as
-well as Entries. Initial implementation covers Entries/Articles only.
+Tags can theoretically organize Feeds, Topics, Sites, and Notes as well as
+articles and annotations. Xaga already supports direct tagging of articles
+and annotations. [Filtering within a collection](../available/enhancement__tags--filter-current-list.md)
+is tracked separately.
 
 Broader support needs a UI/UX rethink. An Entry result opens the reader; a Feed,
 Topic, or Site is itself a browsing target. Mixing those in a tag-filtered
 article list introduces a second navigation level and makes selection behavior
-less predictable. Annotation tagging also needs an explicit selected-annotation
-context and assignment controls.
+less predictable.
 
 Explore separate browsing surfaces or grouping by target type, and how users
 assign labels without confusing collection labels with labels on member
@@ -21,5 +19,5 @@ that preserves readable names and normalized-hostname identity, including when
 the Site has no current articles. Account for external file edits, library
 isolation, and rename/delete transitions across any additional assignment stores.
 
-The Entry-only model should permit future coverage without claiming that a
+The current assignment model should permit future coverage without claiming that a
 single mixed-entity browser or Inspector interaction is already designed.

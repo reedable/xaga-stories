@@ -44,5 +44,4 @@ lands so the review reflects the implemented interaction.
 
 - [Sidebar filter](../../xaga/src/components/sidebar/Sidebar.tsx)
 - [EntityList filter and data loading](../../xaga/src/components/list/useEntityListData.ts)
-- [Navigate to related Topics idea](../ideas/navigate-to-related-topics.md)
 - [ListView behavior](../../xaga/docs/architecture/list_view.md)

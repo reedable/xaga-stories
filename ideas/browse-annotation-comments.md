@@ -15,5 +15,5 @@ passage and article context to remain understandable; showing comments alongside
 all highlights preserves context but may make the user's writing harder to find.
 The presentation and filtering behavior remain open for refinement.
 
-Related ideas: [Annotation Inspector](annotation-inspector.md) and
-[Article Bookmark Comments](article-bookmark-comments.md).
+Related stories: [Inspector comments](../available/enhancement__inspector--comments.md)
+and [Article comment storage](../available/enhancement__inspector--article-comment-storage.md).
