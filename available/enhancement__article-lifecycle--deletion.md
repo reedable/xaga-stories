@@ -38,6 +38,11 @@ starts.
   Fresh normal collection queries exclude trashed Articles and annotations.
 - Empty Trash permanently removes the trashed Articles and their annotations
   and removes their pins and Topic references from authoritative stores.
+- Preserve favicon references on Move to Trash and Restore. On Empty Trash,
+  consider only shared favicons referenced by the articles being deleted.
+  Remove a candidate only when no retained article, including any still in
+  Trash, references it. Keep the icon if reference checks are incomplete or
+  cannot account for in-progress saves.
 - On permanent deletion, retain matching entries in saved Feed `.atom` files
   and mark them with `<xaga:deleted>true</xaga:deleted>` in the existing
   `urn:xaga:atom` namespace. Exclude marked entries from Feed membership and
