@@ -9,7 +9,7 @@ and on the list and reader currently open.
 ## Sequencing
 
 Land this story before [Reading history](enhancement__article-lifecycle--reading-history.md)
-starts.
+and [Inspector removal](enhancement__inspector--removal.md) start.
 
 ## Requirements
 
