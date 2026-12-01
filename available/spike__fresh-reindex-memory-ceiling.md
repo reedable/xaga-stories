@@ -19,6 +19,11 @@ at the design target.
 - Keep bulk database insertion and embedding backpressure compatible with priority-tier fairness and shutdown behavior.
 - Do not replace memory pressure with unbounded file rereads or queued identifiers.
 
+- Increase a synthetic workload toward the documented design scale in stages.
+  Record Entry and Topic counts, payload sizes, peak memory, and queue depth.
+  Set a memory budget based on available RAM before the run. Stop before
+  exhausting it and report the largest completed stage and the limiting phase.
+
 ## Remaining work
 
 - Measure peak memory and queue depth at the [multi-million-Entry design target](../../xaga/docs/architecture/design_scale.md). Include corpus-sized collections retained outside the embedding queue, such as the Topic list used for reverse-index reconciliation.

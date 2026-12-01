@@ -5,6 +5,19 @@
 Verify bookmark import through the macOS File menu in a disposable library.
 Import may be broken. No failure has been confirmed.
 
+### Question
+
+Does native bookmark import preserve the expected saved state on success,
+cancellation, and file-size refusal?
+
+### Outcome
+
+Report which scenarios pass and give reproducible evidence for any failure.
+
+### Implications
+
+File confirmed defects separately. Passing checks close the verification task.
+
 ## Requirements
 
 - Limit work to verification, test coverage, and reporting. Record any

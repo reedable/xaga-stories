@@ -2,9 +2,8 @@
 
 ## Summary
 
-Let a user give a Topic an optional **Exclude** description so articles that
-match an unwanted semantic class are omitted from that Topic's automatically
-discovered results.
+Let a user give a Topic an optional **Exclude** description so automatically matched
+articles and annotations that fit an unwanted semantic class are omitted.
 
 ## Requirements
 
@@ -14,15 +13,16 @@ discovered results.
   candidate semantic matches.
 - Apply hard-exclusion semantics: omit a candidate when its similarity to the
   **Exclude** description meets or exceeds the exclusion threshold.
-- Apply **Exclude** only to automatically discovered semantic matches. Preserve
-  manually added articles and annotations because their membership records an
-  explicit user decision.
+- Apply **Exclude** to automatically matched articles and annotations.
+  Preserve manually added articles and annotations even when they match
+  **Exclude**.
 - Keep existing Topics fully backward compatible: a Topic without a non-empty
   **Exclude** description must return the same results it does today.
 - Present the field as **Exclude**, not as a generative-model "negative prompt,"
-  and explain that it describes articles the Topic should omit.
+  and explain that it describes automatic matches the Topic should omit.
 - Expose an independently adjustable exclusion threshold alongside the existing
-  inclusion threshold.
+  inclusion threshold. Use the existing Topic threshold default and input
+  rules for the exclusion control.
 - Persist authored exclusion text and its threshold with the Topic. Keep any
   exclusion embedding derived and recoverable from that durable definition.
 - Recompute the derived exclusion embedding when the exclusion text changes,
@@ -52,7 +52,8 @@ discovered results.
 - Add **Exclude** and its threshold to the shared Topic form used by the Topic
   dialog and inline **Add to Topic** creation flow.
 - Cover absent and cleared exclusions, positive-only matches, excluded matches,
-  matches close to both descriptions, manual members that match the exclusion,
+  matches close to both descriptions, automatic and manual annotations that
+  match the exclusion, manually added articles that match the exclusion,
   edits while indexing is pending, clearing with work in flight, recovery,
   counts, filters, and persisted-library compatibility.
 - Run Rust and frontend formatting, lint, tests, and the production build.

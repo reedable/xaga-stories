@@ -2,14 +2,18 @@
 
 ## Summary
 
-The loader selects one `rel="icon"` URL and falls back to `/favicon.ico`. It does not consider touch or manifest icons and cannot try another candidate when acquisition fails.
+The loader selects one `rel="icon"` URL and falls back to `/favicon.ico`. It cannot try another candidate when acquisition fails. Use macOS Safari tabs
+as the reference for candidate selection and fallback.
 
 ## Requirements
 
-- Use a deterministic candidate order covering declared icons, touch icons,
-  icons from the page’s web manifest, and `/favicon.ico`.
-- Resolve relative page-declared links against the document base URL.
-  Resolve relative manifest icon URLs against the manifest URL.
+- Match observable macOS Safari tab icon selection where supported by Xaga’s
+  isolated loader and validator. Use Safari tabs as the reference surface.
+- Resolve relative page-declared links against the document base URL and
+  relative manifest icon URLs against the manifest URL. Verify which origin
+  Safari uses for the conventional `/favicon.ico` request when the page
+  declares a cross-origin base URL. Apply the loader’s destination policy
+  to every resolved URL.
 - Try the next candidate when a candidate cannot be fetched or validated.
 - Prefer an appropriate display size without stretching nonsquare images.
 - Keep acquisition in the isolated loader and render only persisted local bytes in the main window.
@@ -17,13 +21,23 @@ The loader selects one `rel="icon"` URL and falls back to `/favicon.ico`. It doe
 
 ## Remaining work
 
-- Replace the current exact `32x32`, then `16x16` preference with ordered candidate discovery covering the required icon sources and size forms.
-- Add touch-icon and web-manifest discovery under the existing loader network
-  policy. Bound manifest reads and candidate attempts within the loader’s
-  acquisition limits. A failed or invalid manifest must allow fallback.
+Start with the Safari investigation below. Its observations determine which
+candidate sources the implementation needs to support.
+
+- Before choosing the order, use controlled pages in macOS Safari with fresh
+  hostnames to avoid cached icons. Serve distinct icons for each source and
+  record both the icon shown in the tab and the requests received. Cover
+  declared icons, touch icons, manifest icons, and `/favicon.ico` alone and
+  in competition. Test missing and invalid candidates, equal-size candidates,
+  multi-size declarations, `sizes="any"`, and a cross-origin base URL. Record
+  the Safari version and observed behavior.
+- Implement the observed precedence and size preferences within the loader’s
+  existing network, validation, and acquisition limits. If Safari tabs do not
+  use a candidate source in the controlled cases, omit that source from tab
+  matching. Document any difference required by Xaga’s loader or validator.
 - Pass multiple candidates through the loader so acquisition can continue after a fetch or validation failure.
 - Verify candidate ordering, relative page and manifest URLs, an icon found
-  only in a manifest, fallback after an invalid manifest or failed icon, a
+  only in a manifest if Safari tabs use it, fallback after a failed icon, a
   changed favicon URL, read-only display, and late loader callbacks.
 - Verify the discovery and fallback behavior in the native webviews on macOS.
 

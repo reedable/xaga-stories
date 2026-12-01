@@ -12,6 +12,8 @@ Show an approximate reading time based on the article body Xaga displays.
   views without readable article body text.
 - Use a documented reading rate and rounding rule. Account for text where
   spaces do not reliably separate words.
+- Use the reading pane’s existing body selection. An article title or Feed
+  summary used as a fallback does not count as article body text.
 - Recalculate when the rendered body changes. Keep the estimate in the
   presentation layer and leave saved article records and the index untouched.
 

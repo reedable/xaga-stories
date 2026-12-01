@@ -38,21 +38,39 @@ and [Inspector removal](enhancement__inspector--removal.md) start.
   Fresh normal collection queries exclude trashed Articles and annotations.
 - Empty Trash permanently removes the trashed Articles and their annotations
   and removes their pins and Topic references from authoritative stores.
+- Treat a stored PDF and its article records as one Trash item. Move the PDF
+  bytes and all of its Markdown records into Trash together, including a PDF
+  companion shadowed by a canonical Entry. Preserve the canonical Entry’s
+  precedence so a companion cannot reappear as a separate active Article.
+  Keep the PDF viewable in Trash. Restore the files to their original
+  locations together, and remove them together on Empty Trash.
+- Keep article-local images available throughout Trash and Restore. Preserve
+  their saved references and resolve them by the original Entry ID through
+  the library resource API. On Empty Trash, remove the deleted Entry’s image
+  directory after removing its Markdown records, following the existing
+  resource deletion order.
 - Preserve favicon references on Move to Trash and Restore. On Empty Trash,
   consider only shared favicons referenced by the articles being deleted.
   Remove a candidate only when no retained article, including any still in
   Trash, references it. Keep the icon if reference checks are incomplete or
   cannot account for in-progress saves.
-- On permanent deletion, retain matching entries in saved Feed `.atom` files
-  and mark them with `<xaga:deleted>true</xaga:deleted>` in the existing
-  `urn:xaga:atom` namespace. Exclude marked entries from Feed membership and
-  counts and prevent Feed refresh from recreating their Articles. Preserve
-  markers through parsing, serialization, refresh, and recovery, including
-  refreshes concurrent with Empty Trash.
-- Do not write deletion markers on Move to Trash. Keep the saved Feed entries
-  unchanged while the Article is trashed; its storage location determines
-  Trash state. Feed ingestion must recognize Articles in Trash as existing
-  and leave them untouched, including when encountered through another Feed.
+- Empty Trash records Feed suppression in the matching entries of saved Feed
+  `.atom` files. Keep those entries and set
+  `<xaga:deleted>true</xaga:deleted>` in the existing `urn:xaga:atom` namespace.
+  The marker belongs to the saved Feed entry. This story adds no library-wide
+  deleted-URL list and does not suppress first appearances in Feeds without
+  a matching marked entry.
+- Within a Feed, match suppression by the Article’s normalized URL so a
+  changed upstream Atom ID cannot bypass that Feed’s existing marker. Cover
+  this case in the refresh test.
+- Exclude marked entries from Feed membership and counts. Refresh must carry
+  the marker forward on the matching entry and must not recreate its Article.
+  Preserve the marker through parsing, serialization, and recovery, including
+  when a Feed refresh overlaps Empty Trash.
+- Move to Trash and Restore do not write Feed deletion markers. While an Article
+  is in Trash, its storage location determines its Trash state. Ingestion
+  must recognize that Article as existing and leave it untouched, including
+  when another Feed encounters it.
 - Explicitly saving a URL whose Article is in Trash offers to restore the
   existing Article and its annotations. Do not create a duplicate or silently
   restore it; declining leaves the trashed Article unchanged.
@@ -71,6 +89,9 @@ and [Inspector removal](enhancement__inspector--removal.md) start.
 - Increment the library storage minor version while the app remains at major
   version 0.
 
+- If any Restore destination is occupied, report the conflict and keep the
+  complete Trash item available to retry. Preserve the occupied files.
+
 ## Remaining work
 
 - Implement Trash lookup and writer operations while preserving Feed-independent
@@ -80,6 +101,15 @@ and [Inspector removal](enhancement__inspector--removal.md) start.
   surviving reference, removes an icon after its last reference is deleted, and
   skips icon removal when a read fails or an in-progress save makes the
   reference check inconclusive.
+- Verify article-local images still display in Trash and after Restore.
+  Verify Empty Trash removes the deleted Entry’s image directory and preserves
+  image directories belonging to retained articles.
+- Verify PDF viewing in Trash, restoration to the original locations, and
+  permanent deletion for both companion-only PDFs and PDFs with a canonical
+  Entry. Verify a shadowed companion never appears as a separate active Article.
+- Verify Empty Trash marks matching entries across saved Feeds, a refresh of
+  a marked entry does not recreate the Article, and an unmarked entry is not
+  suppressed by a marker in another Feed after permanent deletion.
 - Verify reader and list behavior, read-only gating, authoritative reference
   cleanup, Feed refresh races, interruption, and recovery.
 

@@ -2,26 +2,14 @@
 
 ## Summary
 
-Give users a place to revisit meaningful errors after a toast disappears, and
-improve how Xaga explains failures that affect what the user tried to do.
-
-### Evidence and examples
-
-The shared error sink queues one toast at a time. Ordinary toasts expire;
-article notifications with diagnostics offer **Details** and stay until
-dismissed. A user who opens a particular saved article benefits from knowing
-that Xaga could not read it. A background scan can encounter an unreadable
-article without evidence that it mattered to the user.
+Give users a place to revisit errors already surfaced through Xaga’s shared
+error sink after the toast disappears. Auditing error coverage or changing which
+failures trigger notifications is outside this story.
 
 ## Requirements
 
-- Surface an error when it has a tangible consequence for the user, such as a
-  failed action they can retry or a saved item they explicitly tried to open.
-  Keep background validation failures in diagnostics when their relevance to
-  the user's task is unknown.
-- Let users revisit surfaced errors after the toast disappears. Use plain
-  language for the consequence and any available next step. Keep technical
-  details behind the existing diagnostics affordance where available.
+- Retain errors from the existing shared error sink. Reuse their user-facing
+  messages and any available diagnostics.
 - Present the error console in a separate window, following the existing
   Main/Settings window pattern. Open or focus it from the macOS View menu.
   Closing the console window must not discard the retained errors.
@@ -38,9 +26,16 @@ article without evidence that it mattered to the user.
   action to toasts that opens or focuses the console and selects the relevant
   group. Keep **Details** opening the existing diagnostics or Feed failure view
   where available; expose those details from retained console groups as well.
-- Preserve distinctions users can act on, such as a failed search versus a
-  successful search with no results, or an unreadable requested item versus
-  an absent one.
+
+- Group errors with missing metadata only when their available identity and
+  message match. Treat missing operation and target as unknown. If the toast
+  action’s group is no longer retained, open the console without a selection.
+  When diagnostics have expired, retain the group summary and show that
+  details are unavailable.
+
+- For a refresh toast reporting multiple Feed failures, retain a group per
+  Feed. The toast opens the console without selecting an arbitrary Feed.
+  Its existing Details action continues to show the full batch.
 
 ## Remaining work
 
@@ -51,8 +46,7 @@ article without evidence that it mattered to the user.
 - Verify menu and toast entry points, window reuse and reopening, revisiting an
   expired notification, repeat separation and grouping, both retention limits,
   eviction order, oversized notifications, and restart clearing. Verify Details
-  access and existing toast behavior, and keep unrelated background validation
-  failures out of user-facing reporting.
+  access and existing toast behavior.
 
 ## References
 

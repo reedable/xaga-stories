@@ -17,6 +17,11 @@ favicon references of articles it permanently deletes.
   writer so an icon cannot be removed between writing its bytes and saving
   its reference.
 
+- Account for both Markdown roots when establishing reference ownership. The
+  shared Entry walk gives canonical articles precedence over PDF companions
+  with the same ID. That precedence does not establish that a skipped
+  companion holds no favicon reference.
+
 ## Remaining work
 
 - Implement the recovery pass without adding a second full article scan.

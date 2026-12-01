@@ -70,6 +70,47 @@ Reading history uses its Trash, Restore, and permanent deletion paths.
 - Increment the library storage minor version while the app remains at major
   version 0.
 
+- Persist local destinations that the router adds to its Back/Forward path,
+  including collection-only routes and annotation selections. Apply router
+  replacements to the current destination. Preserve collection context and
+  opening origin. Only successful article opens contribute to visit counts.
+- Skip saved article and annotation destinations in Trash when traversing.
+  Retain those destinations so Restore makes them traversable again. Remove
+  them on permanent deletion. If a saved collection is unavailable but its
+  article is still available, open the article under All items. Skip a
+  collection-only destination that is unavailable.
+- Persist the navigation position. On launch, show the normal startup view
+  and resume traversal from the saved position. In A → B → C, if the user
+  quit at B, the first Back opens A and the first Forward opens C.
+- With History disabled, use ordinary session navigation without recording
+  visits, destinations, or cursor changes. Re-enabling resumes the saved path
+  and cursor. While enabled in read-only mode, traverse the saved path with
+  session-only navigation changes and leave the persisted history untouched. Clear History removes visits and the saved navigation
+  path. Keep the current view open as a session-only starting point.
+  The next eligible navigation starts the new saved path.
+- After going Back, a new destination discards the Forward path and
+  preserves recorded visits. In A → B → C, going Back to B and opening D
+  leaves A → B → D in the navigation path. C stays in its History Collections.
+  Discard saved Forward destinations only when the new destination qualifies
+  for persistence. If D fails to open, C remains available via Forward after
+  relaunch, even though the failed attempt may change session navigation.
+
+- Apply the existing ListView navigation rule to Feed, Topic, Site, All items,
+  and History Collection browsing. Opening a collection alone does not add a
+  Back/Forward destination or clear Forward. Persist collection context on
+  eligible destinations, including existing Tag selection routes.
+- Keep unresolved URL-only article routes in the session. Persist a route
+  once a successful open resolves it to a locally readable Entry or PDF.
+  During saved traversal, skip missing local content and missing annotations.
+  Do not initiate remote fetches or remote image recovery during replay.
+- Settings Clear History clears reading visits and saved navigation only.
+  Keep the native website-data action and label it **Clear Website Data**
+  so users can tell the two operations apart.
+- While History is enabled, keep annual shortcuts readable as empty
+  Collections when no qualifying visits remain after clearing, deletion,
+  or Trash. List years with qualifying visits in the History expander.
+  Retain pins and apply the usual History visibility rule when disabled.
+
 ## Remaining work
 
 - Implement the authoritative history store, library-scoped preference, and
@@ -84,6 +125,9 @@ Reading history uses its Trash, Restore, and permanent deletion paths.
   backup/recovery, restart persistence, pause/resume, and Clear History button
   states. Cover read-only libraries, pin visibility, Trash/Restore, permanent
   deletion, interruption, and writes racing with clearing or disabling.
+- Verify relaunch from the middle of the path, collection and annotation
+  destinations, traversal across a trashed and restored article, and the
+  session-only starting point after Clear History.
 - Document History ownership, recording semantics, Settings, navigation,
   retention, and the storage-format change in durable documentation.
 

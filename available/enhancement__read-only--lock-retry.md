@@ -5,6 +5,11 @@
 Recheck library write ownership when the main window regains focus. Apply any
 change in the running instance so the user can keep browsing.
 
+## Sequencing
+
+Start after [document indexing control](enhancement__document-indexing-control.md)
+lands.
+
 ## Requirements
 
 - If writable, validate the existing held lock against the current library
@@ -21,12 +26,12 @@ change in the running instance so the user can keep browsing.
   even if another process subsequently publishes a compatible manifest.
   Libraries opened read-only for a format issue must reopen after conversion.
 - For eligible read-only instances, check library compatibility and make one
-  nonblocking acquisition attempt if compatible. Defer acquisition while the
+  nonblocking acquisition attempt if compatible. When indexing is enabled, defer acquisition while the
   embedding model is unavailable or still initializing. Remain read-only
   without holding a write lock in those cases. Focus triggers acquisition
   without polling or a new prompt.
 - After acquisition, recheck compatibility under the lock, refresh the
-  library read state, initialize write services, and wait for recovery to
+  library read state, initialize write services, and, when indexing is enabled, wait for recovery to
   reconcile index records with saved files before admitting writes. Deferred
   vector computation can continue afterward. An incomplete source walk
   that withholds absence-based deletions does not satisfy this check, even
@@ -49,6 +54,13 @@ change in the running instance so the user can keep browsing.
   Preserve the existing restart requirement after explicit upgrade. Publish `library:mode-changed` only when
   the corresponding state is established. Refresh the read-only explanation,
   write controls, and native import menu in both directions.
+
+- When indexing is disabled, acquire ownership using the same compatibility
+  and lock checks, then admit writes once the ordinary library writer is
+  ready. Skip model readiness and index recovery in this mode.
+
+- Verify focus can restore ordinary writes with indexing disabled and no
+  embedding model, without opening LanceDB or running index recovery.
 
 ## Remaining work
 

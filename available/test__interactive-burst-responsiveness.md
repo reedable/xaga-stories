@@ -38,6 +38,12 @@ which workloads were tested and what remains unverified.
 - Exercise the current compaction schedule and production queue behavior.
   Limit changes to fixtures, test coverage, and measurement.
 
+- Run a finite workload that keeps the Interactive queue nonempty across
+  several compaction cycles, then observe it draining. Report the duration,
+  peak queue depth, read latency and timeouts, and embedding progress. Compare
+  early and late intervals and the post-burst baseline to distinguish
+  temporary contention from worsening latency or failure to recover.
+
 ## Remaining work
 
 - Run the baseline and burst scenarios. Verify committed read state reaches
