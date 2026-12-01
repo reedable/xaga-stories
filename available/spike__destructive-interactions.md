@@ -12,7 +12,8 @@ of each action in Xaga.
 Move to Trash is an example of acting first and offering recovery afterward.
 Empty Trash permanently removes data. Repeated confirmations can become
 habitual, so assess whether a prompt helps the user make a meaningful choice
-in each case.
+in each case. Existing deletion flows were designed case by case without a
+shared convention, so some may need to change after the decision.
 
 ## Requirements
 
@@ -32,7 +33,9 @@ in each case.
 
 - Inventory the relevant actions and their current recovery behavior.
 - Present the comparison and record the user’s decision in the conventions.
-  Track any resulting UI changes separately.
+- Compare existing Xaga actions with the chosen pattern. Report which flows
+  differ, what users experience today, and what should change. Track the
+  resulting UI changes in separate stories.
 
 ## References
 
