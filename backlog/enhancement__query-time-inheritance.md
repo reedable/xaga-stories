@@ -4,6 +4,14 @@
 
 Some saved items have text that carries little semantic signal while their Topic membership carries user-authored meaning. Stored vectors are L2-normalized, so vector magnitude cannot identify these items. Decide whether search should use score-distribution rules, Topic membership inheritance, or leave direct similarity unchanged.
 
+### Evidence and examples
+
+A user highlights `#$%^&*` and manually adds the annotation to a Topic called
+**Prompt Injection**. Later, they search for `prompt engineering`. The
+annotation text carries little semantic signal, while the Topic supplies
+context. The proposed behavior lets a match to the Topic surface the
+annotation in Search.
+
 ## Requirements
 
 - Do not use stored vector magnitude as a signal-strength measure.
