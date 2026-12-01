@@ -7,10 +7,12 @@ Some saved items have text that carries little semantic signal while their Topic
 ### Evidence and examples
 
 A user highlights `#$%^&*` and manually adds the annotation to a Topic called
-**Prompt Injection**. Later, they search for `prompt engineering`. The
+**Prompt Injection**. Later, they remember the subject but forget which Topic
+holds the annotation, so they search for `prompt engineering`. The
 annotation text carries little semantic signal, while the Topic supplies
-context. The proposed behavior lets a match to the Topic surface the
-annotation in Search.
+context. Opening the Topic already shows its manual members. The open
+question is whether a Topic match should also surface the annotation directly
+in global Search when the user does not remember where they filed it.
 
 ## Requirements
 
