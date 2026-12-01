@@ -50,4 +50,4 @@ which workloads were tested and what remains unverified.
 - [Original incident](https://github.com/reedable/xaga/blob/a72c7a4/docs/backlog/interactive_batch_command.md)
 - [Current Interactive service loop](../../xaga/crates/xaga-core/src/embeddings/service.rs)
 - [Design scale](../../xaga/docs/architecture/design_scale.md)
-- [Batching proposal](../backlog/enhancement__interactive-batch-command.md)
+- [Batching proposal](../deferred/enhancement__interactive-batch-command.md)

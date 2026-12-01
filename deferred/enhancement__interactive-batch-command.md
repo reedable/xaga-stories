@@ -12,6 +12,12 @@ work. The user reports not seeing the slowdown for months. The current story
 has no measurements showing a user-visible benefit from batching after the
 compaction fix.
 
+## Sequencing
+
+Reconsider batching after the [Interactive burst responsiveness test](../available/test__interactive-burst-responsiveness.md)
+reports its results. Use the measured bottleneck, if any, to decide whether
+batching is warranted and which operations it should cover.
+
 ## Requirements
 
 - Preserve Interactive precedence, writer serialization, per-entry domain events, and backend-authoritative UI state.
