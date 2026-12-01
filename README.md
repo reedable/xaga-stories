@@ -23,7 +23,11 @@ available stories.
 ## Organization
 
 [Ideas](ideas/) can be prose, drawings, code snippets, runnable experiments, or
-collections of artifacts. They can take any form and have no required lifecycle.
+collections of artifacts. Keep only ideas that are not represented by stories.
+When an idea becomes one or more stories, delete the idea file in the same
+change. When only part of an idea becomes a story, keep only the part that
+the stories do not cover. Apply this rule regardless of which story
+directory holds the work.
 
 Story files describe remaining work and live in one of four directories.
 
