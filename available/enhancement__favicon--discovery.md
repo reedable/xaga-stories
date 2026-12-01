@@ -6,8 +6,10 @@ The loader selects one `rel="icon"` URL and falls back to `/favicon.ico`. It doe
 
 ## Requirements
 
-- Define a deterministic candidate order covering declared icons, touch icons, manifest icons, and `/favicon.ico`.
-- Resolve relative candidates against the document base URL.
+- Use a deterministic candidate order covering declared icons, touch icons,
+  icons from the page’s web manifest, and `/favicon.ico`.
+- Resolve relative page-declared links against the document base URL.
+  Resolve relative manifest icon URLs against the manifest URL.
 - Try the next candidate when a candidate cannot be fetched or validated.
 - Prefer an appropriate display size without stretching nonsquare images.
 - Keep acquisition in the isolated loader and render only persisted local bytes in the main window.
@@ -16,9 +18,13 @@ The loader selects one `rel="icon"` URL and falls back to `/favicon.ico`. It doe
 ## Remaining work
 
 - Replace the current exact `32x32`, then `16x16` preference with ordered candidate discovery covering the required icon sources and size forms.
-- Add touch-icon and web-manifest discovery.
+- Add touch-icon and web-manifest discovery under the existing loader network
+  policy. Bound manifest reads and candidate attempts within the loader’s
+  acquisition limits. A failed or invalid manifest must allow fallback.
 - Pass multiple candidates through the loader so acquisition can continue after a fetch or validation failure.
-- Add coverage for candidate ordering, relative URLs, fallback after failure, a changed favicon URL, read-only display, and late loader callbacks during favicon navigation.
+- Verify candidate ordering, relative page and manifest URLs, an icon found
+  only in a manifest, fallback after an invalid manifest or failed icon, a
+  changed favicon URL, read-only display, and late loader callbacks.
 - Verify the discovery and fallback behavior in the native webviews on macOS.
 
 ## References
