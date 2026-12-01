@@ -8,12 +8,16 @@ membership changes as the library changes.
 
 - Let users save the criteria behind a view under a name and reopen it
   later without rebuilding the filter.
-- Store the criteria and their scope. Derive membership from the library
+- Store the criteria. Derive membership from the library
   when the view is opened and follow the applicable ListView update rules
   while it is open.
-- Allow criteria to combine, such as a collection scope, selected tags,
-  free text, and read or bookmark state. Preserve the meaning of the
-  underlying criteria, including AND for the combined text and tag filter.
+- Combine all supplied criteria with AND:
+  - Topics: match every selected Topic.
+  - Tags: match every selected Tag.
+  - Read status: match Read or Unread, as selected.
+  - Colors: match any selected color.
+  - Document type: match Text or PDF, as selected.
+  - Date range: match a relative or absolute date range.
 - Let users inspect and edit the saved criteria, rename the view, and
   remove the Smart Folder without deleting its matching items.
 
@@ -22,17 +26,16 @@ membership changes as the library changes.
 - **Read later:** tag articles `Read later` and save a Smart Folder for
   that tag and Unread. Articles qualify when tagged and stop qualifying
   when read.
-- **Research from a Feed:** save the Feed scope, the `Research` tag, and
-  the text filter `protocol` so the same combination can be revisited.
+- **Recent research PDFs:** match every selected Topic and Tag, PDF
+  documents only, either blue or green, and a relative date range.
 
 ## Questions for review
 
-- Which scopes and criteria should the first version support? Consider
-  ordinary list filters and semantic Search separately.
+- Which date should a range apply to, and which relative ranges should the
+  UI offer?
 - Where should users create and open Smart Folders? Should they be pinnable
   alongside other library views?
-- How should saved criteria behave when a referenced Feed, Topic, Site, or
-  Tag becomes unavailable, or indexing is disabled?
+- How should saved criteria behave when a referenced Topic or Tag becomes unavailable, or indexing is disabled?
 - Does a read-later workflow also need reminders? A Smart Folder supplies
   the list. Reminder timing and delivery are separate questions.
 
