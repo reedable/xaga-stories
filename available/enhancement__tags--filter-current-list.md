@@ -12,6 +12,10 @@ suggestions. The tag becomes a pill in the filter input. Add free text
 `protocol` to show only Feed members tagged Research that also match the
 text. Adding another tag narrows the result further.
 
+## Sequencing
+
+Land this story before the [Sidebar and EntityList filter review](spike__tags--filter-cohesion.md).
+
 ## Requirements
 
 - Offer matching library tags as the user types in the ListView filter.
