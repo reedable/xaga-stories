@@ -10,7 +10,7 @@ assignment workflows together.
 
 ## Sequencing
 
-Start after [Filter the current EntityList by text and tags](enhancement__tags--filter-current-list.md)
+Start after [Filter current lists by text and tags](https://github.com/reedable/xaga/pull/114)
 lands so the review reflects the implemented interaction.
 
 ## Requirements
