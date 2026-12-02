@@ -21,8 +21,24 @@ Local verification of the implementation passed 145 browser tests.
 
 ## Remaining work
 
-- Complete verification of the shared startup wait and publish the results in
-  PR #114. Keep this story active until the outstanding checks pass.
+- Complete required PR verification for the shared startup wait.
+
+### Verification handoff
+
+Verify commit `7adb05ffaccb399f6b41e0412448ee0b27c21df5` on
+`enhancement__tags--filter-current-list` in `reedable/xaga`.
+[Run 46785121379](https://github.com/reedable/xaga/actions/runs/46785121379)
+contains the required macOS source, Rust/headless, and browser jobs. Source checks
+passed; Rust/headless is queued awaiting a runner. The complete local browser
+suite passed 146 tests, including delayed bootstrap and both bookmark themes.
+
+Let that existing run finish. Require the shared source, Rust/headless, and
+browser jobs plus **Verification** to succeed for this commit. If a job fails,
+inspect its log and retained artifacts, resolve the failure, and rerun the
+applicable checks. CI supplies the capture fixtures and environment; no personal
+library or native account settings are needed. Record the final run URL and
+results in the work report, then apply the completion gate before deleting this
+story.
 
 ## References
 
