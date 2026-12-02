@@ -3,7 +3,7 @@
 ## Summary
 
 Verify bookmark import through the macOS File menu in a disposable library.
-Import may be broken. No failure has been confirmed.
+The native File menu currently blocks access to the bookmark import chooser.
 
 ### Question
 
@@ -36,16 +36,22 @@ File confirmed defects separately. Passing checks close the verification task.
 
 ## Remaining work
 
+- Run the three native scenarios below after
+  [the File menu import defect](../available/defect__file-menu--imports-disabled.md)
+  is resolved. At the verified commit, the import control is disabled in a
+  writable library, so the chooser, Saved, and refusal results remain pending.
+
 ### Verification handoff
 
-Run the native workflow from Xaga commit
+The File menu defect was reproduced at Xaga commit
 `a7c65c0883c8975c624a5968abaccbbbeb99b921` on
 [`test__bookmark-imports`](https://github.com/reedable/xaga/tree/test__bookmark-imports).
-Use a disposable macOS account signed in at the active desktop and a fresh
+Run the remaining workflow on the branch or commit containing the File menu
+fix. Use isolated account settings, an active macOS desktop, and a fresh
 writable library. Install the checkout's dependencies with `npm ci` and start
 Xaga with `npm run dev`. In **File → Open Library**, select a newly created
-empty folder. Decline the search-model download. After the new library opens,
-quit Xaga before seeding the saved article.
+empty folder. Install the search model in the test account so Saved has an
+index. After the new library opens, quit Xaga before seeding the saved article.
 
 In Terminal, assign `library` to that folder and run the following from the
 test account:
