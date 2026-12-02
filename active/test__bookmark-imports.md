@@ -36,11 +36,74 @@ File confirmed defects separately. Passing checks close the verification task.
 
 ## Remaining work
 
-- Run the existing core bookmark import test and exercise the native File
-  menu, file chooser, import, and Saved workflow in a macOS desktop session.
-  Add regression coverage where existing tests miss verified behavior.
-- Report which scenarios passed, any failures found, and any checks that
-  require a verification handoff.
+### Verification handoff
+
+Run the native workflow from Xaga commit
+`a7c65c0883c8975c624a5968abaccbbbeb99b921` on
+[`test__bookmark-imports`](https://github.com/reedable/xaga/tree/test__bookmark-imports).
+Use a disposable macOS account signed in at the active desktop and a fresh
+writable library. Install the checkout's dependencies with `npm ci` and start
+Xaga with `npm run dev`. In **File → Open Library**, select a newly created
+empty folder. Decline the search-model download. After the new library opens,
+quit Xaga before seeding the saved article.
+
+In Terminal, assign `library` to that folder and run the following from the
+test account:
+
+```sh
+fixtures=$(mktemp -d)
+id=$(printf '%s' 'https://example.org/existing' | shasum -a 256 | cut -c1-12)
+mkdir -p "$library/entries"
+cat > "$library/entries/$id.md" <<EOF
+---
+id: "$id"
+source: https://example.org/existing
+title: Original title
+annotations:
+  - id: note
+    text: [An annotated passage.]
+    occurrence: [0]
+    color: blue
+    reference: "$id"
+    created_at: '2026-01-01'
+    note: Preserve this comment.
+---
+
+An annotated passage.
+EOF
+cat > "$fixtures/bookmarks.html" <<'EOF'
+<!DOCTYPE NETSCAPE-Bookmark-file-1>
+<DL>
+<DT><A HREF="https://example.org/new#first">First title</A>
+<DT><A HREF="https://example.org/new" COLOR="orange">Duplicate title</A>
+<DT><A HREF="https://example.org/existing" COLOR="green">Replacement title</A>
+</DL>
+EOF
+cat > "$fixtures/oversized.html" <<'EOF'
+<!DOCTYPE NETSCAPE-Bookmark-file-1>
+<DL><DT><A HREF="https://example.org/refused">Refused fixture</A></DL>
+EOF
+dd if=/dev/zero bs=1048576 count=2 2>/dev/null | tr '\000' ' ' >> "$fixtures/oversized.html"
+printf '%s\n' "$fixtures"
+```
+
+1. Relaunch Xaga. Choose **File → Import Bookmarks…** and select
+   `bookmarks.html`. In **All items → Saved**, look for **First title** and
+   **Original title**. In `entries/`, verify one saved article exists for
+   `https://example.org/new`, with the first title and Blue. Verify the original
+   article has Green and retains its title, body, highlight, and comment. Record
+   the Saved list and the relevant saved Markdown.
+2. Copy the library's `entries` directory to `"$fixtures/entries-before"`.
+   Open **File → Import Bookmarks…** and click **Cancel**. Expect no import
+   message, no change in Saved, and no differences from
+   `diff -r "$fixtures/entries-before" "$library/entries"`.
+3. In **Settings → General → Maximum import file size**, save **1** MiB.
+   Open **File → Import Bookmarks…** and select `oversized.html`. Expect a
+   visible size-limit error, no **Refused fixture** in Saved, and an empty diff
+   from the same baseline. Record the error and diff result.
+
+Record the observed result for each check. File confirmed failures separately
+with their fixtures and reproduction steps.
 
 ## References
 
