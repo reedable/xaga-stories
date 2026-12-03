@@ -37,7 +37,7 @@ File confirmed defects separately. Passing checks close the verification task.
 ## Remaining work
 
 - Run the three native scenarios below after
-  [the File menu import defect](../available/defect__file-menu--imports-disabled.md)
+  [the File menu import defect](defect__file-menu--imports-disabled.md)
   is resolved. At the verified commit, the import control is disabled in a
   writable library, so the chooser, Saved, and refusal results remain pending.
 
