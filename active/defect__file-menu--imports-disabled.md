@@ -25,15 +25,10 @@ and the library index initialized.
 
 ## Remaining work
 
-- Update the import controls in the File submenu. The production menu nests
-  both controls under File. The library menu updater looks up the control IDs
-  on the top-level menu, where Tauri searches only direct children.
-- Exercise the production menu hierarchy in the native library-menu test.
-  Verify both import controls in a writable and read-only desktop session.
+- Land the fix in [Xaga PR #121](https://github.com/reedable/xaga/pull/121).
 
 ## References
 
 - [Production menu](../../xaga/src-tauri/src/menus.rs)
 - [Library menu updater](../../xaga/src-tauri/src/library_menu.rs)
 - [Native library menu test](../../xaga/src-tauri/tests/library_menu.rs)
-- [Bookmark import verification](../active/test__bookmark-imports.md)
