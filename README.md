@@ -6,7 +6,9 @@ is active, available, deferred, or awaiting review.
 ## Repository workflow
 
 Commit story and idea changes directly to `main` and push them to `origin/main`.
-Xaga implementation work follows the [Xaga development workflow](https://github.com/reedable/xaga/blob/main/docs/development/release_cycle.md).
+For story implementation in `xaga`, use the latest `origin/main` as the base
+ref. Every commit on the story branch must be signed, and implementation pull
+requests target `main`.
 
 ### Claim a story
 
@@ -69,6 +71,7 @@ Transient task documents use these sections, in order:
   behavior, and measurements or estimates with their conditions as applicable.
 - **Sequencing** (optional) — the order in which related stories must land.
 - **Requirements** — the conditions the remaining work must satisfy.
+- **Out of scope** (optional) — nearby changes the story deliberately excludes. Include this section when an implementer could reasonably expect those changes to be part of the story.
 - **Remaining work** (optional) — concrete outstanding work that the requirements alone do not make clear. Omit this section when the requirements already describe what remains. Add it when work carries across sessions or needs a handoff, and record only the outstanding steps or blockers.
 - **References** — links to relevant durable documentation, code, and related tasks.
 
@@ -150,6 +153,10 @@ Before reporting completion or deleting a resolved story, follow the
 [verification handoff](#verification-handoff) for required checks that need an
 unavailable environment.
 
+Keep the story active until all implementation pull requests have merged and
+the required verification has passed. When the story is complete, delete its
+file and publish the deletion to `origin/main`.
+
 ## Verification handoff
 
 Verification accompanies implementation. Run every applicable check that can
@@ -165,7 +172,6 @@ Add **Remaining work** if the story does not already have that section.
 - Push the implementation and the updated story so the tester can access both.
   In the work report, state what passed, what prevented the remaining checks,
   and where to find the handoff subsection.
-- Keep the story open until the outstanding checks pass and the [Xaga completion gate](https://github.com/reedable/xaga/blob/main/docs/development/verification.md#completion-gate)
-  is satisfied. Report the observed results in the work report. If a check fails,
-  report the evidence and track the remaining work in the story. Delete the story
-  when its remaining work is resolved.
+- Report the observed results in the work report. If a check fails, report the
+  evidence and track the remaining work in the story. Apply the
+  [story completion rules](#story-completion) once verification is complete.
