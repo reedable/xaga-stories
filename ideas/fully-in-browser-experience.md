@@ -44,5 +44,5 @@ References:
 - [Platform interface](../../xaga/src/platform/Platform.ts)
 - [TauriPlatform](../../xaga/src/platform/TauriPlatform.ts)
 - [Layer ownership](../../xaga/docs/architecture/layer_ownership.md)
-- [Single Source of Truth](../../xaga/docs/principles/single_source_of_truth.md)
+- [Data ownership and derived indexes](../../xaga/docs/architecture/library_layout.md#data-ownership-and-derived-indexes)
 - [Design scale](../../xaga/docs/architecture/design_scale.md)

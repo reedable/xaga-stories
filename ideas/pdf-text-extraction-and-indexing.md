@@ -117,4 +117,4 @@ for bookmarking or manual Topic membership.
 - `docs/architecture/single_writer_library_lock.md`
 - `docs/architecture/security/handling_remote_content.md`
 - `docs/architecture/security/handling_persisted_content.md`
-- `docs/principles/single_source_of_truth.md`
+- [Data ownership and derived indexes](../../xaga/docs/architecture/library_layout.md#data-ownership-and-derived-indexes)
