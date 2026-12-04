@@ -42,4 +42,4 @@ shared convention, so some may need to change after the decision.
 - [Article deletion](enhancement__article-lifecycle--deletion.md)
 - [Inspector removal](enhancement__inspector--removal.md)
 - [UI copy conventions](../../xaga/docs/conventions/writing_style.md#ui-copy)
-- [Decision Ownership](../../xaga/docs/principles/decision_ownership.md)
+- [Decision Ownership](https://github.com/reedable/reedable/blob/main/docs/principles/decision_ownership.md)

@@ -25,4 +25,4 @@ and for desktop startup/library-upgrade smoke checks.
 
 - [Bundled Downloads verification](../../xaga/docs/development/resource_verification.md#bundled-macos-downloads-authorization-check)
 - [Desktop library-upgrade smoke checks](../../xaga/docs/development/library_upgrade_verification.md)
-- [Decision ownership](../../xaga/docs/principles/decision_ownership.md)
+- [Decision ownership](https://github.com/reedable/reedable/blob/main/docs/principles/decision_ownership.md)
