@@ -22,4 +22,4 @@ signing-key ceremony outside the assistant's workflow.
 
 ## References
 
-- [Current AI account provisioning guidance](https://github.com/reedable/xaga/tree/main/docs/onboarding)
+- [Current AI account provisioning guidance](https://github.com/reedable/reedable/blob/main/docs/onboarding/index.md)
