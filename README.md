@@ -69,7 +69,7 @@ Transient task documents use these sections, in order:
   behavior, and measurements or estimates with their conditions as applicable.
 - **Sequencing** (optional) — the order in which related stories must land.
 - **Requirements** — the conditions the remaining work must satisfy.
-- **Remaining work** — concrete outstanding changes, investigations, and dependencies. Describe current behavior only when needed to explain a gap.
+- **Remaining work** (optional) — concrete outstanding work that the requirements alone do not make clear. Omit this section when the requirements already describe what remains. Add it when work carries across sessions or needs a handoff, and record only the outstanding steps or blockers.
 - **References** — links to relevant durable documentation, code, and related tasks.
 
 Every `test__` story states its **Question**, **Outcome**, and **Implications**.
@@ -156,6 +156,7 @@ Verification accompanies implementation. Run every applicable check that can
 run in the available environment. When a required check depends on unavailable
 access, hardware, or a desktop session, record the outstanding verification in a
 **Verification handoff** subsection under **Remaining work** in the original story.
+Add **Remaining work** if the story does not already have that section.
 
 - Identify the exact commit to verify and the branch or other published location
   where the tester can obtain it. State the required environment, setup, and
