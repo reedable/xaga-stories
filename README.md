@@ -109,7 +109,7 @@ the same kind of code change can therefore carry different categories.
 
 The label is one of six words:
 
-- **`compliance`** — raised by a security, accessibility, policy, or legal concern. This category takes precedence over the other categories; accessibility is a requirement, not an enhancement.
+- **`compliance`** — raised by a security, accessibility, policy, or legal concern. This category takes precedence over the other categories. Reedable’s [Accessibility principle](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md) makes accessibility a requirement.
 - **`defect`** — raised because current behavior is defective relative to its documented or intended behavior.
 - **`enhancement`** — raised because new or better product capability is wanted, whether the capability is entirely new or changes existing behavior.
 - **`refactor`** — raised because of an internal structure or quality concern with a known target and no intended behavior change.
