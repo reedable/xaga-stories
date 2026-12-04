@@ -8,12 +8,14 @@ is active, available, deferred, or awaiting review.
 Commit story and idea changes directly to `main` and push them to `origin/main`.
 For story implementation in `xaga`, use the latest `origin/main` as the base
 ref. Every commit on the story branch must be signed, and implementation pull
-requests target `main`.
+requests target `main`. Xaga's shared repository is bare at `xaga/.git`.
+The linked main checkout is `xaga/main/`, and story worktrees live at
+`xaga/<category>/<story-slug>/`.
 
 ### Claim a story
 
 Before choosing a story, run `git pull --ff-only origin main` on `main` in
-`xaga-stories`. Select a story from `available/`, move it to `active/`, then
+`xaga-stories`. Select a story from `available/`, move it to `active/` with its category and filename, then
 commit the move and push it to `origin/main` before beginning implementation.
 
 If the push is rejected because `origin/main` advanced, fetch the latest
@@ -38,8 +40,8 @@ Story files describe remaining work and live in one of four directories.
 - **[`available/`](available/)** — bounded items ready to be picked up without further grooming or unresolved prerequisite decisions.
 - **[`active/`](active/)** — the small set of items currently selected for implementation or investigation.
 
-Task documents live directly in their state directory; do not subdivide lifecycle
-directories by architecture, subsystem, or work area.
+Task documents live one category level below their lifecycle directory.
+Ideas remain in `ideas/` until they become stories.
 
 Review moves a backlog item to `available/` when it is ready for selection or to
 `deferred/` when it is deliberately deprioritized. A deferred item moves to
@@ -71,11 +73,14 @@ Transient task documents use these sections, in order:
   behavior, and measurements or estimates with their conditions as applicable.
 - **Sequencing** (optional) — the order in which related stories must land.
 - **Requirements** — the conditions the remaining work must satisfy.
+- **Compliance** (when applicable) — the security, accessibility, policy, or legal
+  obligation that applies to the story and the evidence required to verify it.
+  See [Reedable's accessibility principle](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md).
 - **Out of scope** (optional) — nearby changes the story deliberately excludes. Include this section when an implementer could reasonably expect those changes to be part of the story.
 - **Remaining work** (optional) — concrete outstanding work that the requirements alone do not make clear. Omit this section when the requirements already describe what remains. Add it when work carries across sessions or needs a handoff, and record only the outstanding steps or blockers.
 - **References** — links to relevant durable documentation, code, and related tasks.
 
-Every `test__` story states its **Question**, **Outcome**, and **Implications**.
+Every story in a `test/` category directory states its **Question**, **Outcome**, and **Implications**.
 State what the test should confirm or find out, what evidence the report to the
 user must contain, and what the possible results would mean. Keep product
 changes in a separate story.
@@ -90,42 +95,31 @@ Keep transient tasks focused on remaining work. Do not include completed-work su
 Every task that changes the library storage model must explicitly require a
 minor-version increment while the app remains at major version 0.
 
-## Transient task filenames
+## Story, branch, and worktree names
 
-Transient task files use a BEM-like name. The category is the block and
-the story slug is the element:
+Use `<state>/<category>/<story-slug>.md` for the story and
+`<category>/<story-slug>` for its Git branch. The worktree path mirrors the
+branch under `xaga/`. For example, claiming
+`available/feature/article-deletion.md` moves it to
+`active/feature/article-deletion.md` and uses branch `feature/article-deletion`
+at `xaga/feature/article-deletion/`.
 
-`<category>__<story-slug>.md`
+Use kebab case within the slug. Closely related stories can use a shared
+`<group-slug>--<part-slug>` to sort together. Choose one category per story.
 
-Use kebab case within the slug. For a small set of closely related stories, use a
-shared group slug and distinguish each story with a modifier:
+- `bugfix/` — correct behavior that differs from its documented or intended behavior.
+- `hotfix/` — urgently correct a problem in a released version.
+- `feature/` — add or improve product behavior, or implement a planned internal change.
+- `release/` — prepare or publish a release.
+- `spike/` — resolve a bounded question before scoping implementation.
+- `test/` — verify current behavior and report the observed results.
 
-`<category>__<group-slug>--<story-slug>.md`
+Record applicable compliance obligations in the story's **Compliance** section.
+When a spike identifies implementation work, use the category for the resulting
+implementation story.
 
-Use modifiers only when the relationship is close enough that the files benefit
-from sorting together; standalone stories do not need one. A category names why
-the item was raised, rather than the kind of implementation needed to finish it. Two tasks requiring
-the same kind of code change can therefore carry different categories.
-
-The label is one of six words:
-
-- **`compliance`** — raised by a security, accessibility, policy, or legal concern. This category takes precedence over the other categories. Reedable’s [Accessibility principle](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md) makes accessibility a requirement.
-- **`defect`** — raised because current behavior is defective relative to its documented or intended behavior.
-- **`enhancement`** — raised because new or better product capability is wanted, whether the capability is entirely new or changes existing behavior.
-- **`refactor`** — raised because of an internal structure or quality concern with a known target and no intended behavior change.
-- **`spike`** — raised because an open design decision, unverified assumption, or unmeasured behavior must be resolved before the work can be scoped.
-- **`test`** — test-only work to verify current behavior and report the results to the user.
-
-`compliance` wins when more than one category applies. Among the remaining categories,
-classify by why the item was raised rather than guessing how it will eventually be
-resolved. A spike remains a spike when investigation reveals a small fix; re-file
-it under the category matching the now-known work. Use one category per file and split an
-item that has two independent origins.
-
-`defect` and `enhancement` avoid `bugfix` and `feature`, which double as
-git-flow branch prefixes and Conventional Commits types. `enhancement` uses the
-familiar issue-taxonomy term and is narrower than the generic `improvement`, which
-can also describe refactoring or other internal quality work.
+Already claimed stories with legacy filenames retain their existing story,
+branch, and worktree names through closure.
 
 ## Story readiness
 

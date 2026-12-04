@@ -21,6 +21,6 @@ Private and loopback destinations are one part of that review. Consider what
 changes when the user subscribes to a destination, including through OPML,
 and when the server supplies a new destination.
 
-- [Remote content fetching](../../xaga/docs/architecture/security/fetching_remote_content.md)
-- [Remote content handling](../../xaga/docs/architecture/security/handling_remote_content.md)
-- [Feed fetch code](../../xaga/crates/xaga-core/src/persistence/feeds.rs)
+- [Remote content fetching](../../xaga/main/docs/architecture/security/fetching_remote_content.md)
+- [Remote content handling](../../xaga/main/docs/architecture/security/handling_remote_content.md)
+- [Feed fetch code](../../xaga/main/crates/xaga-core/src/persistence/feeds.rs)
