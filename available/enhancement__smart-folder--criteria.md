@@ -67,6 +67,6 @@ Land this story before [Smart Folders in Shortcuts](enhancement__smart-folder--s
 
 ## References
 
-- [Organization model](../../xaga/docs/architecture/organization_model.md)
+- [Organization model](../../xaga/docs/architecture/library/organization_model.md)
 - [Display date precedence](../../xaga/src/utils/formatDate.ts)
-- [Library pins](../../xaga/docs/architecture/pins.md)
+- [Library pins](../../xaga/docs/architecture/library/pins.md)

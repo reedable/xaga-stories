@@ -32,6 +32,6 @@ favicon references of articles it permanently deletes.
 ## References
 
 - [Article deletion](../available/enhancement__article-lifecycle--deletion.md)
-- [Shared resource lifetime](../../xaga/docs/architecture/crash_consistency.md)
-- [Library layout](../../xaga/docs/architecture/library_layout.md)
+- [Shared resource lifetime](../../xaga/docs/architecture/runtime/crash_consistency.md)
+- [Library layout](../../xaga/docs/architecture/library/library_layout.md)
 - [Favicon persistence](../../xaga/crates/xaga-core/src/persistence/images.rs)

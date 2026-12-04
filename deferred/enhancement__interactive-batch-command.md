@@ -47,5 +47,5 @@ batching is warranted and which operations it should cover.
 - `src-tauri/src/commands/annotations.rs`
 - `src-tauri/src/native/feeds.rs`
 - `src-tauri/src/native/bookmarks.rs`
-- `docs/architecture/design_scale.md`
-- `docs/architecture/single_writer_library_lock.md`
+- `docs/architecture/runtime/design_scale.md`
+- `docs/architecture/runtime/single_writer_library_lock.md`

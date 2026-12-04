@@ -26,5 +26,5 @@ lands.
 
 ## References
 
-- [Inspector design](../../xaga/docs/architecture/article_inspector.md)
-- [ListView annotation selection](../../xaga/docs/architecture/list_view.md#annotation-selection-after-edits)
+- [Inspector design](../../xaga/docs/architecture/interface/article_inspector.md)
+- [ListView annotation selection](../../xaga/docs/architecture/interface/list_view.md#annotation-selection-after-edits)

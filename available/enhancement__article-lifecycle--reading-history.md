@@ -135,8 +135,8 @@ Reading history uses its Trash, Restore, and permanent deletion paths.
 
 - [Navigation](../../xaga/src/hooks/useRouter.tsx)
 - [Secure by Default](https://github.com/reedable/reedable/blob/main/docs/principles/secure_by_default.md)
-- [Collections](../../xaga/docs/architecture/organization_model.md#collections-and-identity)
-- [ListView behavior](../../xaga/docs/architecture/list_view.md)
-- [Library pins](../../xaga/docs/architecture/pins.md)
-- [Library layout](../../xaga/docs/architecture/library_layout.md)
-- [Design scale](../../xaga/docs/architecture/design_scale.md)
+- [Collections](../../xaga/docs/architecture/library/organization_model.md#collections-and-identity)
+- [ListView behavior](../../xaga/docs/architecture/interface/list_view.md)
+- [Library pins](../../xaga/docs/architecture/library/pins.md)
+- [Library layout](../../xaga/docs/architecture/library/library_layout.md)
+- [Design scale](../../xaga/docs/architecture/runtime/design_scale.md)

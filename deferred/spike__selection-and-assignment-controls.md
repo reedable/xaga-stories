@@ -30,11 +30,11 @@ uses chips for assignment.
 
 ## References
 
-- [Tag browsing and list behavior](../../xaga/docs/architecture/list_view.md)
-- [Tag assignment](../../xaga/docs/architecture/tags.md)
-- [Inspector](../../xaga/docs/architecture/article_inspector.md)
+- [Tag browsing and list behavior](../../xaga/docs/architecture/interface/list_view.md)
+- [Tag assignment](../../xaga/docs/architecture/library/tags.md)
+- [Inspector](../../xaga/docs/architecture/interface/article_inspector.md)
 - [Sidebar Tags](../../xaga/src/components/sidebar/TagList.tsx)
 - [Responsive navigation](../../xaga/src/components/list/EntityList.tsx)
 - [Topic assignment](../../xaga/src/components/content/TopicMembership.tsx)
 - [Tag assignment picker](../../xaga/src/components/content/EntryTags.tsx)
-- [UI testing](../../xaga/docs/conventions/ui_testing.md)
+- [UI testing](../../xaga/docs/conventions/testing/ui_testing.md)

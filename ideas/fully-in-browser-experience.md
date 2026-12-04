@@ -43,6 +43,6 @@ References:
 
 - [Platform interface](../../xaga/src/platform/Platform.ts)
 - [TauriPlatform](../../xaga/src/platform/TauriPlatform.ts)
-- [Layer ownership](../../xaga/docs/architecture/layer_ownership.md)
-- [Data ownership and derived indexes](../../xaga/docs/architecture/library_layout.md#data-ownership-and-derived-indexes)
-- [Design scale](../../xaga/docs/architecture/design_scale.md)
+- [Layer ownership](../../xaga/docs/architecture/runtime/layer_ownership.md)
+- [Data ownership and derived indexes](../../xaga/docs/architecture/library/library_layout.md#data-ownership-and-derived-indexes)
+- [Design scale](../../xaga/docs/architecture/runtime/design_scale.md)

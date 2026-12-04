@@ -26,4 +26,4 @@ Commands and queries call `EmbeddingsDb` directly even though durable files are 
 - `src-tauri/src/commands/library.rs`
 - `src-tauri/src/lib.rs`
 - `src-tauri/src/commands`
-- [Data ownership and derived indexes](../../xaga/docs/architecture/library_layout.md#data-ownership-and-derived-indexes)
+- [Data ownership and derived indexes](../../xaga/docs/architecture/library/library_layout.md#data-ownership-and-derived-indexes)

@@ -43,4 +43,4 @@ lands so visibility can follow the library’s indexing preference.
 
 - [Sidebar filter control](../../xaga/src/components/sidebar/SidebarSortControl.tsx)
 - [Sidebar collection filtering](../../xaga/src/components/sidebar/Sidebar.tsx)
-- [Sidebar sorting and filtering](../../xaga/docs/architecture/pins.md#sidebar-sorting)
+- [Sidebar sorting and filtering](../../xaga/docs/architecture/library/pins.md#sidebar-sorting)

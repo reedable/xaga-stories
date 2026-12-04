@@ -36,5 +36,5 @@ projection through the multi-million-entry design target.
 
 - [Metadata query](../../xaga/crates/xaga-core/src/embeddings/db/queries.rs)
 - [Recovery](../../xaga/crates/xaga-core/src/recovery/embeddings.rs)
-- [Design scale and measurements](../../xaga/docs/architecture/design_scale.md)
-- [Crash consistency](../../xaga/docs/architecture/crash_consistency.md)
+- [Design scale and measurements](../../xaga/docs/architecture/runtime/design_scale.md)
+- [Crash consistency](../../xaga/docs/architecture/runtime/crash_consistency.md)

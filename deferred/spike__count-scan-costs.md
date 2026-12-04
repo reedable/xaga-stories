@@ -24,4 +24,4 @@ Embedding status performs filtered counts per kind. Feed and Topic summaries mat
 - `crates/xaga-cli/src/cmd/embeddings.rs`
 - `src-tauri/src/commands/feeds.rs`
 - `src-tauri/src/commands/topics.rs`
-- `docs/architecture/design_scale.md`
+- `docs/architecture/runtime/design_scale.md`

@@ -26,4 +26,4 @@ Rust defines domain and application event names and payloads while `src/platform
 - `src-tauri/src/events.rs`
 - `src/platform/events.ts`
 - `src/platform/TauriPlatform.ts`
-- `docs/architecture/type_identity.md`
+- `docs/architecture/interface/type_identity.md`

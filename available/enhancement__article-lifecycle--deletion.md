@@ -115,9 +115,9 @@ and [Inspector removal](enhancement__inspector--removal.md) start.
 
 ## References
 
-- [ListView behavior](../../xaga/docs/architecture/list_view.md)
-- [Data ownership and derived indexes](../../xaga/docs/architecture/library_layout.md#data-ownership-and-derived-indexes)
-- `docs/architecture/crash_consistency.md`
+- [ListView behavior](../../xaga/docs/architecture/interface/list_view.md)
+- [Data ownership and derived indexes](../../xaga/docs/architecture/library/library_layout.md#data-ownership-and-derived-indexes)
+- `docs/architecture/runtime/crash_consistency.md`
 - `crates/xaga-core/src/persistence/articles.rs`
 - `crates/xaga-core/src/library_writer/mod.rs`
 - `src/components/list/EntityList.tsx`

@@ -148,8 +148,8 @@ optional improvements. Keep review results in the work report.
 ## Story completion
 
 Before reporting completion or deleting a resolved story, follow the
-[Xaga completion gate](https://github.com/reedable/xaga/blob/main/docs/development/verification.md#completion-gate) and run the
-[formatting checks](https://github.com/reedable/xaga/blob/main/docs/conventions/formatting.md) after the final edits. Use the
+[Xaga completion gate](https://github.com/reedable/xaga/blob/main/docs/development/verification.md#completion-gate),
+including its formatting requirements, after the final edits. Use the
 [verification handoff](#verification-handoff) for required checks that need an
 unavailable environment.
 

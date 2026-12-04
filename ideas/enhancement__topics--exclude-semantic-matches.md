@@ -71,4 +71,4 @@ articles and annotations that fit an unwanted semantic class are omitted.
 - `src-tauri/src/commands/topics.rs`
 - `src/components/dialogs/EditTopicDialog.tsx`
 - [Shared Topic form](../../xaga/src/components/dialogs/TopicFormFields.tsx)
-- [Data ownership and derived indexes](../../xaga/docs/architecture/library_layout.md#data-ownership-and-derived-indexes)
+- [Data ownership and derived indexes](../../xaga/docs/architecture/library/library_layout.md#data-ownership-and-derived-indexes)

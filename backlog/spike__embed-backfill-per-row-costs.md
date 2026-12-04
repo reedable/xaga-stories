@@ -23,5 +23,5 @@ Backfill computes vectors one object at a time, retrieves the existing row, repl
 - `crates/xaga-core/src/embeddings/pipeline.rs`
 - `crates/xaga-core/src/embeddings/service.rs`
 - `crates/xaga-core/src/embeddings/db/mod.rs`
-- `docs/architecture/design_scale.md`
+- `docs/architecture/runtime/design_scale.md`
 - [Fresh-reindex memory investigation](../available/spike__fresh-reindex-memory-ceiling.md)

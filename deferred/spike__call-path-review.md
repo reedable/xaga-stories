@@ -7,7 +7,7 @@ Identify complete UI-to-Tauri-to-core and CLI-to-core routes that have no consum
 ## Requirements
 
 - Cover every registered Tauri command, every `Platform` method, and every CLI subcommand.
-- Evaluate ownership against `docs/architecture/layer_ownership.md`.
+- Evaluate ownership against `docs/architecture/runtime/layer_ownership.md`.
 - Distinguish an unused route from a supported route used only by diagnostics, maintenance, or tests.
 - Do not remove or move a route until its consumers and ownership are verified.
 
@@ -20,7 +20,7 @@ Identify complete UI-to-Tauri-to-core and CLI-to-core routes that have no consum
 
 ## References
 
-- `docs/architecture/layer_ownership.md`
+- `docs/architecture/runtime/layer_ownership.md`
 - `src/platform/Platform.ts`
 - `src/platform/TauriPlatform.ts`
 - `src-tauri/src/commands/`

@@ -79,7 +79,7 @@ lands.
 
 ## References
 
-- [Single-writer library lock](../../xaga/docs/architecture/single_writer_library_lock.md)
+- [Single-writer library lock](../../xaga/docs/architecture/runtime/single_writer_library_lock.md)
 - [File lock and identity check](../../xaga/crates/xaga-core/src/fs.rs)
 - [Application state](../../xaga/src-tauri/src/lib.rs)
 - [Startup](../../xaga/src-tauri/src/startup.rs)

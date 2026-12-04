@@ -78,4 +78,4 @@ land.
 ## References
 
 - [Shortcuts header](../../xaga/src/components/sidebar/ShortcutList.tsx)
-- [ListView behavior](../../xaga/docs/architecture/list_view.md)
+- [ListView behavior](../../xaga/docs/architecture/interface/list_view.md)
