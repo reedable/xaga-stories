@@ -25,7 +25,7 @@ Xaga supports and verifies macOS only. Windows and Linux behavior is undefined f
 
 ## References
 
-- `docs/principles/secure_by_default.md`
+- [Secure by Default](https://github.com/reedable/reedable/blob/main/docs/principles/secure_by_default.md)
 - `docs/architecture/security/fetching_remote_content.md`
 - `docs/architecture/single_writer_library_lock.md`
 - `src-tauri/Cargo.toml`
