@@ -39,7 +39,7 @@ shared convention, so some may need to change after the decision.
 
 ## References
 
-- [Article deletion](../feature/article-lifecycle--deletion.md)
+- [Article Trash implementation](https://github.com/reedable/xaga/pull/143)
 - [Inspector removal](../feature/inspector--removal.md)
 - [UI copy conventions](../../../xaga/main/docs/conventions/writing/writing_style.md#ui-copy)
 - [Decision Ownership](https://github.com/reedable/reedable/blob/main/docs/principles/decision_ownership.md)

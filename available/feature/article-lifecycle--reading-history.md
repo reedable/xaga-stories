@@ -6,11 +6,6 @@ Provide one opt-in History per library. Use its saved data for Back/Forward
 and for the time-based Collections in the History sidebar expander alongside
 Feeds and Topics.
 
-## Sequencing
-
-Start this story after [Article deletion](article-lifecycle--deletion.md) lands.
-Reading history uses its Trash, Restore, and permanent deletion paths.
-
 ## Requirements
 
 - Enable History through a library-scoped Settings preference that defaults
@@ -138,5 +133,5 @@ Reading history uses its Trash, Restore, and permanent deletion paths.
 - [Collections](../../../xaga/main/docs/architecture/library/organization_model.md#collections-and-identity)
 - [ListView behavior](../../../xaga/main/docs/architecture/interface/list_view.md)
 - [Library pins](../../../xaga/main/docs/architecture/library/pins.md)
-- [Library layout](../../../xaga/main/docs/architecture/library/library_layout.md)
+- [Article Trash storage and recovery](https://github.com/reedable/xaga/blob/main/docs/architecture/library/library_layout.md#trash)
 - [Design scale](../../../xaga/main/docs/architecture/runtime/design_scale.md)

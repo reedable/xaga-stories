@@ -5,11 +5,6 @@
 Provide the removal action for the Inspector’s explicit article or annotation
 target.
 
-## Sequencing
-
-Start after [Article deletion](article-lifecycle--deletion.md)
-lands.
-
 ## Requirements
 
 - Expose the existing Move to Trash action for an article and the existing
