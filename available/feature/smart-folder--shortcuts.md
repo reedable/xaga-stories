@@ -7,9 +7,8 @@ alongside regular Folders.
 
 ## Sequencing
 
-Start after [Smart Folder criteria](smart-folder--criteria.md)
-and [document indexing control](../enhancement__document-indexing-control.md)
-land.
+Start after [document indexing control](../enhancement__document-indexing-control.md)
+lands.
 
 ## Requirements
 
@@ -77,5 +76,6 @@ land.
 
 ## References
 
+- [Smart Folder criteria](../../../xaga/main/docs/architecture/library/organization_model.md#smart-folder-criteria)
 - [Shortcuts header](../../../xaga/main/src/components/sidebar/ShortcutList.tsx)
 - [ListView behavior](../../../xaga/main/docs/architecture/interface/list_view.md)
