@@ -9,11 +9,13 @@ The shared stories repository is bare at `xaga-stories/.git`. Run story commands
 and edit story files from its linked checkout at `xaga-stories/main/`.
 
 Commit story and idea changes directly to `main` and push them to `origin/main`.
+Every single commit **must** be signed, and there are no exceptions.
+
 For story implementation in `xaga`, use the latest `origin/main` as the base
-ref. Every commit on the story branch must be signed, and implementation pull
-requests target `main`. Xaga's shared repository is bare at `xaga/.git`.
-The linked main checkout is `xaga/main/`, and story worktrees live at
-`xaga/<category>/<story-slug>/`.
+ref. Implementation pull requests target `main`.
+Xaga's shared repository is bare at `xaga/.git`.
+The linked main checkout is `xaga/main/`. Use `xaga/` as the worktree base
+and follow [Reedable's Git worktree conventions](https://github.com/reedable/reedable/blob/main/docs/git-worktrees.md).
 
 ### Claim a story
 
@@ -101,8 +103,7 @@ minor-version increment while the app remains at major version 0.
 ## Story, branch, and worktree names
 
 Use `<state>/<category>/<story-slug>.md` for the story and
-`<category>/<story-slug>` for its Git branch. The worktree path mirrors the
-branch under `xaga/`. For example, claiming
+`<category>/<story-slug>` for its Git branch. For example, claiming
 `available/feature/article-deletion.md` moves it to
 `active/feature/article-deletion.md` and uses branch `feature/article-deletion`
 at `xaga/feature/article-deletion/`.
