@@ -3,7 +3,8 @@
 ## Summary
 
 Track Git hooks in the Xaga repository and provide a pre-commit check for
-commit signing. Document how to enable the hooks and resolve signing failures.
+commit signing. Require verified signatures when publishing new commits to
+Xaga, and document hook setup and signing failures.
 
 ## Requirements
 
@@ -17,19 +18,19 @@ commit signing. Document how to enable the hooks and resolve signing failures.
 - Update the development documentation with hook setup, how to check that
   the hook is active, signing requirements, and the limits of the local check.
   Verify that a successful test commit has a valid signature.
-
-## Remaining work
-
-- Decide whether a signing-configuration check meets the requested scope or
-  whether the story must also reject unsigned commits at publication.
-  Pre-commit runs before the commit exists. In a disposable repository,
-  the hook received no arguments and read the same `commit.gpgsign=true`
-  for both `git commit -S` and `git commit --no-gpg-sign`. A configuration
-  check catches disabled or missing settings early. A remote signing rule
-  can reject unsigned commits when pushed to the refs it protects, including
-  commits created outside the hook, and requires separate repository settings.
+- Require signed commits on the Xaga remote for new and existing branches,
+  including `main`, with no bypass actors. Confirm that a fresh unsigned
+  commit is rejected on both branch creation and branch update, and that an
+  equivalent signed commit is accepted. Verify that the existing pull-request
+  and release automation paths can still publish signed commits. Use a
+  disposable repository or branch for rejection tests.
+- Document the difference between the local configuration check and remote
+  signature enforcement. Pre-commit runs before the commit exists and sees
+  the same `commit.gpgsign=true` for both `git commit -S` and
+  `git commit --no-gpg-sign`.
 
 ## References
 
+- [GitHub signed commit rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-signed-commits)
 - [Git hooks](https://git-scm.com/docs/githooks#_pre_commit)
 - [Xaga development documentation](../../../xaga/main/docs/development/index.md)
