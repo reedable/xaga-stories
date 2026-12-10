@@ -3,8 +3,9 @@
 ## Summary
 
 Maintain shared Git hooks in `git-hooks/` in the `reedable` repository.
-Provide a shared setup that Reedable projects can use to install and update them. Install the shared hooks in Xaga and ship the
-pre-commit signing configuration check as the first hook.
+Provide a shared setup that Reedable projects can use to install and update
+them. Install the shared hooks in Xaga and ship the pre-commit signing
+configuration check as the first hook.
 
 ## Requirements
 
@@ -21,15 +22,15 @@ pre-commit signing configuration check as the first hook.
   With signing configured, let Git perform the signing and report its
   failures. Verify a rejected commit with signing disabled and a successful
   commit with a valid signature.
-- Keep shared adoption, activation, update, maintenance, and troubleshooting
-  instructions in the `reedable` repository. Link to them from Xaga's
-  development documentation. Explain that the hook checks configuration before the commit exists and
-  receives the same signing setting for `git commit -S` and
-  `git commit --no-gpg-sign`.
+- Update the documentation for the shared Git hooks and Xaga adoption.
 
 ## Out of scope
 
 Remote signing rules and rollout to other production repositories.
+
+## Remaining work
+
+- Confirm which documentation to update and what it needs to cover.
 
 ## References
 
