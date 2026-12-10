@@ -20,9 +20,12 @@ pushing.
   the shared setup and Xaga adoption before adding the signing check.
 - Add a shared pre-push hook that verifies the actual signature of each
   commit the push would introduce. Abort before updating any destination ref
-  if a commit is unsigned or its signature cannot be verified. Identify the
-  commit and explain how to resolve the failure. Verify that a push containing
-  a commit created with `--no-gpg-sign` is rejected even with
+  if a commit is unsigned or its signature cannot be verified. For an unsigned
+  commit, the error must identify the commit by hash, state that it is unsigned,
+  and tell the user to recreate it with a valid signature before retrying the
+  push. For an unverifiable signature, identify the commit and report the
+  verification failure. Verify the unsigned-commit diagnostic and rejection
+  when the commit was created with `--no-gpg-sign` even with
   `commit.gpgsign=true`. Cover both a new branch and an existing branch,
   and verify that a push containing only verified new commits succeeds.
 - Add a step to the Reedable onboarding documentation that shows how to
