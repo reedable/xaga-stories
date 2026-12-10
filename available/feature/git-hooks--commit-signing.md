@@ -4,8 +4,8 @@
 
 Maintain shared Git hooks in `git-hooks/` in the `reedable` repository.
 Provide a shared setup that Reedable projects can use to install and update
-them. Adopt the shared hooks in Xaga and check commit signing configuration
-before committing and actual commit signatures before pushing.
+them. Adopt the shared hooks in Xaga and verify commit signatures before
+pushing.
 
 ## Requirements
 
@@ -18,11 +18,6 @@ before committing and actual commit signatures before pushing.
 - Verify the account setup in a regular Xaga clone, in linked worktrees
   attached to Xaga's bare repository, and in a second Reedable project. Ship
   the shared setup and Xaga adoption before adding the signing check.
-- Add a pre-commit check for the effective `commit.gpgsign` setting. When
-  signing is disabled or unset, abort with instructions for enabling it.
-  With signing configured, let Git perform the signing and report its
-  failures. Verify a rejected commit with signing disabled and a successful
-  commit with a valid signature.
 - Add a shared pre-push hook that verifies the actual signature of each
   commit the push would introduce. Abort before updating any destination ref
   if a commit is unsigned or its signature cannot be verified. Identify the
@@ -40,5 +35,5 @@ Remote signing rules and rollout to other production repositories.
 
 ## References
 
-- [Git hooks](https://git-scm.com/docs/githooks#_pre_commit)
+- [Git hooks](https://git-scm.com/docs/githooks#_pre_push)
 - [Reedable onboarding](../../../reedable/docs/onboarding/index.md)
