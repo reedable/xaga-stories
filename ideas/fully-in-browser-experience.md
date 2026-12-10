@@ -41,8 +41,8 @@ need verification before choosing an architecture or promising desktop parity.
 
 References:
 
-- [Platform interface](../../xaga/main/src/platform/Platform.ts)
-- [TauriPlatform](../../xaga/main/src/platform/TauriPlatform.ts)
-- [Layer ownership](../../xaga/main/docs/architecture/runtime/layer_ownership.md)
-- [Data ownership and derived indexes](../../xaga/main/docs/architecture/library/library_layout.md#data-ownership-and-derived-indexes)
-- [Design scale](../../xaga/main/docs/architecture/runtime/design_scale.md)
+- [Platform interface](../../../xaga/main/src/platform/Platform.ts)
+- [TauriPlatform](../../../xaga/main/src/platform/TauriPlatform.ts)
+- [Layer ownership](../../../xaga/main/docs/architecture/runtime/layer_ownership.md)
+- [Data ownership and derived indexes](../../../xaga/main/docs/architecture/library/library_layout.md#data-ownership-and-derived-indexes)
+- [Design scale](../../../xaga/main/docs/architecture/runtime/design_scale.md)

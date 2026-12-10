@@ -128,10 +128,10 @@ Feeds and Topics.
 
 ## References
 
-- [Navigation](../../../xaga/main/src/hooks/useRouter.tsx)
+- [Navigation](../../../../xaga/main/src/hooks/useRouter.tsx)
 - [Secure by Default](https://github.com/reedable/reedable/blob/main/docs/principles/secure_by_default.md)
-- [Collections](../../../xaga/main/docs/architecture/library/organization_model.md#collections-and-identity)
-- [ListView behavior](../../../xaga/main/docs/architecture/interface/list_view.md)
-- [Library pins](../../../xaga/main/docs/architecture/library/pins.md)
+- [Collections](../../../../xaga/main/docs/architecture/library/organization_model.md#collections-and-identity)
+- [ListView behavior](../../../../xaga/main/docs/architecture/interface/list_view.md)
+- [Library pins](../../../../xaga/main/docs/architecture/library/pins.md)
 - [Article Trash storage and recovery](https://github.com/reedable/xaga/blob/main/docs/architecture/library/library_layout.md#trash)
-- [Design scale](../../../xaga/main/docs/architecture/runtime/design_scale.md)
+- [Design scale](../../../../xaga/main/docs/architecture/runtime/design_scale.md)

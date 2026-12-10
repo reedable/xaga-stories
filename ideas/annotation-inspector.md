@@ -8,5 +8,5 @@ opening an existing highlight’s controls.
 Explore whether annotation removal should support Undo as part of the
 [destructive interactions review](../available/spike/destructive-interactions.md).
 
-- [Annotation tooltip](../../xaga/main/src/components/content/AnnotationTooltip.tsx)
-- [Selection and annotation interactions](../../xaga/main/src/components/content/HtmlReader.tsx)
+- [Annotation tooltip](../../../xaga/main/src/components/content/AnnotationTooltip.tsx)
+- [Selection and annotation interactions](../../../xaga/main/src/components/content/HtmlReader.tsx)

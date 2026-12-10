@@ -4,7 +4,7 @@
 
 Xaga has shown a recurring WebCrypto keychain prompt across local macOS
 rebuilds. The bundle configuration selects ad-hoc signing, and the
-[release workflow](../../../xaga/main/docs/development/release_cycle.md#distribution-boundary)
+[release workflow](../../../../xaga/main/docs/development/release_cycle.md#distribution-boundary)
 verifies the signature for bundle integrity.
 
 ### Evidence and examples
@@ -61,9 +61,9 @@ release that the user tried.
 
 ## References
 
-- [macOS bundle configuration](../../../xaga/main/src-tauri/tauri.conf.json)
-- [Current release verification and installation](../../../xaga/main/docs/installation.md#recommended-verify-and-open-from-terminal)
-- [Publisher JavaScript policy](../../../xaga/main/docs/architecture/security/handling_remote_content.md#publisher-javascript)
-- [User guide](../../../xaga/main/docs/user_guide.md)
-- [Training lessons](../../../xaga/main/docs/training/lessons.js)
-- [Privacy Settings copy](../../../xaga/main/src/components/settings/PrivacySettings.tsx)
+- [macOS bundle configuration](../../../../xaga/main/src-tauri/tauri.conf.json)
+- [Current release verification and installation](../../../../xaga/main/docs/installation.md#recommended-verify-and-open-from-terminal)
+- [Publisher JavaScript policy](../../../../xaga/main/docs/architecture/security/handling_remote_content.md#publisher-javascript)
+- [User guide](../../../../xaga/main/docs/user_guide.md)
+- [Training lessons](../../../../xaga/main/docs/training/lessons.js)
+- [Privacy Settings copy](../../../../xaga/main/src/components/settings/PrivacySettings.tsx)

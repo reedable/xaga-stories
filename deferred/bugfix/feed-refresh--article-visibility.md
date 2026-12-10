@@ -24,5 +24,5 @@ hid newly discovered articles.
 
 ## References
 
-- [Refresh contract](../../../xaga/main/docs/architecture/runtime/feed_refresh.md)
-- [ListView stability](../../../xaga/main/docs/architecture/interface/list_view.md)
+- [Refresh contract](../../../../xaga/main/docs/architecture/runtime/feed_refresh.md)
+- [ListView stability](../../../../xaga/main/docs/architecture/interface/list_view.md)
