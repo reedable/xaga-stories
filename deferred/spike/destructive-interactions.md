@@ -40,5 +40,4 @@ shared convention, so some may need to change after the decision.
 ## References
 
 - [Article Trash implementation](https://github.com/reedable/xaga/pull/143)
-- [Inspector removal](../../deferred/feature/inspector--removal.md)
 - [Decision Ownership](https://github.com/reedable/reedable/blob/main/docs/principles/decision_ownership.md)
