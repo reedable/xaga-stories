@@ -4,8 +4,8 @@
 
 Maintain shared Git hooks in `git-hooks/` in the `reedable` repository.
 Provide a shared setup that Reedable projects can use to install and update
-them. Install the shared hooks in Xaga and ship the pre-commit signing
-configuration check as the first hook.
+them. Adopt the shared hooks in Xaga and check commit signing configuration
+before committing and actual commit signatures before pushing.
 
 ## Requirements
 
@@ -23,6 +23,13 @@ configuration check as the first hook.
   With signing configured, let Git perform the signing and report its
   failures. Verify a rejected commit with signing disabled and a successful
   commit with a valid signature.
+- Add a shared pre-push hook that verifies the actual signature of each
+  commit the push would introduce. Abort before updating any destination ref
+  if a commit is unsigned or its signature cannot be verified. Identify the
+  commit and explain how to resolve the failure. Verify that a push containing
+  a commit created with `--no-gpg-sign` is rejected even with
+  `commit.gpgsign=true`. Cover both a new branch and an existing branch,
+  and verify that a push containing only verified new commits succeeds.
 - Add a step to the Reedable onboarding documentation that shows how to
   clone the `reedable` repository and configure Git once for the local
   account to enable the hooks required across Reedable projects.
