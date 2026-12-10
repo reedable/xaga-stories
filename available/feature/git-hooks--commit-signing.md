@@ -13,9 +13,8 @@ pushing.
   per account to use the hooks from the shared `reedable` clone. Apply the
   hooks to every repository under that account. Existing and newly cloned
   repositories must pick them up without per-repository setup.
-  Re-running setup must keep the hooks active and preserve existing hook
-  configuration. Updating the shared clone must update the hooks available to
-  projects using it.
+  Re-running setup must keep the hooks active. Updating the shared clone must
+  update the hooks available to projects using it.
 - Verify the account setup in a regular Xaga clone, in linked worktrees
   attached to Xaga's bare repository, and in a repository outside Reedable.
   Ship the shared setup and Xaga adoption before adding the signing check.
