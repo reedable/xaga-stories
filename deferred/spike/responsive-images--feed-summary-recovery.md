@@ -21,13 +21,13 @@ should participate in the existing setting-gated recovery.
 ## Remaining work
 
 - Obtain the PO's selection/rewrite policy decision from the
-  [recovery options](../../../xaga/main/docs/architecture/security/handling_persisted_content.md#responsive-images-in-feed-summaries-recovery-options).
+  [recovery options](../../../../xaga/main/docs/architecture/security/handling_persisted_content.md#responsive-images-in-feed-summaries-recovery-options).
 - Capture the chosen policy in bounded implementation stories, or record an
   explicit decision to retain fallback-only behavior; then delete this spike.
 
 ## References
 
-- [Image discovery](../../../xaga/main/src/text/imageReferences.ts)
-- [Reader preparation](../../../xaga/main/src/text/prepareEntryImages.ts)
-- [Recovery persistence](../../../xaga/main/crates/xaga-core/src/persistence/image_recovery.rs)
-- [Image contract](../../../xaga/main/docs/architecture/security/handling_persisted_content.md)
+- [Image discovery](../../../../xaga/main/src/text/imageReferences.ts)
+- [Reader preparation](../../../../xaga/main/src/text/prepareEntryImages.ts)
+- [Recovery persistence](../../../../xaga/main/crates/xaga-core/src/persistence/image_recovery.rs)
+- [Image contract](../../../../xaga/main/docs/architecture/security/handling_persisted_content.md)

@@ -26,8 +26,8 @@ at the design target.
 
 ## Remaining work
 
-- Measure peak memory and queue depth at the [multi-million-Entry design target](../../../xaga/main/docs/architecture/runtime/design_scale.md). Include corpus-sized collections retained outside the embedding queue, such as the Topic list used for reverse-index reconciliation.
-- Compare bounded channels, producer-consumer chunking, and staged recovery batches, including their consistency and throughput costs. The [service loop](../../../xaga/main/crates/xaga-core/src/embeddings/service.rs#L503) awaits dispatch inline, so an enqueue that waits for room in a full queue cannot rely on that loop to drain it.
+- Measure peak memory and queue depth at the [multi-million-Entry design target](../../../../xaga/main/docs/architecture/runtime/design_scale.md). Include corpus-sized collections retained outside the embedding queue, such as the Topic list used for reverse-index reconciliation.
+- Compare bounded channels, producer-consumer chunking, and staged recovery batches, including their consistency and throughput costs. The [service loop](../../../../xaga/main/crates/xaga-core/src/embeddings/service.rs#L503) awaits dispatch inline, so an enqueue that waits for room in a full queue cannot rely on that loop to drain it.
 - Record the measured peak and where memory accumulates. Compare the options
   and recommend a backpressure and ownership model for a follow-up story,
   including how to verify memory, cancellation, restart, and Interactive-tier
@@ -35,6 +35,6 @@ at the design target.
 
 ## References
 
-- [Recovery dispatch and bulk insertion](../../../xaga/main/crates/xaga-core/src/recovery/dispatch.rs)
+- [Recovery dispatch and bulk insertion](../../../../xaga/main/crates/xaga-core/src/recovery/dispatch.rs)
 - [Job payload modeling](../../deferred/spike/job-payload-modeling.md)
 - [Embedding backfill costs](../../backlog/spike/embed-backfill-per-row-costs.md)

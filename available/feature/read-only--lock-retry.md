@@ -79,8 +79,8 @@ lands.
 
 ## References
 
-- [Single-writer library lock](../../../xaga/main/docs/architecture/runtime/single_writer_library_lock.md)
-- [File lock and identity check](../../../xaga/main/crates/xaga-core/src/fs.rs)
-- [Application state](../../../xaga/main/src-tauri/src/lib.rs)
-- [Startup](../../../xaga/main/src-tauri/src/startup.rs)
-- [Shutdown](../../../xaga/main/src-tauri/src/shutdown.rs)
+- [Single-writer library lock](../../../../xaga/main/docs/architecture/runtime/single_writer_library_lock.md)
+- [File lock and identity check](../../../../xaga/main/crates/xaga-core/src/fs.rs)
+- [Application state](../../../../xaga/main/src-tauri/src/lib.rs)
+- [Startup](../../../../xaga/main/src-tauri/src/startup.rs)
+- [Shutdown](../../../../xaga/main/src-tauri/src/shutdown.rs)

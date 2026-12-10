@@ -23,7 +23,7 @@ for bookmarking or manual Topic membership.
 - Maintain one Markdown identity record per normalized source URL. Prefer and
   preserve `entries/{hash12}.md` when it exists; only create
   `pdfs/{hash12}.md` when the Entry is absent. Use the shared
-  [Entry location contract](../../xaga/main/docs/architecture/library/library_layout.md#entry-location-contract)
+  [Entry location contract](../../../xaga/main/docs/architecture/library/library_layout.md#entry-location-contract)
   for resolution and discovery.
 - Represent the Entry as a PDF explicitly; do not infer its representation only
   from a filename extension or from the continued presence of extracted text.
@@ -64,7 +64,7 @@ for bookmarking or manual Topic membership.
 - Define the PDF-specific Entry metadata and Markdown-body contract, including
   how a companion is distinguished from an HTML article and how extraction
   provenance or status is recorded.
-- Use [shared Entry resolution and discovery](../../xaga/main/docs/architecture/library/library_layout.md#entry-location-contract)
+- Use [shared Entry resolution and discovery](../../../xaga/main/docs/architecture/library/library_layout.md#entry-location-contract)
   when enriching a PDF Entry with extracted text.
 - Decide the authoritative title and timestamps when the load begins with only
   a URL, when a Feed Entry already exists, and when the PDF supplies document
@@ -117,4 +117,4 @@ for bookmarking or manual Topic membership.
 - `docs/architecture/runtime/single_writer_library_lock.md`
 - `docs/architecture/security/handling_remote_content.md`
 - `docs/architecture/security/handling_persisted_content.md`
-- [Data ownership and derived indexes](../../xaga/main/docs/architecture/library/library_layout.md#data-ownership-and-derived-indexes)
+- [Data ownership and derived indexes](../../../xaga/main/docs/architecture/library/library_layout.md#data-ownership-and-derived-indexes)

@@ -5,6 +5,9 @@ is active, available, deferred, or awaiting review.
 
 ## Repository workflow
 
+The shared stories repository is bare at `xaga-stories/.git`. Run story commands
+and edit story files from its linked checkout at `xaga-stories/main/`.
+
 Commit story and idea changes directly to `main` and push them to `origin/main`.
 For story implementation in `xaga`, use the latest `origin/main` as the base
 ref. Every commit on the story branch must be signed, and implementation pull
@@ -14,8 +17,8 @@ The linked main checkout is `xaga/main/`, and story worktrees live at
 
 ### Claim a story
 
-Before choosing a story, run `git pull --ff-only origin main` on `main` in
-`xaga-stories`. Select a story from `available/`, move it to `active/` with its category and filename, then
+Before choosing a story, run `git pull --ff-only origin main` from
+`xaga-stories/main/`. Select a story from `available/`, move it to `active/` with its category and filename, then
 commit the move and push it to `origin/main` before beginning implementation.
 
 If the push is rejected because `origin/main` advanced, fetch the latest

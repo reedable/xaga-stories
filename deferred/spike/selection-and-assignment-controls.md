@@ -30,11 +30,11 @@ uses chips for assignment.
 
 ## References
 
-- [Tag browsing and list behavior](../../../xaga/main/docs/architecture/interface/list_view.md)
-- [Tag assignment](../../../xaga/main/docs/architecture/library/tags.md)
-- [Inspector](../../../xaga/main/docs/architecture/interface/article_inspector.md)
-- [Sidebar Tags](../../../xaga/main/src/components/sidebar/TagList.tsx)
-- [Responsive navigation](../../../xaga/main/src/components/list/EntityList.tsx)
-- [Topic assignment](../../../xaga/main/src/components/content/TopicMembership.tsx)
-- [Tag assignment picker](../../../xaga/main/src/components/content/EntryTags.tsx)
-- [UI testing](../../../xaga/main/docs/conventions/testing/ui_testing.md)
+- [Tag browsing and list behavior](../../../../xaga/main/docs/architecture/interface/list_view.md)
+- [Tag assignment](../../../../xaga/main/docs/architecture/library/tags.md)
+- [Inspector](../../../../xaga/main/docs/architecture/interface/article_inspector.md)
+- [Sidebar Tags](../../../../xaga/main/src/components/sidebar/TagList.tsx)
+- [Responsive navigation](../../../../xaga/main/src/components/list/EntityList.tsx)
+- [Topic assignment](../../../../xaga/main/src/components/content/TopicMembership.tsx)
+- [Tag assignment picker](../../../../xaga/main/src/components/content/EntityTags.tsx)
+- [UI testing](../../../../xaga/main/docs/conventions/testing/ui_testing.md)

@@ -21,5 +21,5 @@ target.
 
 ## References
 
-- [Inspector design](../../../xaga/main/docs/architecture/interface/article_inspector.md)
-- [ListView annotation selection](../../../xaga/main/docs/architecture/interface/list_view.md#annotation-selection-after-edits)
+- [Inspector design](../../../../xaga/main/docs/architecture/interface/article_inspector.md)
+- [ListView annotation selection](../../../../xaga/main/docs/architecture/interface/list_view.md#annotation-selection-after-edits)
