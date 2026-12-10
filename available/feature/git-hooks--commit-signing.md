@@ -22,17 +22,15 @@ configuration check as the first hook.
   With signing configured, let Git perform the signing and report its
   failures. Verify a rejected commit with signing disabled and a successful
   commit with a valid signature.
-- Update the documentation for the shared Git hooks and Xaga adoption.
+- Add a step to the Reedable onboarding documentation that shows how to
+  clone the `reedable` repository and configure local Git to enable the hooks
+  required across Reedable projects.
 
 ## Out of scope
 
 Remote signing rules and rollout to other production repositories.
 
-## Remaining work
-
-- Confirm which documentation to update and what it needs to cover.
-
 ## References
 
 - [Git hooks](https://git-scm.com/docs/githooks#_pre_commit)
-- [Xaga development documentation](../../../xaga/main/docs/development/index.md)
+- [Reedable onboarding](../../../reedable/docs/onboarding/index.md)
