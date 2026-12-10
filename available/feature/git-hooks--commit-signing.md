@@ -10,14 +10,15 @@ pushing.
 ## Requirements
 
 - Track the shared hooks in `reedable/git-hooks/`. Configure local Git once
-  per account to use the hooks from the shared `reedable` clone. Newly cloned
-  Reedable repositories must pick up the hooks without per-repository setup.
+  per account to use the hooks from the shared `reedable` clone. Apply the
+  hooks to every repository under that account. Existing and newly cloned
+  repositories must pick them up without per-repository setup.
   Re-running setup must keep the hooks active and preserve existing hook
   configuration. Updating the shared clone must update the hooks available to
   projects using it.
 - Verify the account setup in a regular Xaga clone, in linked worktrees
-  attached to Xaga's bare repository, and in a second Reedable project. Ship
-  the shared setup and Xaga adoption before adding the signing check.
+  attached to Xaga's bare repository, and in a repository outside Reedable.
+  Ship the shared setup and Xaga adoption before adding the signing check.
 - Add a shared pre-push hook that verifies the actual signature of each
   commit the push would introduce. Abort before updating any destination ref
   if a commit is unsigned or its signature cannot be verified. For an unsigned
@@ -30,7 +31,7 @@ pushing.
   and verify that a push containing only verified new commits succeeds.
 - Add a step to the Reedable onboarding documentation that shows how to
   clone the `reedable` repository and configure Git once for the local
-  account to enable the hooks required across Reedable projects.
+  account to enable the shared hooks for every repository.
 
 ## Out of scope
 
