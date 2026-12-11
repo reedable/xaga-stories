@@ -19,6 +19,13 @@ commits in temporary repositories and push them. Every commit must be signed.
 
 - Every commit the script tests create has a valid signature.
 
+## Remaining work
+
+- Two tests in `release-workflow.test.mjs` fail where a global
+  `core.hooksPath` is set: `Release tag rejected cannot partially update branch
+  and tag` and `a concurrent branch push during final publication rejects the
+  atomic update`.
+
 ## References
 
 - [Release workflow tests](../../../../xaga/main/scripts/release-workflow.test.mjs)
