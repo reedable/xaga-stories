@@ -6,7 +6,7 @@ Open the main shell and restore the last saved view while indexing is enabled an
 
 ## Sequencing
 
-Part 2 of 3. Claim after [Cache the last list view per library](../../active/feature/startup-view--cache.md) lands. Land this before [Offer to update the restored list](startup-view--update.md).
+Part 2 of 3. The implementation branch is stacked on [Cache the last list view per library](startup-view--cache.md) in [PR #160](https://github.com/reedable/xaga/pull/160). Land this before [Offer to update the restored list](../../available/feature/startup-view--update.md).
 
 ## Requirements
 

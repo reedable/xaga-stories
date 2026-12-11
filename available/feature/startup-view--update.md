@@ -6,7 +6,7 @@ Check the restored viewport against fresh library results once the index can ans
 
 ## Sequencing
 
-Part 3 of 3. Claim after [Restore the saved list at startup](startup-view--restore.md) lands. That story depends on [Cache the last list view per library](../../active/feature/startup-view--cache.md).
+Part 3 of 3. Claim after [Restore the saved list at startup](../../active/feature/startup-view--restore.md) lands. That story depends on [Cache the last list view per library](../../active/feature/startup-view--cache.md).
 
 ## Requirements
 
