@@ -17,69 +17,19 @@ Part 1 of 3. Land this before [Restore the saved list at startup](../../availabl
 
 ## Remaining work
 
-### Verification handoff
+### Desktop persistence blocker
 
-Verify Xaga commit `c8088c08da90374187edb77f07fac379a9f646de` on
-[`feature/startup-view--cache`](https://github.com/reedable/xaga/tree/feature/startup-view--cache).
-Use a disposable macOS account with an Apple Silicon desktop session so the
-development app uses test settings and WebView data. The isolated native WebKit
-probe passed across two processes. The restart of the Xaga desktop app itself
-still needs verification.
+At Xaga commit `c8088c08da90374187edb77f07fac379a9f646de`, the
+desktop app saved six viewport rows after scrolling and selecting an Entry
+in the first of two same-name fixture libraries. After **Switch library**
+restarted Xaga in the second library, reading the first library's snapshot
+returned `undefined`. The main macOS WebView uses a nonpersistent WebKit data
+store under the documented UI network policy.
 
-In the implementation checkout, run `npm ci`. Create two test libraries with
-the same directory name and distinguishable Entries:
-
-```sh
-fixture=$(mktemp -d /private/tmp/xaga-startup-view.XXXXXX)
-for prefix in alpha bravo; do
-  library="$fixture/$prefix/Library"
-  mkdir -p "$library/metadata" "$library/entries"
-  printf 'format_version: "0.24"\ndocument_indexing: false\n' > "$library/metadata/library.yaml"
-  for number in $(seq -w 1 24); do
-    id="$prefix-$number"
-    cat > "$library/entries/$id.md" <<ENTRY
----
-id: $id
-source: https://example.invalid/$id
-title: $id
-created: 2026-10-$number
-is_unread: true
----
-Fixture body for $id.
-ENTRY
-  done
-done
-printf '%s\n' "$fixture/alpha/Library" "$fixture/bravo/Library"
-npm run dev
-```
-
-1. In Xaga's General settings, use **Switch library** to open the Alpha library.
-   Select **All items**, select **All**, scroll the list, and select a visible
-   Entry. Open Web Inspector for the main window. Run this in the console to
-   record the path, collection, filter, selection, anchor, and row IDs:
-
-   ```js
-   const { readStartupView } = await import("/src/components/list/startupViewSnapshot.ts");
-   const openLibrary = await window.__TAURI_INTERNALS__.invoke("get_library");
-   const savedView = await readStartupView(openLibrary);
-   console.log(openLibrary, savedView);
-   ```
-
-   Expect the active filter and selected Entry to match the UI. The anchor
-   should identify the first rendered row, and the ordered rows should match
-   the viewport and carry no bodies or URLs.
-
-2. Switch to the Bravo library. Repeat the console read and use
-   `readStartupView` with the recorded Alpha path. Expect the Alpha snapshot to
-   equal the previous result and the Bravo rows to carry only Bravo IDs.
-   Record both results.
-
-3. Quit Xaga normally with **Command-Q** and relaunch with `npm run dev`.
-   With Bravo open, read the Alpha snapshot again. Expect it to match the one
-   recorded before quitting. Read an unused path with the same leaf directory
-   name, such as `/private/tmp/xaga-startup-view-unused/Library`, and expect
-   `undefined`. Record both results and confirm that the Bravo list still
-   browses normally.
+Resolve the storage design before repeating the desktop switch and normal
+restart checks. Capture the first library's viewport and selection before
+switching, verify both same-name libraries' independent snapshots after the
+switch and restart, and confirm that an unused library path returns a cache miss.
 
 ## References
 
