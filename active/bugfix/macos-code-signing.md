@@ -2,68 +2,83 @@
 
 ## Summary
 
-Xaga has shown a recurring WebCrypto keychain prompt across local macOS
-rebuilds. The bundle configuration selects ad-hoc signing, and the
-[release workflow](../../../../xaga/main/docs/development/release_cycle.md#distribution-boundary)
-verifies the signature for bundle integrity.
+Verify that disabling IndexedDB in a macOS article loader prevents the BBC
+WebCrypto keychain request while publisher JavaScript and article capture
+continue to work.
 
 ### Evidence and examples
 
-Loading `bbc.com` in Xaga showed this prompt:
+On macOS 27.2.1 (26B131), loading `https://www.bbc.com/` in Reader with
+**Allow publisher JavaScript** on in 0.23.0-rc.1 triggered this prompt:
 
 > Xaga wants to use your confidential information stored in "Xaga WebCrypto Master Key" in your keychain.
 
-The prompt recurred across local ad-hoc rebuilds after choosing **Always Allow**.
-Loading `bbc.com` also reproduced the prompt in the current downloaded build.
-After choosing **Always Allow**, revisiting `bbc.com` in that same installed
-build did not prompt again.
-The prompt returned on `bbc.com` after every upgrade to a newer downloaded
-release that the user tried.
+After choosing **Always Allow**, refreshing the same URL in 0.23.0-rc.1
+saved and read back the page without prompting again. In 0.23.0, refreshing
+the same URL with JavaScript on brought back the prompt. With JavaScript off
+and a fresh loader, refreshing that URL saved and read back the page without
+a prompt. The release candidate also captured the BBC Sport article
+`https://bbc.co.uk/sport/formula1/articles/c68082p21rzdo` with JavaScript off.
+
+The two ad-hoc bundles were extracted from GitHub release archives and
+passed strict signature verification. Their designated requirements used
+different code hashes. The bundles had no quarantine attribute at launch,
+and no quarantine attribute was removed. The keychain prompt appeared during
+page load. The test used a scratch library and the current login keychain.
+The user previously observed the prompt recurring across local ad-hoc
+rebuilds and downloaded release upgrades.
+
+Copies of the same two builds passed strict verification with one temporary
+self-signed identity and an identical designated requirement binding
+`app.xaga` to that certificate. With publisher JavaScript on, the user chose
+**Always Allow** in the signed release candidate. The signed final release
+prompted at a different bundle path. The release candidate then refreshed
+successfully at its original path without prompting, confirming that the
+approval persisted. Replacing the release candidate at that same path
+with the signed final release let the final release capture, save, and read
+back the BBC homepage without prompting (diagnostic `1a26303d9cf-2`). This
+experiment used the current login keychain and did not test Developer ID.
+
+The BBC homepage loads a [Permutive script](https://cdn.permutive.app/e488cdb0-e7cb-4d91-9648-60d437d8e491-web.js)
+that passes a WebCrypto `CryptoKey` to `IDBObjectStore.put`. The standalone
+macOS WebKit test observed two native `serializeAndWrapCryptoKey` calls with
+the script loaded and zero when that script was blocked. The homepage
+rendered in both runs.
+
+In the same standalone harness, disabling WebKit’s private
+`IndexedDBAPIEnabled` feature before constructing the webview removed
+`indexedDB` and `IDBObjectStore`. The homepage rendered with publisher
+JavaScript enabled and generated zero master-key requests. Hiding the same
+JavaScript names with an injected script left both requests intact. The
+native feature disables IndexedDB reads and writes for the entire webview.
 
 ## Requirements
 
-- Verify the selected approach against the `bbc.com` reproduction and confirm
-  that Xaga can still capture the article in the tested configuration.
+- Use the macOS article-loader configuration in a Xaga test build to disable
+  IndexedDB before creating the test loader. Keep publisher JavaScript enabled.
+- Load and refresh `https://www.bbc.com/` in Reader using a scratch library.
+  Verify a fresh capture, save, and readback. Observe zero WebCrypto master-key
+  requests and no keychain prompt. Run an otherwise equivalent control with
+  IndexedDB enabled that reproduces the master-key request. A keychain approval
+  already recorded for the build can suppress the prompt in the control.
+- Verify from the page that IndexedDB is unavailable in the test loader and
+  that publisher JavaScript executes. Keep the loader’s existing isolation,
+  proxy, and capture policies in place.
 
 ## Remaining work
 
-- Use `bbc.com` to reproduce the prompt. Record the exact URL, prompt text,
-  macOS version, relevant loader settings, and steps. If needed, use a minimal
-  page that stores a WebCrypto `CryptoKey` in IndexedDB through the same loader.
-- Capture a repeatable baseline across the affected ad-hoc builds. For
-  downloaded builds, record whether quarantine was removed before launch.
-  Distinguish the page-load keychain prompt from any Gatekeeper warning at
-  launch.
-- Compare the following alternatives before selecting one.
-
-### Use the existing publisher JavaScript control
-
-- Test `bbc.com` in newly opened loaders with **Allow publisher JavaScript**
-  off and on. Record whether the keychain prompt appears and whether article
-  capture succeeds in each state. This uses the existing control and requires
-  no Apple Developer Program membership.
-- If selected, update the user guide, training, and Privacy Settings copy.
-  Explain when publisher scripts can trigger the WebCrypto keychain prompt,
-  how to turn the setting off and reopen the loader, and that some pages need
-  publisher JavaScript to render their article content.
-
-### Use a stable signing identity
-
-- Test two successive local bundles signed with the same self-signed identity.
-  Choose **Always Allow** on the first build and load `bbc.com` on the second.
-  Verify the designated requirement and whether the second build asks again.
-- If selected, decide whether to apply stable signing to local builds, public
-  releases, or both. Public Developer ID signing and notarization require
-  Apple Developer Program membership and release credentials. Keep keys and
-  machine-specific identity names out of the repository. Configure identity
-  selection, fail when a required release identity is unavailable, and document
-  the signing and verification commands.
+- Run the bundled Xaga test using the existing Tauri configuration handoff.
+  Record WebKit preference availability, the control and test outcomes, and
+  whether the captured page can be reopened from the library.
+- Use the test evidence to decide which production loaders, if any, should
+  disable IndexedDB and what they should do on versions of macOS where the
+  private preference is unavailable. The test scope covers the BBC
+  reproduction. Packaging and signing changes are outside that scope.
 
 ## References
 
-- [macOS bundle configuration](../../../../xaga/main/src-tauri/tauri.conf.json)
-- [Current release verification and installation](../../../../xaga/main/docs/installation.md#recommended-verify-and-open-from-terminal)
+- [Xaga’s native loader configuration](../../../../xaga/main/src-tauri/src/webview_policy.rs)
+- [Tauri configuration handoff](../../../../xaga/main/src-tauri/src/article_loader.rs)
 - [Publisher JavaScript policy](../../../../xaga/main/docs/architecture/security/handling_remote_content.md#publisher-javascript)
-- [User guide](../../../../xaga/main/docs/user_guide.md)
-- [Training lessons](../../../../xaga/main/docs/training/lessons.js)
-- [Privacy Settings copy](../../../../xaga/main/src/components/settings/PrivacySettings.tsx)
+- [WebKit preferences](https://github.com/WebKit/WebKit/blob/main/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml)
+- [WebKit key serialization](https://github.com/WebKit/WebKit/blob/main/Source/WebKit/UIProcess/WebPageProxy.cpp#L18281-L18324)
