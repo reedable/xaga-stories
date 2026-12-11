@@ -43,5 +43,5 @@ function this story creates. The order relative to
 - [Feed refresh and Add Feed behavior](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/feed_refresh.md)
 - [Layer Ownership](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/layer_ownership.md)
 - [Definition of Priority](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/definition_of_priority.md)
-- [Show a new feed's articles](new-feed-list--show.md)
+- [Show a new feed's articles](../../available/feature/new-feed-list--show.md)
 - [Design scale](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/design_scale.md)
