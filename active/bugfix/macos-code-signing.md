@@ -62,6 +62,8 @@ load and refresh captured, saved, and read back the BBC page (diagnostics
 and unwrapping keys recorded zero hits, and no prompt appeared. Publisher
 JavaScript was enabled in both runs. The page probe did not independently
 confirm a specific publisher script executing during the disabled run.
+After restarting the test build, Reader reopened and rendered the saved
+BBC capture (diagnostic `1a26322aab0-2`).
 
 ## Requirements
 
@@ -96,8 +98,7 @@ confirm a specific publisher script executing during the disabled run.
 ## Remaining work
 
 - Verify publisher-script execution with the final loader policy using a
-  page whose script produces a distinct observable result. Reopen the saved
-  BBC capture from the scratch library and verify it can be read.
+  page whose script produces a distinct observable result.
 - Use the test evidence to decide which production loaders, if any, should
   disable IndexedDB and what they should do on versions of macOS where the
   private preference is unavailable. The test scope covers the BBC
