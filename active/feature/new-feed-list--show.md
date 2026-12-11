@@ -14,7 +14,7 @@ show "No unread items" while those jobs wait.
 ## Sequencing
 
 Part 1 of 2. Land this before
-[Keep a new feed's articles while the index catches up](new-feed-list--cache.md).
+[Keep a new feed's articles while the index catches up](../../available/feature/new-feed-list--cache.md).
 
 ## Requirements
 
