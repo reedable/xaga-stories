@@ -7,9 +7,9 @@ showing the articles Add Feed returned, updated with what the index has.
 
 ## Sequencing
 
-Part 2 of 2. Claim after
-[Show a new feed's articles](new-feed-list--show.md) and
-[Cache the last list view per library](../../active/feature/startup-view--cache.md) land.
+Part 2 of 2. Claim after [Show a new feed's articles](new-feed-list--show.md) lands.
+The [startup viewport cache](https://github.com/reedable/xaga/pull/160) provides
+the IndexedDB view-state mechanism.
 
 ## Requirements
 
