@@ -52,6 +52,17 @@ JavaScript enabled and generated zero master-key requests. Hiding the same
 JavaScript names with an injected script left both requests intact. The
 native feature disables IndexedDB reads and writes for the entire webview.
 
+In a bundled Xaga 0.24.0-dev test build on macOS 27.2.1 (26B131), the
+IndexedDB-enabled control exposed both IndexedDB APIs in the page and hit
+WebKit’s `serializeAndWrapCryptoKey` breakpoint before displaying the
+keychain prompt. With the native feature disabled before constructing the
+article loader, the page reported both APIs as unavailable. The initial
+load and refresh captured, saved, and read back the BBC page (diagnostics
+`1a2632164d2-1` and `1a26321d9a6-3`). The same breakpoints for wrapping
+and unwrapping keys recorded zero hits, and no prompt appeared. Publisher
+JavaScript was enabled in both runs. The page probe did not independently
+confirm a specific publisher script executing during the disabled run.
+
 ## Requirements
 
 - Use the macOS article-loader configuration in a Xaga test build to disable
@@ -84,9 +95,9 @@ native feature disables IndexedDB reads and writes for the entire webview.
 
 ## Remaining work
 
-- Run the bundled Xaga test using the existing Tauri configuration handoff.
-  Record WebKit preference availability, the control and test outcomes, and
-  whether the captured page can be reopened from the library.
+- Verify publisher-script execution with the final loader policy using a
+  page whose script produces a distinct observable result. Reopen the saved
+  BBC capture from the scratch library and verify it can be read.
 - Use the test evidence to decide which production loaders, if any, should
   disable IndexedDB and what they should do on versions of macOS where the
   private preference is unavailable. The test scope covers the BBC
