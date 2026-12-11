@@ -10,7 +10,7 @@ Part 1 of 3. Land this before [Restore the saved list at startup](startup-view--
 
 ## Requirements
 
-- Use the existing IndexedDB view-state store. Keep one bounded, replaceable snapshot per library. Switching libraries must never display a snapshot from a different library.
+- Use the existing IndexedDB view-state store. Key the bounded, replaceable snapshot by the name of the library that produced the list. Use the currently open library's name when restoring. Keep snapshots isolated when libraries share a name or a list request completes during a library switch.
 - Save the collection, effective filters and sort, selected article identity, scroll anchor, and the minimum ordered row summaries needed to display one viewport and open its entries by ID. Keep article bodies out of the snapshot. Save only from an authoritative list result and its displayed context.
 - Handle missing, invalid, and unreadable snapshots as cache misses. A cache read or write failure leaves ordinary browsing available.
 - Verify persistence across a normal desktop restart, isolation across two libraries, and cache miss behavior.
