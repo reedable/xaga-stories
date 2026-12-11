@@ -81,5 +81,5 @@ This story sets up the batching that all four use.
 - [Crash consistency](../../../../xaga/main/docs/architecture/runtime/crash_consistency.md)
 - [Tauri command surface](../../../../xaga/main/docs/architecture/security/command_surface.md)
 - [Design scale](../../../../xaga/main/docs/architecture/runtime/design_scale.md)
-- [Reading history story](article-lifecycle--reading-history.md), which requires
-  that bulk Mark read records no visits
+- [Reading history](https://github.com/reedable/xaga/pull/155): bulk Mark read
+  records no visits
