@@ -73,6 +73,15 @@ native feature disables IndexedDB reads and writes for the entire webview.
   request to use Xaga’s WebCrypto master key can occur during a site’s
   IndexedDB write. Document the behavior and scope of the policy Xaga ships.
 
+- In Privacy Settings, explain the shipped IndexedDB default, who can enable
+  it, and when a change takes effect. Explain that turning publisher
+  JavaScript off prevents publisher scripts from using IndexedDB in newly
+  opened loaders and leaves previously stored website data in place. Explain
+  how **Keep website sessions** affects whether IndexedDB data can survive
+  later visits. Before enabling IndexedDB, tell the user that sites can
+  store identifiers that link visits and that storing a WebCrypto key can
+  trigger a macOS keychain prompt.
+
 ## Remaining work
 
 - Run the bundled Xaga test using the existing Tauri configuration handoff.
