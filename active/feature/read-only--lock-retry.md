@@ -64,18 +64,40 @@ lands.
 
 ## Remaining work
 
-- Implement held-lock validation and in-place transitions for the writer,
-  embedding service, recovery, and read handle.
-- Verify valid ownership is retained, contention leaves the app read-only,
-  focus after writer exit enables writes, and invalidated ownership disables
-  writes. Cover queued and active writes, initialization failure, repeated
-  focus events, incompatible libraries, focus during startup and after it
-  completes, model readiness, recovery completion and failure (including an
-  unreadable source), later focus after teardown, and shutdown
-  during a transition. Verify ownership loss between successive commits and
-  after a commit is already submitted. Cover live file deletion as well as
-  file replacement and database mutations.
-- Document the focus checks, transitions, and limits of advisory locking.
+- Merge [reedable/xaga#153](https://github.com/reedable/xaga/pull/153).
+
+### Verification handoff
+
+Verify commit `f5dfa6bc` on branch `feature/read-only--lock-retry`.
+
+**Script tests.** `npm run test:scripts` was not run. Its release and
+version-bump fixtures set `commit.gpgsign false`, which conflicts with the
+signing policy. Pull request verification on GitHub runs these tests. Record
+its result.
+
+**Focus in the running app.** Requires a macOS desktop session. Run
+`npm run dev` from the branch.
+
+1. Use **File → Open Library** to open an empty disposable folder, turn off
+   **Index documents** in **Settings → General**, and quit.
+2. Hold that library's lock in a terminal:
+
+   ```sh
+   python3 -c 'import fcntl, sys; f = open(sys.argv[1], "a"); fcntl.flock(f, fcntl.LOCK_EX); input("Held. Press Return to release.")' /path/to/library/.xaga/xaga.lock
+   ```
+
+3. Start the app and choose **Continue read-only**. Expect the **Read-only**
+   badge and disabled import menu items.
+4. Press Return in the terminal, switch to another application, and return.
+   Expect no badge, enabled import items, and no dialog.
+5. Delete `/path/to/library/.xaga/xaga.lock`, switch away, and return. Expect
+   the badge and disabled import items without a dialog.
+6. Switch away and return again. Expect write access to be restored.
+7. Repeat steps 2 to 4 with **Index documents** on and the search model
+   installed. Expect writes only after recovery finishes.
+8. Use **File → Open Library** to return to your own library.
+
+Record pass or fail for each step with the macOS version.
 
 ## References
 
