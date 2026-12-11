@@ -20,13 +20,17 @@ These observations come from reading the code and have not been reproduced:
 
 Claim after
 [Mark all read](../../active/feature/interactive-batching--mark-all-read.md)
-lands. The order relative to
-[feed refresh](interactive-batching--feed-refresh.md),
-[feed import](interactive-batching--feed-import.md), and
+lands. Land this before [feed import](interactive-batching--feed-import.md) and
+[feed refresh](interactive-batching--feed-refresh.md), which use the shared
+function this story creates. The order relative to
 [bookmark import](interactive-batching--bookmark-import.md) is not fixed.
 
 ## Requirements
 
+- Create one shared function in the Tauri layer that adds a feed and queues its
+  indexing: the new articles and the feed itself. Make the indexing step usable
+  on its own, for refresh. Each caller keeps its own errors, results, and
+  events. Core does not choose indexing jobs.
 - Apply the index updates for new articles in bounded batches.
 - Keep article upserts Interactive, with each article's embedding following at
   Regular priority. Feed embedding is unchanged.
@@ -40,11 +44,13 @@ lands. The order relative to
 
 - Measure adding a large feed before and after: time until its articles are
   indexed, and the delay of a single read status change made during it.
-- Switch Add Feed to the shared batching and verify the requirements.
+- Move Add Feed to the shared function with the shared batching, and verify the
+  requirements.
 
 ## References
 
 - [Add Feed command](https://github.com/reedable/xaga/blob/main/src-tauri/src/commands/feeds.rs)
 - [Feed refresh and Add Feed behavior](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/feed_refresh.md)
+- [Layer Ownership](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/layer_ownership.md)
 - [Definition of Priority](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/definition_of_priority.md)
 - [Design scale](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/design_scale.md)

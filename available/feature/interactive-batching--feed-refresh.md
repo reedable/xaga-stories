@@ -4,19 +4,19 @@
 
 A feed refresh queues one Interactive `UpsertEntry` job for every new article,
 after all feeds have been fetched. Each new article is written to the index
-separately. Use the shared batching for these updates.
+separately. Use the shared add-feed function's indexing step and its batching.
 
 ## Sequencing
 
-Claim after
-[Mark all read](../../active/feature/interactive-batching--mark-all-read.md)
-lands. The order relative to
-[Add Feed](interactive-batching--add-feed.md),
-[feed import](interactive-batching--feed-import.md), and
+Claim after [Add Feed](interactive-batching--add-feed.md) lands. That story depends on
+[Mark all read](../../active/feature/interactive-batching--mark-all-read.md).
+The order relative to [feed import](interactive-batching--feed-import.md) and
 [bookmark import](interactive-batching--bookmark-import.md) is not fixed.
 
 ## Requirements
 
+- Queue indexing through the shared indexing step, removing refresh's copy of
+  that work.
 - Apply the index updates for new articles in bounded batches.
 - Keep article upserts Interactive, with each article's embedding following at
   Regular priority. Feed embedding is unchanged.
@@ -30,7 +30,7 @@ lands. The order relative to
 
 - Measure a large refresh before and after: time until the new articles are
   indexed, and the delay of a single read status change made during it.
-- Switch refresh to the shared batching and verify the requirements.
+- Move refresh to the shared indexing step and verify the requirements.
 
 ## References
 
