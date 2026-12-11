@@ -2,9 +2,9 @@
 
 ## Summary
 
-Verify that disabling IndexedDB in a macOS article loader prevents the BBC
-WebCrypto keychain request while publisher JavaScript and article capture
-continue to work.
+Disable IndexedDB by default in macOS article loaders to prevent the BBC
+WebCrypto keychain request while preserving publisher JavaScript and article
+capture. Provide an app-wide opt-in in Privacy Settings.
 
 ### Evidence and examples
 
@@ -67,8 +67,11 @@ BBC capture (diagnostic `1a26322aab0-2`).
 
 ## Requirements
 
-- Use the macOS article-loader configuration in a Xaga test build to disable
-  IndexedDB before creating the test loader. Keep publisher JavaScript enabled.
+- Disable and verify IndexedDB in WebKit before creating a macOS article
+  loader by default. Provide an app-wide opt-in that applies to new loaders
+  independently of publisher JavaScript and persistent website sessions.
+- If WebKit cannot verify the required restriction, stop the affected load
+  and explain the privacy setting failure.
 - Load and refresh `https://www.bbc.com/` in Reader using a scratch library.
   Verify a fresh capture, save, and readback. Observe zero WebCrypto master-key
   requests and no keychain prompt. Run an otherwise equivalent control with
@@ -99,10 +102,8 @@ BBC capture (diagnostic `1a26322aab0-2`).
 
 - Verify publisher-script execution with the final loader policy using a
   page whose script produces a distinct observable result.
-- Use the test evidence to decide which production loaders, if any, should
-  disable IndexedDB and what they should do on versions of macOS where the
-  private preference is unavailable. The test scope covers the BBC
-  reproduction. Packaging and signing changes are outside that scope.
+- Verify the production default and the app-wide opt-in with the BBC
+  reproduction. Packaging and signing changes are outside this scope.
 
 ## References
 
