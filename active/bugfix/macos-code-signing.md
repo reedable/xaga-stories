@@ -65,6 +65,14 @@ native feature disables IndexedDB reads and writes for the entire webview.
   that publisher JavaScript executes. Keep the loader’s existing isolation,
   proxy, and capture policies in place.
 
+- Update the durable remote-content architecture documentation and the User
+  Guide’s Privacy section. Explain how publisher scripts can use IndexedDB
+  to store identifiers and activity, and how scripts can use retained data
+  to recognize users or link visits. Cover the lifetime of that data in
+  ephemeral loaders and persistent website sessions. Explain why WebKit’s
+  request to use Xaga’s WebCrypto master key can occur during a site’s
+  IndexedDB write. Document the behavior and scope of the policy Xaga ships.
+
 ## Remaining work
 
 - Run the bundled Xaga test using the existing Tauri configuration handoff.
@@ -82,3 +90,5 @@ native feature disables IndexedDB reads and writes for the entire webview.
 - [Publisher JavaScript policy](../../../../xaga/main/docs/architecture/security/handling_remote_content.md#publisher-javascript)
 - [WebKit preferences](https://github.com/WebKit/WebKit/blob/main/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml)
 - [WebKit key serialization](https://github.com/WebKit/WebKit/blob/main/Source/WebKit/UIProcess/WebPageProxy.cpp#L18281-L18324)
+- [Loader storage and network policy](../../../../xaga/main/docs/architecture/security/fetching_remote_content.md)
+- [User Guide](../../../../xaga/main/docs/user_guide.md)
