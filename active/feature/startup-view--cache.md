@@ -6,7 +6,7 @@ Save a small snapshot of the last displayed collection in the main WebView's Ind
 
 ## Sequencing
 
-Part 1 of 3. Land this before [Restore the saved list at startup](startup-view--restore.md) and [Offer to update the restored list](startup-view--update.md).
+Part 1 of 3. Land this before [Restore the saved list at startup](../../available/feature/startup-view--restore.md) and [Offer to update the restored list](../../available/feature/startup-view--update.md).
 
 ## Requirements
 

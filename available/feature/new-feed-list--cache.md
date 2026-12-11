@@ -9,7 +9,7 @@ showing the articles Add Feed returned, updated with what the index has.
 
 Part 2 of 2. Claim after
 [Show a new feed's articles](new-feed-list--show.md) and
-[Cache the last list view per library](startup-view--cache.md) land.
+[Cache the last list view per library](../../active/feature/startup-view--cache.md) land.
 
 ## Requirements
 
