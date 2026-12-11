@@ -5,12 +5,8 @@ Browse [ideas](ideas/), [backlog](backlog/), [deferred](deferred/),
 
 ## Repository workflow
 
-Run story commands from `xaga-stories/main/`. Commit story and idea changes
-directly to `main` and push them to `origin/main`.
-
-For Xaga implementation, the base ref is `origin/main` and pull requests
-target `main`. The bare repository is at `xaga/.git`, its linked main checkout
-is `xaga/main/`, and the worktree base is `xaga/`.
+Follow the [contributing guide](CONTRIBUTING.md) for how changes reach this
+repository.
 
 ## Story completion
 
