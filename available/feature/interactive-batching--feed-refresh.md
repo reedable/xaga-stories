@@ -10,8 +10,10 @@ separately. Use the shared batching for these updates.
 
 Claim after
 [Mark all read](../../active/feature/interactive-batching--mark-all-read.md)
-lands. The order relative to [feed import](interactive-batching--feed-import.md)
-and [bookmark import](interactive-batching--bookmark-import.md) is not fixed.
+lands. The order relative to
+[Add Feed](interactive-batching--add-feed.md),
+[feed import](interactive-batching--feed-import.md), and
+[bookmark import](interactive-batching--bookmark-import.md) is not fixed.
 
 ## Requirements
 

@@ -22,10 +22,11 @@ action's index updates as a bulk operation.
 ## Sequencing
 
 Part 1. Land this before
+[Add Feed](../../available/feature/interactive-batching--add-feed.md),
 [feed refresh](../../available/feature/interactive-batching--feed-refresh.md),
 [feed import](../../available/feature/interactive-batching--feed-import.md), and
 [bookmark import](../../available/feature/interactive-batching--bookmark-import.md).
-This story sets up the batching that all three use.
+This story sets up the batching that all four use.
 
 ## Requirements
 
@@ -55,7 +56,8 @@ This story sets up the batching that all three use.
 
 ## Out of scope
 
-- Switching feed refresh, feed import, and bookmark import to the batching.
+- Switching Add Feed, feed refresh, feed import, and bookmark import to the
+  batching.
 - Batching Topic membership updates.
 - Reading history.
 
@@ -79,6 +81,5 @@ This story sets up the batching that all three use.
 - [Crash consistency](../../../../xaga/main/docs/architecture/runtime/crash_consistency.md)
 - [Tauri command surface](../../../../xaga/main/docs/architecture/security/command_surface.md)
 - [Design scale](../../../../xaga/main/docs/architecture/runtime/design_scale.md)
-- [Broader Interactive batching story](../../deferred/feature/interactive-batch-command.md)
 - [Reading history story](article-lifecycle--reading-history.md), which requires
   that bulk Mark read records no visits

@@ -12,6 +12,7 @@ for these updates.
 Claim after
 [Mark all read](../../active/feature/interactive-batching--mark-all-read.md)
 lands. The order relative to
+[Add Feed](interactive-batching--add-feed.md),
 [feed refresh](interactive-batching--feed-refresh.md) and
 [feed import](interactive-batching--feed-import.md) is not fixed.
 
