@@ -22,7 +22,7 @@ element inside the row, not only on the button. The button is hidden with
 `opacity`, not `display` or `visibility`, so it stays in the tab order while
 hidden.
 
-`docs/architecture/library/pins.md` (lines 262–267) documents the intended
+`docs/architecture/library/pins.md` (lines 264–268) documents the intended
 behavior for Shortcuts folders: the menu button appears on hover and keyboard
 focus and stays visible while its menu is open, and during those states the
 row's unread count is visually hidden with its layout space and screen-reader
@@ -40,6 +40,7 @@ a three-dots trigger (`TagActions`), and its rows render no unread count.
 - The node's unread count is hidden under those same conditions and shown
   otherwise.
 - `:focus-within` on the row does not keep the button visible.
+- These requirements apply to folder rows and shortcut rows alike.
 - The hidden count keeps its layout space and screen-reader text, as
   `pins.md` documents.
 - Verify the story as the

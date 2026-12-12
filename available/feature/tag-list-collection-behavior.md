@@ -47,7 +47,8 @@ together in this one story.
   Folder whose Tag was retired shows an Error state until its criteria are edited
   (`docs/user_guide.md`, Smart Folders).
 - The delete confirmation lists the Smart Folders that reference the tag
-  (`src/components/TagActions.tsx:62–68`). A merge picks its surviving tag ID
+  (impact lookup at `src/components/TagActions.tsx:62–68`; confirmation dialog
+  at `:249`). A merge picks its surviving tag ID
   from the larger assignment population, with ties keeping the destination ID,
   and the survivor takes the destination's name
   (`docs/architecture/library/tags.md`, Merge and deletion records).
@@ -63,14 +64,15 @@ together in this one story.
   clicking the selected row keeps it selected.
 - A tag can be pinned to Shortcuts, as the other collections can. The Shortcut
   destination dropdown (`ShortcutDestination.tsx`) is offered from the tag's
-  actions menu (`src/components/TagActions.tsx`), the tag's edit surface, as it
-  is for the other targets (`docs/user_guide.md`, Keep a shortcut). Choosing
+  actions menu (`src/components/TagActions.tsx`, the single component behind
+  every tag actions menu), the tag's edit surface, as it is for the other
+  targets (`docs/user_guide.md`, Keep a shortcut). Choosing
   **No shortcut** removes the pin.
 - A tag pin is stored by type and stable tag ID, like Feed and Topic pins.
   Clicking a tag shortcut opens Tags browsing with that tag selected. Tag
   shortcuts appear wherever the other shortcuts do. A tag shortcut shows no
-  unread count. Tag shortcuts sort the same way as every other shortcut, with no
-  special treatment.
+  unread count. Tag shortcuts take part in sorting, filtering, and folder totals
+  the same way as every other shortcut, with no special treatment.
 - Deleting a tag that is pinned warns the user, in the delete confirmation, that
   the tag is pinned to Shortcuts. The shortcut then stays as a "Shortcut
   unavailable" row with Retry and Remove shortcut until the user removes it, and
@@ -80,6 +82,9 @@ together in this one story.
   (`survivor_id`, `docs/architecture/library/tags.md`, Merge and deletion
   records). If both tags were pinned, the target tag's pin is kept in its place
   and the other pin is deleted.
+- The pin update is the final step of every tag delete or merge, including one
+  that recovery resumes and completes. At that step the pin is checked and
+  updated if an update is needed.
 - In a read-only library a tag pin can be navigated and not edited
   (`docs/architecture/library/pins.md`).
 - Pinning a tag adds a target type to `pins.yaml`, which changes the library
@@ -91,6 +96,10 @@ together in this one story.
   `docs/user_guide.md` (Tags), `docs/architecture/library/pins.md`,
   `docs/architecture/library/organization_model.md` (Pins and Shortcuts),
   `docs/architecture/library/library_version.md`, and `docs/library_upgrade.md`.
+  Review the training in `docs/training/lessons.js` for shortcut lessons that
+  list the target types.
+- Extend the capture platform (`src/platform/capture/MockPlatform.ts`) so browser
+  tests can pin tags.
 - Verify the story as the
   [Xaga completion gate](https://github.com/reedable/xaga/blob/main/docs/development/verification.md#completion-gate)
   requires, using the `verify-implementation` skill.
@@ -108,6 +117,7 @@ project's UI testing convention require.
 ## Out of scope
 
 - The Inspector panel and the EntityList (the list pane).
+- A route that already holds several selected tags.
 
 ## References
 

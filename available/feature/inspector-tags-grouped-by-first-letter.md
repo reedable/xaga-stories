@@ -37,10 +37,14 @@ chips from shifting.
   that begins with neither a letter nor a digit begins with a symbol, in any
   encoding.
 - No normalization of any kind is applied to tag names. Apart from grouping
-  case insensitively, names are used as they are.
+  case insensitively, names are used as they are. A character is a Unicode code
+  point, as `Array.from` and Rust `chars()` yield. Case-insensitive grouping
+  lowercases each character as tag identity does (`tagNameComparison`,
+  `src/utils/tags.ts:3–8`). A digit is a Unicode decimal digit.
 - The groups follow in the existing sort order (`localeCompare`,
-  `EntityTags.tsx:231`): group keys are sorted with that same comparator, and
-  tags keep that order within each group. The comparator itself does not change.
+  `EntityTags.tsx:231`): tags are divided into groups first, group keys are
+  sorted with that same comparator, and each group's tags are sorted with it.
+  The comparator itself does not change.
 - Groups are separated by simple horizontal lines, not boxes. A line appears
   only between two groups, and each group starts on its own row. The lines are
   not semantic `hr` elements and carry no

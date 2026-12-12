@@ -30,6 +30,9 @@ screenshot.
   removes the only access to **Open in default browser** and **Show QR code**
   for an article in Trash.
 - `e2e/trash.spec.ts:21–31` opens the Share menu for an article in Trash.
+- The info button renders only when the Inspector is hidden, which is the narrow
+  layout (`src/components/content/EntityView.tsx:357–364`). In wide layouts the
+  inline Inspector stays visible in Trash and is not affected by this story.
 - **Move to Trash** is offered only in the Share menu (`Toolbar.tsx:607–618`),
   an MUI `Menu`, which blocks the rest of the page while it is open, so the
   bookmark popover cannot be open when an article moves to Trash from this
@@ -57,15 +60,21 @@ screenshot.
 
 - The toolbar does not show the reload, share, bookmark, or info buttons for an
   article in Trash. Update `docs/user_guide.md` ("Delete or restore articles")
-  where it describes an article in Trash. No other document describes the
-  toolbar controls for an article in Trash.
+  where it describes an article in Trash.
+  `docs/architecture/interface/article_inspector.md` (lines 62–65) describes the
+  toolbar button that opens the Inspector drawer; update it to say the button is
+  absent for an article in Trash.
 - The four buttons are removed, not disabled. All other toolbar controls are
   unchanged. While an article is in Trash, **Open in default browser**,
   **Show QR code**, the bookmark comment and color popover, and the article
   details are no longer reachable from the toolbar.
 - When the Share button disappears because the article moved to Trash, focus
-  goes to the **Restore** button.
-- An open Inspector drawer closes when the article goes into Trash.
+  goes to the **Restore** button, which is enabled at that moment.
+- An open Inspector drawer closes when the article goes into Trash. This is a
+  defensive rule for a state no current path reaches: Move to Trash is offered
+  only in the Share menu (`Toolbar.tsx:607–618`), and the drawer is modal
+  (`src/components/content/EntityView.tsx:443–460`). It covers a trash event
+  that arrives while the drawer is open.
 - **In Trash** and **Restore** appear to the right of the Reader/Summary
   dropdown, adjacent to each other as `docs/user_guide.md` ("Delete or restore
   articles") describes. Whether the dropdown is rendered does not change where
