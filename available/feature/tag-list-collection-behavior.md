@@ -51,10 +51,11 @@ lists in two ways: single selection and pinning.
   removal action and become usable again when the target is restored. A Smart
   Folder whose Tag was retired shows an Error state until its criteria are edited
   (`docs/user_guide.md`, Smart Folders).
-- The app is at `0.24.0-dev` (`package.json:3`). Every library storage-model
-  change requires a minor-version increment (`docs/development/release_cycle.md`),
-  and `docs/architecture/library/library_version.md` already records two 0.24
-  format changes.
+- The delete confirmation lists the Smart Folders that reference the tag
+  (`src/components/TagActions.tsx:62–68`). A merge picks its surviving tag ID
+  from the larger assignment population, with ties keeping the destination ID,
+  and the survivor takes the destination's name
+  (`docs/architecture/library/tags.md`, Merge and deletion records).
 - `Collection` is defined as Feed, Topic, and Site; Tag is not a `Collection`
   (`docs/architecture/library/organization_model.md`, Collections and identity).
 
@@ -72,17 +73,22 @@ lists in two ways: single selection and pinning.
   Clicking a tag shortcut opens Tags browsing with that tag selected. Tag
   shortcuts appear wherever the other shortcuts do: the Sidebar's Shortcuts
   list, the selectable header shown when the Sidebar is hidden, and the native
-  Shortcuts menu.
-- A tag pin follows the existing pin-store rules. Deleting a tag, or merging it
-  away, does not remove its pin. The pin stays as a "Shortcut unavailable" row
-  with Retry and Remove shortcut until the user removes it, and the dialog names
-  the target "tag". In a read-only library the pin can be navigated and not
-  edited (`docs/architecture/library/pins.md`).
+  Shortcuts menu. A tag shortcut shows no unread count.
+- Deleting a tag that is pinned warns the user, in the delete confirmation, that
+  the tag is pinned to Shortcuts. The shortcut then stays as a "Shortcut
+  unavailable" row with Retry and Remove shortcut until the user removes it, and
+  the dialog names the target "tag".
+- Merging tag A into a target tag B (`destinationId`) replaces a pin on either
+  tag with a pin on the tag that survives, which carries B's name
+  (`survivor_id`, `docs/architecture/library/tags.md`, Merge and deletion
+  records). If both tags were pinned, the target tag's pin is kept in its place
+  and the other pin is deleted.
+- In a read-only library a tag pin can be navigated and not edited
+  (`docs/architecture/library/pins.md`).
 - Pinning a tag adds a target type to `pins.yaml`, which changes the library
-  storage model. The story requires a minor-version increment while the app
-  remains at major version 0, following `docs/development/release_cycle.md`. As
-  with Site pins, existing libraries then need the explicit CLI upgrade, and
-  older applications open them read-only.
+  storage model, so the minor version increases. As with Site pins, existing
+  libraries then need the explicit CLI upgrade, and older applications open them
+  read-only.
 - Update the documents that describe the changed behavior:
   `docs/architecture/interface/list_view.md` (Tag browsing),
   `docs/user_guide.md` (Tags), `docs/architecture/library/pins.md`,
