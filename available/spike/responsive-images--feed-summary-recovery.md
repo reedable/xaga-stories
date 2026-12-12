@@ -14,6 +14,11 @@ feed summaries: recovery options). Six synthetic summary cases reproduce the gap
 (`src/text/summaryResponsiveImages.test.ts`). How common these patterns are in
 real subscriptions is not established.
 
+Measured on 2026-12-12 with a read-only count over the maintainer's library: 133
+saved entries, 130 with an HTML summary, and none of those summaries contains
+`<img`, `srcset`, or `<picture`. That library has one feed, so the count does not
+estimate prevalence across real subscriptions.
+
 ## Requirements
 
 - Use representative feed-summary examples to establish the user-visible gap.
@@ -28,8 +33,13 @@ real subscriptions is not established.
 
 ## Remaining work
 
-- Obtain the PO's selection/rewrite policy decision from the
-  [recovery options](../../../../xaga/main/docs/architecture/security/handling_persisted_content.md#responsive-images-in-feed-summaries-recovery-options).
+- Count responsive-image patterns in the summaries of a representative set of
+  subscriptions: `img` elements with `srcset` and no `src`, and `picture`
+  elements with no `img src` fallback. Run the count read-only over saved
+  entries and report counts, not content.
+- Present the measured counts with the
+  [recovery options](../../../../xaga/main/docs/architecture/security/handling_persisted_content.md#responsive-images-in-feed-summaries-recovery-options)
+  for the PO's selection/rewrite policy decision.
 - Capture the chosen policy in bounded implementation stories, or record an
   explicit decision to retain fallback-only behavior; then delete this spike.
 
