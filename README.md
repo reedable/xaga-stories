@@ -8,6 +8,27 @@ Browse [ideas](ideas/), [backlog](backlog/), [deferred](deferred/),
 Follow the [contributing guide](CONTRIBUTING.md) for how changes reach this
 repository.
 
+## Story categories
+
+Xaga stories use the categories in the shared
+[story workflow](https://github.com/reedable/reedable/blob/main/docs/development/story-workflow.md#story-branch-and-worktree-names).
+This repository uses `bugfix/`, `feature/`, `spike/`, and `test/`.
+
+### Test stories
+
+A `test/` story verifies current Xaga behavior and reports what was observed. It
+changes no product behavior; a problem the test finds becomes a separate
+`bugfix/` or `feature/` story. Each test story states its **Question**,
+**Outcome**, and **Implications**, and names the ref of the repository it runs
+against.
+
+Test stories live one category level below their lifecycle directory, like other
+stories: `backlog/test/`, `available/test/`, `deferred/test/`, and
+`active/test/`. They move between those directories by the same rules and follow
+the same branch and worktree policy: the story `active/test/<slug>.md` has the
+branch `test/<slug>`, checked out under the repository's worktree base at
+`test/<slug>/`.
+
 ## Story completion
 
 Every task that changes the library storage model must explicitly require a
