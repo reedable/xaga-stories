@@ -14,12 +14,19 @@ lists.
   (`src/components/sidebar/TagList.tsx:63–74`). Several tags can be selected,
   and multiple selections intersect (`docs/architecture/interface/list_view.md`,
   Tag browsing). The route's selected tag IDs are shared with the Tags options
-  in the ListView header (same section).
+  in the ListView header (same section), which are multi-select options. The
+  ListView filter also takes several removable tag pills that intersect
+  (`list_view.md`, Filtering within a collection).
 - `PinTarget` has the target types Entry, Feed, Topic, Site, SmartFolder, and
   History, and no Tag (`crates/xaga-core/src/pins.rs:11–30`). `pins.yaml` stores
   each pin by target type (`docs/architecture/library/pins.md`). Adding Site
-  targets raised the library format to 0.12 and stopped older applications from
-  editing the library (same document).
+  targets raised the library format to 0.12. Existing libraries required the
+  explicit CLI upgrade, and older applications selected read-only mode (same
+  document).
+- A pin that no longer resolves shows a "Shortcut unavailable" row with Retry and
+  Remove shortcut actions. Removal is disabled in a read-only library
+  (`pins.md`). A Smart Folder whose Tag is unavailable shows an Error state
+  (`list_view.md`, Filtering within a collection).
 - Feeds, Topics, and Sites choose their Shortcut destination in their add or edit
   forms (`docs/user_guide.md`, Keep a shortcut;
   `src/components/dialogs/ShortcutDestination.tsx`).

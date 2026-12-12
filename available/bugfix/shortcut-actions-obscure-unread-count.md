@@ -17,7 +17,9 @@ The Shortcuts list is an `ExpandableList` (`ShortcutList.tsx:84`) that renders
 the button and hides the count (`opacity: 0` on `.NodeUnreadCount`, `:73–74`)
 when the node row matches any of `:hover`, `:focus-within`, or
 `[data-actions-open="true"]` (`:56–58`). `:focus-within` matches focus on any
-element inside the row, not only on the button.
+element inside the row, not only on the button. The button is hidden with
+`opacity`, not `display` or `visibility`, so it stays in the tab order while
+hidden.
 
 Of the Sidebar lists, only `ShortcutTree` renders both a three-dots button
 (`MoreVert`, `ShortcutTree.tsx:289`) and an unread count. The Tags list also has

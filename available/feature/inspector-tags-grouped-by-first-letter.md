@@ -3,9 +3,10 @@
 ## Summary
 
 The Inspector's Tags view lists every matching tag as a selectable chip in one
-wrapping group. Group the tags by the first letter of their names. A chip
-also gains a checkmark icon only when its tag is selected, so selecting a tag
-moves the chips around it and makes tags hard to find quickly.
+wrapping group, and a chip gains a checkmark icon only when its tag is selected.
+Selecting a tag therefore moves the chips around it, which makes tags hard to
+find quickly. Group the tags by the first letter of their names, and keep the
+chips from shifting.
 
 ### Evidence and examples
 
@@ -16,7 +17,13 @@ moves the chips around it and makes tags hard to find quickly.
 - A chip passes `icon={<Check />}` only when its tag is assigned, and
   `undefined` otherwise (`EntityTags.tsx:282`).
 - The matches are sorted with `a.name.localeCompare(b.name)`
-  (`EntityTags.tsx:231`).
+  (`EntityTags.tsx:231`) after the search text filters them
+  (`EntityTags.tsx:228–231`). The Sidebar tag list sorts with
+  `localeCompare(…, { numeric: true, sensitivity: "base" })`
+  (`src/components/sidebar/TagList.tsx:38–43`), which `list_view.md` (Tag
+  browsing) documents as case-insensitive with natural number order.
+- The same component serves Article and Annotation tags through its optional
+  `annotationId` prop (`EntityTags.tsx:24–33`).
 - Tag identity compares names after a per-character Unicode lowercase
   conversion (`src/utils/tags.ts:3–8`).
 - `docs/architecture/interface/article_inspector.md` describes the Tags view as

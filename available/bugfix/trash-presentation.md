@@ -11,18 +11,23 @@ onto two lines. Correct all four.
 
 ### Evidence and examples
 
-Screenshot `Trash Visual Defect.png`, supplied by the maintainer: the sidebar,
+Screenshot `Trash Visual Defect.png`, supplied by the maintainer and not stored
+in either repository: the sidebar,
 list, and reading pane are all visible, and the open article was moved to Trash
 with **Share → Move to Trash** and kept open. The defect has not been
 reproduced separately.
 
 - For an article in Trash the toolbar still renders the reload button, disabled
   (`Toolbar.tsx:554`, shown dimmed in the screenshot), the share button, enabled
-  (`Toolbar.tsx:578`), the bookmark button, enabled (`Toolbar.tsx:646`), and the
+  (`Toolbar.tsx:578`), the bookmark button, enabled (`Toolbar.tsx:667–677`), and the
   info button, enabled (`Toolbar.tsx:724–737`). The bookmark popover is
   read-only in Trash (`Toolbar.tsx:712–717`). The Share menu offers **Open in
   default browser** and **Show QR code**, and hides **Move to Trash**
-  (`Toolbar.tsx:607`).
+  (`Toolbar.tsx:607`). **Add to Shortcuts** and **Mark as read/unread** are
+  already disabled in Trash (`Toolbar.tsx:623`, `:646`), and **Show Original
+  Site** is disabled (`Toolbar.tsx:437`). Removing the share button therefore
+  removes the only access to **Open in default browser** and **Show QR code**
+  for an article in Trash.
 - The Inspector has in-Trash branches: it tells the user to restore the article
   to edit its tags or Topics and omits Related items
   (`src/components/content/Inspector.tsx:166–190`). `docs/user_guide.md`
@@ -43,9 +48,9 @@ reproduced separately.
 ## Requirements
 
 - The toolbar does not show the reload, share, bookmark, or info buttons for an
-  article in Trash. Update `docs/user_guide.md` and any architecture
-  documentation that describes these controls, or the Inspector, for an article
-  in Trash.
+  article in Trash. Update `docs/user_guide.md` ("Delete or restore articles")
+  where it describes an article in Trash. No other document describes the
+  toolbar controls for an article in Trash.
 - **In Trash** and **Restore** appear to the right of the Reader/Summary
   dropdown, adjacent to each other as `docs/user_guide.md` ("Delete or restore
   articles") describes.
