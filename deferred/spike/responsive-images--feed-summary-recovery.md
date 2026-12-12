@@ -6,6 +6,14 @@ Feed summaries can retain `srcset` and `<picture>` HTML, but image recovery only
 discovers `img src`. Determine whether and how responsive-only summary images
 should participate in the existing setting-gated recovery.
 
+### Evidence and examples
+
+The recovery options and their costs are in
+`docs/architecture/security/handling_persisted_content.md` (Responsive images in
+feed summaries: recovery options). Six synthetic summary cases reproduce the gap
+(`src/text/summaryResponsiveImages.test.ts`). How common these patterns are in
+real subscriptions is not established.
+
 ## Requirements
 
 - Use representative feed-summary examples to establish the user-visible gap.

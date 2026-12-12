@@ -10,7 +10,10 @@ The code does not use the term "backfill". The path is the `EmbedEntry` job
 (`crates/xaga-core/src/embeddings/service.rs:1311–1324`): `embed_entry_vector_with`
 fetches the existing row, computes the vector, and upserts the row
 (`crates/xaga-core/src/embeddings/pipeline.rs:589–647`). Compaction runs on an
-interval (`service.rs:476–500`).
+interval (`service.rs:476–500`). A fresh backfill is fresh recovery after a reset:
+it bulk-inserts rows and queues `EmbedEntry` at the Maintenance tier
+(`crates/xaga-core/src/recovery/dispatch.rs:205–260`). An incremental backfill is
+the `EmbedEntry` that `UpsertEntry` queues (`service.rs:1266`).
 
 ## Requirements
 

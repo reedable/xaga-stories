@@ -6,11 +6,17 @@ Application reads share the embedding service's cloned LanceDB handle while the 
 
 ### Evidence and examples
 
-`EmbeddingService::read_handle()` returns a clone that shares the service's
-table state (`crates/xaga-core/src/embeddings/service.rs:381–385`). The comment on
-`embeddings_read` says it is a distinct connection that must `reload()`
-(`src-tauri/src/lib.rs:119–121`), and `src-tauri/src/commands/tags.rs:291` and
-`:312` reload it. The first requirement settles which is true.
+While the embedding service runs, `read_handle()` returns a clone of the
+writer's `EmbeddingsDb`, which the code describes as sharing its table state
+(`crates/xaga-core/src/embeddings/service.rs:299–302`, `:381–385`). Without a
+service, because the model is missing or the instance is read-only, the app opens
+a separate read-only connection (`src-tauri/src/startup.rs:744–748`, `:851`),
+which sees later commits only after `reload()`
+(`crates/xaga-core/src/embeddings/db/lifecycle.rs:224–231`). The comment on
+`embeddings_read` describes only the second case (`src-tauri/src/lib.rs:119–121`).
+`src-tauri/src/commands/tags.rs:291` and `:312` call `reload()` on every read.
+This spike concerns the first case. Not yet verified: whether `reload()` on the
+shared clone changes the service's own view.
 
 ## Requirements
 
@@ -24,7 +30,7 @@ table state (`crates/xaga-core/src/embeddings/service.rs:381–385`). The commen
 - Build a workload covering simultaneous list, similarity, state, write, and compaction operations.
 - Measure latency, throughput, failures, and visible version behavior at representative scale.
 - Compare the shared handle with additional read handles only if contention is demonstrated.
-- Record the selected concurrency and freshness contract in durable documentation.
+- Present the measured concurrency and freshness behavior, and any option, for decision. Record the chosen contract in durable documentation after that decision.
 
 ## References
 
