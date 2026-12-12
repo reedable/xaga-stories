@@ -1,12 +1,15 @@
-# Prevent loopback requests from bypassing the network proxy
+# Spike: Loopback requests bypassing the network proxy
 
 ## Summary
 
-Prevent prohibited loopback connections from webviews, including requests that
-WebKit routes around the configured proxy. The proxy rejects loopback when it
-receives the request; that policy alone does not establish network containment.
-The loader-configuration probes demonstrate this bypass. Close the gap without
-assuming the trusted UI's CSP protects the article loader.
+Determine what Xaga can enforce in-app against loopback connections from
+webviews, including requests that WebKit routes around the configured proxy.
+The proxy rejects loopback when it receives the request; that policy alone does
+not establish network containment.
+The loader-configuration probes demonstrate this bypass. The target is to prevent
+prohibited connections without assuming the trusted UI's CSP protects the
+article loader. This story is a spike because no enforcement that meets that
+target is established yet. Identify what is achievable and what exposure remains.
 
 ## Requirements
 
@@ -27,8 +30,9 @@ assuming the trusted UI's CSP protects the article loader.
 ## Compliance
 
 Webview network containment must prevent prohibited connections from
-reaching local services. Use the verification criteria below to observe
-the destination and confirm the boundary in the bundled app.
+reaching local services. The spike reports how much of this the in-app
+options achieve. Use the verification criteria below to observe the
+destination and confirm any boundary in the bundled app.
 
 ## Remaining work
 
@@ -38,18 +42,23 @@ the destination and confirm the boundary in the bundled app.
 - Verify the full bundled main/settings UI separately. Extend beyond the SVG
   fixture to other request mechanisms, including fetch and navigation; preserve
   the intentional IPC exception.
-- Choose and implement enforcement for uncovered paths. Evaluate native WebKit
+- Evaluate enforcement for uncovered paths. Evaluate native WebKit
   content-blocking rules for the loader and CSP/navigation restrictions for the
   trusted UI without assuming either candidate is a complete solution.
   Reuse the loader's pre-navigation content-rule installation for URL-based
   blocking where it provides coverage. A content rule matches the request URL
   and cannot enforce a policy based on the resolved destination address. Any
   request outside the proxy's address validation needs an enforcement point
-  that can see the destination before it connects.
+  that can see the destination before it connects. Determine whether the app
+  can reach any such enforcement point without a system extension.
 - Verify startup ordering, proxy-unavailable behavior, and refusal diagnostics.
   Regression checks must show no prohibited destination connection while local
   app resources, IPC, and permitted loader retrieval continue working.
-- Update durable security documentation with the enforced boundary and limits.
+- State the residual exposure for each option, including hostnames resolving to
+  loopback, and present the options, costs, and limits for a user decision.
+  Replace this spike with implementation tasks after that decision. Implementation
+  includes updating durable security documentation with the enforced boundary
+  and limits.
 
 ## Reference
 
