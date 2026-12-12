@@ -1,9 +1,11 @@
-# Group the Inspector's tags by first letter
+# Group the Inspector's tags and keep their chips from shifting
 
 ## Summary
 
 The Inspector's Tags view lists every matching tag as a selectable chip in one
-wrapping group. Group the tags by the first letter of their names.
+wrapping group. Group the tags by the first letter of their names. A chip
+also gains a checkmark icon only when its tag is selected, so selecting a tag
+moves the chips around it and makes tags hard to find quickly.
 
 ### Evidence and examples
 
@@ -11,6 +13,8 @@ wrapping group. Group the tags by the first letter of their names.
   `role="group"` container with the `.TagGroup` style, a wrapping flex row
   (`src/components/content/EntityTags.tsx:265–272`,
   `src/components/content/EntityTags.module.css:15–19`).
+- A chip passes `icon={<Check />}` only when its tag is assigned, and
+  `undefined` otherwise (`EntityTags.tsx:282`).
 - The matches are sorted with `a.name.localeCompare(b.name)`
   (`EntityTags.tsx:231`).
 - Tag identity compares names after a per-character Unicode lowercase
@@ -26,6 +30,8 @@ wrapping group. Group the tags by the first letter of their names.
 - Tags that begin with a symbol appear first.
 - Groups are separated by simple horizontal lines, not boxes. The lines are not
   semantic `hr` elements.
+- Every chip always reserves the space for the checkmark icon, whether or not
+  its tag is selected.
 
 ## References
 
