@@ -42,12 +42,10 @@ A report to the user containing:
 
 ## Implications
 
-- Complete passing `test:gui` runs support closing Mark all read and the two new
-  feed list stories. A test that fails repeatedly on an idle machine is a
-  separate `bugfix/` story.
-- The measurement completes the remaining work of Add Feed, feed refresh, feed
-  import, and bookmark import. Recording it in the design-scale documentation
-  belongs to those stories.
+- Complete passing `test:gui` runs show that the native tests pass on `main`. A
+  test that fails repeatedly on an idle machine is a separate `bugfix/` story.
+- The measurement is the observed result of batched index updates at the design
+  target. Recording it in the design-scale documentation is a separate change.
 - A step that behaves differently in the app than in the browser tests is a
   separate `bugfix/` story.
 
