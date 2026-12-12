@@ -1,4 +1,4 @@
-# Reduce embedding backfill costs
+# Spike: Embedding backfill per-row costs
 
 ## Summary
 
@@ -16,7 +16,9 @@ Backfill computes vectors one object at a time, retrieves the existing row, repl
 - Profile fresh and incremental backfills at representative scale.
 - Compare vector-only updates, bounded batch replacement, and current per-row replacement.
 - Evaluate compaction cadence together with the selected write shape.
-- Implement the selected approach and verify restart, checksum, membership, and latency behavior.
+- Present the options, with their measured costs and their effects on restart,
+  checksum, membership, and latency behavior, for decision. Replace this spike
+  with implementation tasks after that decision.
 
 ## References
 

@@ -18,7 +18,8 @@ Rust defines domain and application event names and payloads while `src/platform
 - Compare `ts-rs`, `specta`, and `tauri-specta` for Tauri v2 support, runtime-schema interaction, dependency cost, and maintenance.
 - Prototype the smallest scope and identify which handwritten constants and types it replaces.
 - Present generation and explicit cross-language verification alternatives for decision.
-- Implement the chosen boundary and wire stale-output detection into the build.
+- Replace this spike with implementation tasks after that decision.
+  Implementation includes wiring stale-output detection into the build.
 
 ## References
 

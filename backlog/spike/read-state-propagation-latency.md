@@ -17,7 +17,9 @@ Marking an entry read persists the file before an Interactive `SyncState` update
 - Define the required consistency and latency bounds for user-initiated state changes.
 - Compare the current asynchronous cache update, awaiting cache write-through, and event-carried aggregate deltas.
 - Evaluate failure and restart behavior for each option.
-- Implement the selected contract and verify rapid repeated changes and large-library counts.
+- Present the options, with their measurements and failure behavior, for
+  decision. Replace this spike with implementation tasks after that decision.
+  Implementation verifies rapid repeated changes and large-library counts.
 
 ## References
 

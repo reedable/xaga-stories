@@ -17,7 +17,10 @@ Saved and Relevant do not have consistent meanings. `Saved` currently filters to
 - Trace Saved and relevance behavior through query filtering, topic result construction, and UI controls.
 - Identify cases where an item's classification changes only because it is viewed inside or outside a topic.
 - Present definition and naming options with their query and UI consequences for decision.
-- Record the chosen definitions in durable domain documentation and update the filters, topic queries, and UI vocabulary consistently.
+- Replace this spike with implementation tasks after that decision.
+  Implementation records the chosen definitions in durable domain
+  documentation and updates the filters, topic queries, and UI vocabulary
+  consistently.
 
 ## References
 
