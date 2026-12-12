@@ -32,6 +32,8 @@ chips from shifting.
 - The tags in the Inspector's Tags view are grouped by the first letter of the
   tag name. Grouping is case insensitive.
 - Tags that begin with a symbol appear first.
+- No normalization of any kind is applied to tag names. Apart from grouping
+  case insensitively, names are used as they are.
 - The groups follow in the existing sort order (`localeCompare`,
   `EntityTags.tsx:231`), and tags keep that order within each group.
 - Groups are separated by simple horizontal lines, not boxes. A line appears
