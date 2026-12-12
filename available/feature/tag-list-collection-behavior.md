@@ -62,8 +62,10 @@ together in this one story.
   (`SidebarEntity.tsx`): no checkbox, a selected state with `aria-current`, and
   clicking the selected row keeps it selected.
 - A tag can be pinned to Shortcuts, as the other collections can. The Shortcut
-  destination control (`ShortcutDestination.tsx`) is offered from the tag's
-  actions menu (`src/components/TagActions.tsx`), the tag's edit surface.
+  destination dropdown (`ShortcutDestination.tsx`) is offered from the tag's
+  actions menu (`src/components/TagActions.tsx`), the tag's edit surface, as it
+  is for the other targets (`docs/user_guide.md`, Keep a shortcut). Choosing
+  **No shortcut** removes the pin.
 - A tag pin is stored by type and stable tag ID, like Feed and Topic pins.
   Clicking a tag shortcut opens Tags browsing with that tag selected. Tag
   shortcuts appear wherever the other shortcuts do. A tag shortcut shows no
