@@ -4,7 +4,8 @@
 
 In the Sidebar's Shortcuts list, a node's three-dots actions button hides the
 node's unread count at inconvenient times. The button should appear only when it
-has visible focus or when the cursor is over the list item.
+has visible focus, when the cursor is over the list item, or while its menu is
+open.
 
 ### Evidence and examples
 
@@ -27,14 +28,12 @@ a three-dots trigger (`TagActions`), and its rows render no unread count.
 
 ## Requirements
 
-- The three-dots button in a Shortcuts node is visible only under two
-  conditions: the button has `:focus-visible`, or the cursor is over the list
-  item (the node's row).
-- The node's unread count is hidden under those same two conditions and shown
+- The three-dots button in a Shortcuts node is visible only under three
+  conditions: the button has `:focus-visible`, the cursor is over the list item
+  (the node's row), or the node's actions menu is open.
+- The node's unread count is hidden under those same conditions and shown
   otherwise.
-- Neither `:focus-within` on the row nor an open actions menu
-  (`[data-actions-open="true"]`) keeps the button visible. When neither
-  condition holds, the button is hidden even if its menu is open.
+- `:focus-within` on the row does not keep the button visible.
 
 ## References
 
