@@ -33,8 +33,9 @@ chips from shifting.
   tag name. Grouping is case insensitive. The first letter is the first
   character of the name, in any script or encoding.
 - A tag that begins with a digit is in the group for that digit.
-- Tags that begin with a symbol appear first. A tag that begins with neither a
-  letter nor a digit begins with a symbol.
+- Tags that begin with a symbol appear first, with one group per symbol. A tag
+  that begins with neither a letter nor a digit begins with a symbol, in any
+  encoding.
 - No normalization of any kind is applied to tag names. Apart from grouping
   case insensitively, names are used as they are.
 - The groups follow in the existing sort order (`localeCompare`,
