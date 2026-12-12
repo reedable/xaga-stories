@@ -14,9 +14,11 @@ lists.
   (`src/components/sidebar/TagList.tsx:63–74`). Several tags can be selected,
   and multiple selections intersect (`docs/architecture/interface/list_view.md`,
   Tag browsing). The route's selected tag IDs are shared with the Tags options
-  in the ListView header (same section), which are multi-select options. The
-  ListView filter also takes several removable tag pills that intersect
-  (`list_view.md`, Filtering within a collection).
+  in the header at the top of the list pane, not the Sidebar's section header
+  (same section; a multi-select `Select` at
+  `src/components/list/EntityListHeader.tsx:226`). The ListView filter also takes
+  several removable tag pills that intersect (`list_view.md`, Filtering within a
+  collection).
 - `PinTarget` has the target types Entry, Feed, Topic, Site, SmartFolder, and
   History, and no Tag (`crates/xaga-core/src/pins.rs:11–30`). `pins.yaml` stores
   each pin by target type (`docs/architecture/library/pins.md`). Adding Site

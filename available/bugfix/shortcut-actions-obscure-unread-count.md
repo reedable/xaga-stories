@@ -29,6 +29,7 @@ a three-dots trigger (`TagActions`), and its rows render no unread count.
 
 - The three-dots button in a Shortcuts node is visible only under two
   conditions: the button has visible focus, or the cursor is over the list item.
+- The node's unread count is hidden under those same two conditions.
 
 ## References
 
