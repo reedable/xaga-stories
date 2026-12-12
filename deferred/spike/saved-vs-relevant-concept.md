@@ -10,7 +10,8 @@ Saved and Relevant do not have consistent meanings. `Saved` currently filters to
 - Define Relevant and Similar, including whether they name item state, query membership, or ordering.
 - Define how topic membership, bookmarks, annotations, similarity thresholds, and relevance scores affect each concept.
 - Keep global entity lists and Topic entity lists consistent with the definitions.
-- Use the settled Bookmark and Collection definitions.
+- Use the Bookmark and Collection definitions in
+  `docs/architecture/library/organization_model.md`.
 
 ## Remaining work
 
@@ -24,6 +25,9 @@ Saved and Relevant do not have consistent meanings. `Saved` currently filters to
 
 ## References
 
+- `docs/architecture/library/organization_model.md` (Collections and identity;
+  Reading state, bookmarks, and color)
+- `docs/conventions/writing/writing_style.md` (Saved)
 - `crates/xaga-core/src/types.rs`
 - `crates/xaga-core/src/query/filter.rs`
 - `crates/xaga-core/src/query/topics.rs`
