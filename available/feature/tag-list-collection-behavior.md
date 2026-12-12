@@ -5,7 +5,7 @@
 The Sidebar's Tags list differs from the other expandable lists. Its items are
 checkboxes that allow several selections, and a tag cannot be pinned to
 Shortcuts. Make tag list items behave like the items of the other collection
-lists.
+lists in two ways: single selection and pinning.
 
 ### Evidence and examples
 
@@ -37,11 +37,25 @@ lists.
 
 ## Requirements
 
-- Only one item in the Sidebar tag list can be selected at a time.
-- A tag can be pinned to Shortcuts, as the other collections can.
+- Only one item in the Sidebar tag list can be selected at a time. Selecting a
+  tag row replaces the route's selected tags with that tag.
+- A tag can be pinned to Shortcuts, as the other collections can. The Shortcut
+  destination control (`ShortcutDestination.tsx`) is offered from the tag's
+  actions menu (`src/components/TagActions.tsx`), the tag's edit surface.
+- A tag pin is stored by type and stable tag ID, like Feed and Topic pins, and
+  follows the existing pin-store rules. A tag that no longer resolves, because it
+  was deleted or was the losing tag of a merge, stays as a "Shortcut unavailable"
+  row with Retry and Remove shortcut. In a read-only library the pin can be
+  navigated and not edited (`docs/architecture/library/pins.md`).
 - Pinning a tag adds a target type to `pins.yaml`, which changes the library
   storage model. The story requires a minor-version increment while the app
-  remains at major version 0.
+  remains at major version 0. As with Site pins, existing libraries then need
+  the explicit CLI upgrade, and older applications open them read-only.
+
+## Out of scope
+
+- The Tags options in the header at the top of the list pane, and the ListView
+  filter's tag pills.
 
 ## References
 

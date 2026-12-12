@@ -28,8 +28,13 @@ a three-dots trigger (`TagActions`), and its rows render no unread count.
 ## Requirements
 
 - The three-dots button in a Shortcuts node is visible only under two
-  conditions: the button has visible focus, or the cursor is over the list item.
-- The node's unread count is hidden under those same two conditions.
+  conditions: the button has `:focus-visible`, or the cursor is over the list
+  item (the node's row).
+- The node's unread count is hidden under those same two conditions and shown
+  otherwise.
+- Neither `:focus-within` on the row nor an open actions menu
+  (`[data-actions-open="true"]`) keeps the button visible. When neither
+  condition holds, the button is hidden even if its menu is open.
 
 ## References
 
