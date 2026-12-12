@@ -4,6 +4,14 @@
 
 Application reads share the embedding service's cloned LanceDB handle while the service writes through it. Behavior and throughput under concurrent reads, writes, compaction, and version advancement have not been measured at the design target.
 
+### Evidence and examples
+
+`EmbeddingService::read_handle()` returns a clone that shares the service's
+table state (`crates/xaga-core/src/embeddings/service.rs:381–385`). The comment on
+`embeddings_read` says it is a distinct connection that must `reload()`
+(`src-tauri/src/lib.rs:119–121`), and `src-tauri/src/commands/tags.rs:291` and
+`:312` reload it. The first requirement settles which is true.
+
 ## Requirements
 
 - Verify thread safety and snapshot behavior from LanceDB guarantees and observed tests.

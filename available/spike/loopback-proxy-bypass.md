@@ -52,7 +52,8 @@ destination and confirm any boundary in the bundled app.
   that can see the destination before it connects. Determine whether the app
   can reach any such enforcement point without a system extension.
 - Verify startup ordering, proxy-unavailable behavior, and refusal diagnostics.
-  Regression checks must show no prohibited destination connection while local
+  For each candidate, state the regression checks that must show no prohibited
+  destination connection while local
   app resources, IPC, and permitted loader retrieval continue working.
 - State the residual exposure for each option, including hostnames resolving to
   loopback, and present the options, costs, and limits for a user decision.

@@ -4,6 +4,15 @@
 
 Rust defines domain and application event names and payloads while `src/platform/events.ts` mirrors the names manually. Rust and TypeScript each validate their own side, but no build check proves the two boundaries agree.
 
+### Evidence and examples
+
+No TypeScript test imports `DOMAIN_EVENT` or `APP_EVENT`; `events.ts` is
+imported only as types (`src/platform/TauriPlatform.ts:76`). Rust tests pin the
+names against hardcoded lists (`crates/xaga-core/src/events.rs:204`,
+`src-tauri/src/events.rs:273`). The header comment of `src/platform/events.ts`
+says this file pins the same set; no test does. `ts-rs` and `specta` are not
+dependencies of the workspace or `package.json`; `zod` is.
+
 ## Requirements
 
 - Establish one authoritative definition for every generated boundary shape.

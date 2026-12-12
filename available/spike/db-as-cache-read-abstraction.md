@@ -4,6 +4,14 @@
 
 Commands and queries call `EmbeddingsDb` directly even though durable files are authoritative and LanceDB is a derived read model. Decide whether a cache-oriented interface would clarify ownership or only add indirection.
 
+### Evidence and examples
+
+`EmbeddingsDb` is used directly in `src-tauri/src/commands/library.rs`,
+`src-tauri/src/commands/annotations.rs`,
+`crates/xaga-core/src/query/entities.rs`, and
+`crates/xaga-core/src/query/sites.rs`. The list comes from a search for the type
+name in the commands and query directories; the inventory step confirms it.
+
 ## Requirements
 
 - Preserve the distinction between authoritative persistence and derived reads.

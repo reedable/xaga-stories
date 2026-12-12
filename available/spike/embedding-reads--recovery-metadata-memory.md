@@ -8,6 +8,12 @@ recovery needs only identity, checksum, reference, vector presence, kind, and
 membership. Compare the memory and duration of the current query with metadata
 projection through the multi-million-entry design target.
 
+### Evidence and examples
+
+`list_entries_meta` runs a query with no column projection and collects every
+batch before building its map
+(`crates/xaga-core/src/embeddings/db/queries.rs:601–626`).
+
 ## Requirements
 
 - Preserve recovery detection of missing, stale, pending-vector,

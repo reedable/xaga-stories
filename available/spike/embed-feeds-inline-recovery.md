@@ -6,6 +6,12 @@ Recovery reads and parses every saved feed, then embeds each missing or stale fe
 
 Determine how much of that blocking time comes from feed discovery and feed embedding at the design target. No fix direction is selected by this task.
 
+### Evidence and examples
+
+`dispatch_recovery` embeds each feed in sequence
+(`crates/xaga-core/src/recovery/dispatch.rs:148–149`). The embedding service's
+control arm awaits it (`crates/xaga-core/src/embeddings/service.rs:578–584`).
+
 ## Requirements
 
 - Measure feed discovery separately from embedding the feeds that require repair.

@@ -4,6 +4,13 @@
 
 Marking an entry read persists the file before an Interactive `SyncState` updates LanceDB and emits state events. Entity state and aggregate unread counts can therefore become visible at different times. The dominant latency and intended read-after-write contract are undefined.
 
+### Evidence and examples
+
+`mark_entry_read` and `mark_entry_unread` enqueue `Job::SyncState`
+(`src-tauri/src/commands/entries.rs:63`, `:179`). Not yet verified: that the
+file write completes before the job is queued. `crash_consistency.md` (Article
+reading state) says commands enqueue after the file mutation.
+
 ## Requirements
 
 - Preserve durable-file authority and backend-authoritative UI state.

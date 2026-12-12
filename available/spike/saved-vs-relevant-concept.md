@@ -4,6 +4,13 @@
 
 Saved and Relevant do not have consistent meanings. `Saved` currently filters to bookmarked entries or annotations with a parent reference; a manually curated topic entry is excluded unless it is also bookmarked. Topic results instead combine curated members with items above a similarity threshold, then `Relevance` orders that union by cosine similarity to the topic's own embedding. No topic-plus-members centroid exists.
 
+### Evidence and examples
+
+`EntityFilter::Saved` keeps an item when `color().is_some()` or its `reference()`
+is not empty (`crates/xaga-core/src/query/filter.rs:63–64`).
+`EntityFilter::Bookmarked` is at `filter.rs:59`. Not yet traced: how topic
+results combine members with the similarity threshold.
+
 ## Requirements
 
 - Define Saved independently of the current filter implementation.

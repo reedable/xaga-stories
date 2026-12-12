@@ -4,6 +4,14 @@
 
 Embedding status performs filtered counts per kind. Feed and Topic summaries materialize global unread and bookmark ID sets and intersect them with collection membership. Their costs at the design target are unknown.
 
+### Evidence and examples
+
+`unread_ids()` returns a `HashSet<String>` of every unread ID
+(`crates/xaga-core/src/embeddings/db/queries.rs:92`). The feed list command reads
+the unread and bookmarked sets (`src-tauri/src/commands/feeds.rs:15`,
+`:125–129`). Not yet located: the per-kind filtered counts the Summary
+describes. `EmbeddingsDb::count()` is at `queries.rs:567`.
+
 ## Requirements
 
 - Measure before changing storage or count semantics.

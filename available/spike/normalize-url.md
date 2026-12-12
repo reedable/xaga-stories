@@ -5,6 +5,14 @@
 Resolve scheme validation and HTTP handling in `normalize_url` without silently
 changing persisted feed and document identities.
 
+### Evidence and examples
+
+`normalize_url` (`crates/xaga-core/src/util.rs:11`) removes the fragment,
+rewrites `http` to `https` unconditionally, removes a leading `www.` when the
+remaining host keeps a dot, and removes a trailing slash. It checks no scheme.
+The network proxy applies `http_allowed` to plaintext requests
+(`crates/xaga-core/src/network_proxy.rs:360`).
+
 ## Requirements
 
 - Reject unsupported URL schemes before they are persisted as feeds or bookmarks.
@@ -59,8 +67,7 @@ preserving HTTP would honor that setting but permit plaintext storage and fetche
 Making the rewrite conditional on the setting would also let the same input URL
 produce different IDs as the setting changes.
 
-- [URL normalization and hashing](../../../crates/xaga-core/src/util.rs)
-- [Feed import boundary](../../../src-tauri/src/native/feeds.rs)
-- [Bookmark import boundary](../../../crates/xaga-core/src/persistence/bookmarks.rs)
-- [Remote-content policy](../../../docs/architecture/security/fetching_remote_content.md)
-- [Fetch-policy settings task](../enhancement__user-settings.md)
+- `crates/xaga-core/src/util.rs`
+- `src-tauri/src/native/feeds.rs`
+- `crates/xaga-core/src/persistence/bookmarks.rs`
+- `docs/architecture/security/fetching_remote_content.md`

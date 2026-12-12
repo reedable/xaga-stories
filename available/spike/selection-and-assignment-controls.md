@@ -7,6 +7,13 @@ and consistently represent Topic and tag assignment. Sidebar Tags uses checkboxe
 for browsing, Inspector Topics uses checkboxes for assignment, and Inspector Tags
 uses chips for assignment.
 
+### Evidence and examples
+
+Sidebar Tags render a checkbox (`src/components/sidebar/TagList.tsx:63–74`).
+Inspector Topic membership renders a checkbox
+(`src/components/content/TopicMembership.tsx:412–422`). Tag assignment renders a
+chip (`src/components/content/EntityTags.tsx:272`).
+
 ## Requirements
 
 - Review these workflows across the sidebar, responsive navigation, and Inspector.

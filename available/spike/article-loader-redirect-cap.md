@@ -6,6 +6,13 @@ Determine whether and where Xaga can enforce `max_redirects` on requests handled
 by the WebKit article loader. The loader currently has a total deadline and
 per-destination proxy validation, but no redirect-count limit.
 
+### Evidence and examples
+
+The article loader sets a total deadline (`src-tauri/src/article_loader.rs:164`)
+and registers an `on_navigation` callback (`article_loader.rs:478`).
+`max_redirects` is a setting (`src-tauri/src/fetch_client.rs:19`,
+`src-tauri/src/startup.rs:467`); `article_loader.rs` does not reference it.
+
 ## Requirements
 
 The investigation must use the production loader configuration and controlled
@@ -29,8 +36,7 @@ not establish redirect count, especially for HTTPS tunnels and reused connection
 
 ## References
 
-- [Article loader](../../../src-tauri/src/article_loader.rs)
+- `src-tauri/src/article_loader.rs`
 - [Wry navigation policy](https://github.com/reedable/wry/blob/566f7b984147d58e05e69c8dcf8cf6336cc465bb/src/wkwebview/navigation.rs)
-- [Network proxy](../../../crates/xaga-core/src/network_proxy.rs)
-- [Remote-content policy](../../../docs/architecture/security/fetching_remote_content.md)
-- [Fetch-policy settings UI](../enhancement__user-settings.md)
+- `crates/xaga-core/src/network_proxy.rs`
+- `docs/architecture/security/fetching_remote_content.md`

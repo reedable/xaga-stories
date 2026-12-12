@@ -15,6 +15,9 @@ habitual, so assess whether a prompt helps the user make a meaningful choice
 in each case. Existing deletion flows were designed case by case without a
 shared convention, so some may need to change after the decision.
 
+The `empty_trash` command is at `src-tauri/src/commands/articles.rs:722`. Not yet
+checked: the Article Trash pull request linked in References.
+
 ## Requirements
 
 - Compare confirmation before acting, immediate action with Undo, and

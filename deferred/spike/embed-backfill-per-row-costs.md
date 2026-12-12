@@ -4,6 +4,14 @@
 
 Backfill computes vectors one object at a time, retrieves the existing row, replaces it, and periodically compacts the growing table. Commit and compaction costs scale per row across the corpus. The current object-carrying path does not reread files during the embedding pass.
 
+### Evidence and examples
+
+The code does not use the term "backfill". The path is the `EmbedEntry` job
+(`crates/xaga-core/src/embeddings/service.rs:1311–1324`): `embed_entry_vector_with`
+fetches the existing row, computes the vector, and upserts the row
+(`crates/xaga-core/src/embeddings/pipeline.rs:589–647`). Compaction runs on an
+interval (`service.rs:476–500`).
+
 ## Requirements
 
 - Measure embedding compute separately from database read, write, and compaction time.

@@ -4,6 +4,13 @@
 
 Embedding jobs carry different forms according to their work: authoritative domain objects, typed entity references and state patches, or relationship IDs. The rule governing those choices is implicit, and content-carrying jobs contribute to fresh-recovery memory growth.
 
+### Evidence and examples
+
+`Job` variants carry domain objects (`UpsertEntry` carries an `Article`,
+`UpsertTopic` a `Topic`), saved-state IDs (`SyncStateBatch`), and raw string
+IDs (`AddMember` and `RemoveMember` carry `topic_id` and `member_id` as
+`String`) (`crates/xaga-core/src/embeddings/service.rs:90–150`).
+
 ## Requirements
 
 - Carry authoritative objects when work depends on the producer's committed view and rereading could observe different state.
