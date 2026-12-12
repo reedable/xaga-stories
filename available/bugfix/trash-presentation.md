@@ -15,7 +15,8 @@ Screenshot `Trash Visual Defect.png`, supplied by the maintainer and not stored
 in either repository: the sidebar,
 list, and reading pane are all visible, and the open article was moved to Trash
 with **Share → Move to Trash** and kept open. The defect has not been
-reproduced separately.
+reproduced separately. The code references below support each claim without the
+screenshot.
 
 - For an article in Trash the toolbar still renders the reload button, disabled
   (`Toolbar.tsx:554`, shown dimmed in the screenshot), the share button, enabled
@@ -28,6 +29,7 @@ reproduced separately.
   Site** is disabled (`Toolbar.tsx:437`). Removing the share button therefore
   removes the only access to **Open in default browser** and **Show QR code**
   for an article in Trash.
+- `e2e/trash.spec.ts:21–31` opens the Share menu for an article in Trash.
 - The Inspector has in-Trash branches: it tells the user to restore the article
   to edit its tags or Topics and omits Related items
   (`src/components/content/Inspector.tsx:166–190`). `docs/user_guide.md`
@@ -51,6 +53,10 @@ reproduced separately.
   article in Trash. Update `docs/user_guide.md` ("Delete or restore articles")
   where it describes an article in Trash. No other document describes the
   toolbar controls for an article in Trash.
+- The four buttons are removed, not disabled. All other toolbar controls are
+  unchanged. While an article is in Trash, **Open in default browser**,
+  **Show QR code**, the bookmark comment and color popover, and the article
+  details are no longer reachable from the toolbar.
 - **In Trash** and **Restore** appear to the right of the Reader/Summary
   dropdown, adjacent to each other as `docs/user_guide.md` ("Delete or restore
   articles") describes.

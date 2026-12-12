@@ -12,7 +12,7 @@ chips from shifting.
 
 - `EntityTags` renders the matching tags as `Chip` buttons in a single
   `role="group"` container with the `.TagGroup` style, a wrapping flex row
-  (`src/components/content/EntityTags.tsx:265–272`,
+  (`src/components/content/EntityTags.tsx:263–287`,
   `src/components/content/EntityTags.module.css:15–19`).
 - A chip passes `icon={<Check />}` only when its tag is assigned, and
   `undefined` otherwise (`EntityTags.tsx:282`).
@@ -35,15 +35,17 @@ chips from shifting.
   tag name. The grouping key is the first character of the name, lowercased with
   the same per-character conversion as tag identity (`tagNameComparison`,
   `src/utils/tags.ts:3–8`), so grouping is case insensitive.
-- A first character that is a letter, in any script, puts the tag in that
-  letter's group. A letter and its accented forms are different letters. Any
-  other first character, such as a digit, punctuation, or an emoji, puts the tag
-  in the symbols group.
-- The symbols group comes first. The letter groups follow in the order of the
-  existing sort (`localeCompare`, `EntityTags.tsx:231`), and tags keep that sort
-  within each group. The sort itself does not change.
-- Groups are separated by simple horizontal lines, not boxes. The lines are not
-  semantic `hr` elements and carry no role or label. The chips keep their
+- A first character that is a Unicode letter (`\p{L}`), in any script, puts the
+  tag in that letter's group. A letter and its accented forms are different
+  letters. Any other first character, such as a digit, punctuation, or an emoji,
+  puts the tag in the symbols group. No Unicode normalization is applied.
+- The symbols group comes first. The letter groups follow, ordered by sorting
+  their keys with the existing comparator (`localeCompare`,
+  `EntityTags.tsx:231`). Tags are divided into groups first, and each group is
+  then sorted with that comparator. The comparator itself does not change.
+- Groups are separated by simple horizontal lines, not boxes. A line appears
+  only between two groups. The lines are not semantic `hr` elements and carry no
+  role or label, and the group's letter is not shown. The chips keep their
   existing `role="group"` container and order.
 - Groups are formed from the tags currently shown, after the search text has
   filtered them, so no empty group or stray line appears. Article and Annotation
@@ -52,6 +54,11 @@ chips from shifting.
   its tag is selected.
 - Update `docs/architecture/interface/article_inspector.md` where it describes
   the Tags view.
+
+## Out of scope
+
+- Changing the Inspector's sort comparator. It stays `localeCompare`, unlike the
+  Sidebar's numeric, base-sensitivity comparator.
 
 ## References
 
