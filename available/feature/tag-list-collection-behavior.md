@@ -54,8 +54,9 @@ lists in two ways: single selection and pinning.
 
 ## Out of scope
 
-- The Tags options in the list pane's selectable header, shown when the Sidebar
-  is hidden, and the ListView filter's tag pills.
+- The Inspector panel and the EntityList (the list pane), including the Tags
+  options in its selectable header, shown when the Sidebar is hidden, and the
+  ListView filter's tag pills.
 
 ## References
 
