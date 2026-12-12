@@ -5,7 +5,8 @@
 The Sidebar's Tags list differs from the other expandable lists. Its items are
 checkboxes that allow several selections, and a tag cannot be pinned to
 Shortcuts. Make tag list items behave like the items of the other collection
-lists in two ways: single selection and pinning.
+lists in two ways: single selection and pinning. Both changes are delivered
+together in this one story.
 
 ### Evidence and examples
 
@@ -88,6 +89,19 @@ lists in two ways: single selection and pinning.
   `docs/user_guide.md` (Tags), `docs/architecture/library/pins.md`,
   `docs/architecture/library/organization_model.md` (Pins and Shortcuts),
   `docs/architecture/library/library_version.md`, and `docs/library_upgrade.md`.
+- Verify the story as the
+  [Xaga completion gate](https://github.com/reedable/xaga/blob/main/docs/development/verification.md#completion-gate)
+  requires, using the `verify-implementation` skill.
+- Update the browser tests for the affected workflows, and run them, as
+  `docs/conventions/testing/ui_testing.md` and the shared
+  [automated testing](https://github.com/reedable/reedable/blob/main/docs/development/automated-testing.md)
+  guidance require.
+
+## Compliance
+
+[Accessibility](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md):
+this story follows the principle. Verify the affected behavior as it and the
+project's UI testing convention require.
 
 ## Out of scope
 

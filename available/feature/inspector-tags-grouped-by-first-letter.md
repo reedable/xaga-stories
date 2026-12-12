@@ -30,7 +30,8 @@ chips from shifting.
 ## Requirements
 
 - The tags in the Inspector's Tags view are grouped by the first letter of the
-  tag name. Grouping is case insensitive.
+  tag name. Grouping is case insensitive. The first letter is the first
+  character of the name, in any script or encoding.
 - A tag that begins with a digit is in the group for that digit.
 - Tags that begin with a symbol appear first. A tag that begins with neither a
   letter nor a digit begins with a symbol.
@@ -51,6 +52,19 @@ chips from shifting.
   its tag is selected.
 - Update `docs/architecture/interface/article_inspector.md` where it describes
   the Tags view.
+- Verify the story as the
+  [Xaga completion gate](https://github.com/reedable/xaga/blob/main/docs/development/verification.md#completion-gate)
+  requires, using the `verify-implementation` skill.
+- Update the browser tests for the affected workflows, and run them, as
+  `docs/conventions/testing/ui_testing.md` and the shared
+  [automated testing](https://github.com/reedable/reedable/blob/main/docs/development/automated-testing.md)
+  guidance require.
+
+## Compliance
+
+[Accessibility](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md):
+this story follows the principle. Verify the affected behavior as it and the
+project's UI testing convention require.
 
 ## Out of scope
 

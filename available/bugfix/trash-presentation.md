@@ -73,6 +73,19 @@ screenshot.
 - The toolbar's **In Trash** text is the same size as the Reader/Summary
   dropdown label.
 - The **In Trash** status in an `EntityList` row does not wrap.
+- Verify the story as the
+  [Xaga completion gate](https://github.com/reedable/xaga/blob/main/docs/development/verification.md#completion-gate)
+  requires, using the `verify-implementation` skill.
+- Update the browser tests for the affected workflows, and run them, as
+  `docs/conventions/testing/ui_testing.md` and the shared
+  [automated testing](https://github.com/reedable/reedable/blob/main/docs/development/automated-testing.md)
+  guidance require.
+
+## Compliance
+
+[Accessibility](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md):
+this story follows the principle. Verify the affected behavior as it and the
+project's UI testing convention require.
 
 ## References
 

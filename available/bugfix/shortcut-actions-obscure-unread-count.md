@@ -42,6 +42,19 @@ a three-dots trigger (`TagActions`), and its rows render no unread count.
 - `:focus-within` on the row does not keep the button visible.
 - The hidden count keeps its layout space and screen-reader text, as
   `pins.md` documents.
+- Verify the story as the
+  [Xaga completion gate](https://github.com/reedable/xaga/blob/main/docs/development/verification.md#completion-gate)
+  requires, using the `verify-implementation` skill.
+- Update the browser tests for the affected workflows, and run them, as
+  `docs/conventions/testing/ui_testing.md` and the shared
+  [automated testing](https://github.com/reedable/reedable/blob/main/docs/development/automated-testing.md)
+  guidance require.
+
+## Compliance
+
+[Accessibility](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md):
+this story follows the principle. Verify the affected behavior as it and the
+project's UI testing convention require.
 
 ## References
 
