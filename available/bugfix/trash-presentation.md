@@ -57,9 +57,13 @@ screenshot.
   unchanged. While an article is in Trash, **Open in default browser**,
   **Show QR code**, the bookmark comment and color popover, and the article
   details are no longer reachable from the toolbar.
+- When the Share button disappears because the article moved to Trash, focus
+  goes to the **Restore** button.
+- An open Inspector drawer closes when the article goes into Trash.
 - **In Trash** and **Restore** appear to the right of the Reader/Summary
   dropdown, adjacent to each other as `docs/user_guide.md` ("Delete or restore
-  articles") describes.
+  articles") describes. Whether the dropdown is rendered does not change where
+  they sit.
 - The toolbar's **In Trash** text is the same size as the Reader/Summary
   dropdown label.
 - The **In Trash** status in an `EntityList` row does not wrap.

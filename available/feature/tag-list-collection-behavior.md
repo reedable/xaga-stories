@@ -13,12 +13,7 @@ lists in two ways: single selection and pinning.
   that adds or removes the tag from the route's selected tag IDs
   (`src/components/sidebar/TagList.tsx:63–74`). Several tags can be selected,
   and multiple selections intersect (`docs/architecture/interface/list_view.md`,
-  Tag browsing). The route's selected tag IDs are shared with the Tags options
-  in the list pane's selectable header, which the app shows when the Sidebar is
-  hidden (same section; a multi-select `Select` at
-  `src/components/list/EntityListHeader.tsx:226`). The ListView filter also takes
-  several removable tag pills that intersect (`list_view.md`, Filtering within a
-  collection).
+  Tag browsing).
 - `PinTarget` has the target types Entry, Feed, Topic, Site, SmartFolder, and
   History, and no Tag (`crates/xaga-core/src/pins.rs:11–30`). `pins.yaml` stores
   each pin by target type (`docs/architecture/library/pins.md`). Adding Site
@@ -38,8 +33,7 @@ lists in two ways: single selection and pinning.
   (`src/components/sidebar/SidebarEntity.tsx:67–69`). An empty tag selection
   lists the same items as All items under the current filters
   (`docs/architecture/interface/list_view.md`, Tag browsing).
-- The Sidebar's Shortcuts list, the selectable header shown when the Sidebar is
-  hidden, and the native Shortcuts menu project the same targets
+- Every surface that shows shortcuts projects the same targets
   (`docs/architecture/interface/list_view.md`, Nested Shortcuts navigation;
   `src/components/ShortcutsMenu.tsx`). Selecting a shortcut uses its typed
   target identity and existing navigation behavior. The unavailable-shortcut
@@ -71,9 +65,9 @@ lists in two ways: single selection and pinning.
   actions menu (`src/components/TagActions.tsx`), the tag's edit surface.
 - A tag pin is stored by type and stable tag ID, like Feed and Topic pins.
   Clicking a tag shortcut opens Tags browsing with that tag selected. Tag
-  shortcuts appear wherever the other shortcuts do: the Sidebar's Shortcuts
-  list, the selectable header shown when the Sidebar is hidden, and the native
-  Shortcuts menu. A tag shortcut shows no unread count.
+  shortcuts appear wherever the other shortcuts do. A tag shortcut shows no
+  unread count. Tag shortcuts sort the same way as every other shortcut, with no
+  special treatment.
 - Deleting a tag that is pinned warns the user, in the delete confirmation, that
   the tag is pinned to Shortcuts. The shortcut then stays as a "Shortcut
   unavailable" row with Retry and Remove shortcut until the user removes it, and
@@ -97,9 +91,7 @@ lists in two ways: single selection and pinning.
 
 ## Out of scope
 
-- The Inspector panel and the EntityList (the list pane), including the Tags
-  options in its selectable header, shown when the Sidebar is hidden, and the
-  ListView filter's tag pills.
+- The Inspector panel and the EntityList (the list pane).
 
 ## References
 

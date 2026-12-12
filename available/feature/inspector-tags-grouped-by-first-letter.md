@@ -35,7 +35,8 @@ chips from shifting.
 - No normalization of any kind is applied to tag names. Apart from grouping
   case insensitively, names are used as they are.
 - The groups follow in the existing sort order (`localeCompare`,
-  `EntityTags.tsx:231`), and tags keep that order within each group.
+  `EntityTags.tsx:231`): group keys are sorted with that same comparator, and
+  tags keep that order within each group. The comparator itself does not change.
 - Groups are separated by simple horizontal lines, not boxes. A line appears
   only between two groups. The lines are not semantic `hr` elements and carry no
   role or label, and the group's letter is not shown. The chips keep their
