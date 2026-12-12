@@ -32,14 +32,16 @@ chips from shifting.
 - The tags in the Inspector's Tags view are grouped by the first letter of the
   tag name. Grouping is case insensitive.
 - A tag that begins with a digit is in the group for that digit.
-- Tags that begin with a symbol appear first.
+- Tags that begin with a symbol appear first. A tag that begins with neither a
+  letter nor a digit begins with a symbol.
 - No normalization of any kind is applied to tag names. Apart from grouping
   case insensitively, names are used as they are.
 - The groups follow in the existing sort order (`localeCompare`,
   `EntityTags.tsx:231`): group keys are sorted with that same comparator, and
   tags keep that order within each group. The comparator itself does not change.
 - Groups are separated by simple horizontal lines, not boxes. A line appears
-  only between two groups. The lines are not semantic `hr` elements and carry no
+  only between two groups, and each group starts on its own row. The lines are
+  not semantic `hr` elements and carry no
   role or label, and the group's letter is not shown. The chips keep their
   existing `role="group"` container and order.
 - Groups are formed from the tags currently shown, after the search text has

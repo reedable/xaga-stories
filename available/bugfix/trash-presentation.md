@@ -30,6 +30,12 @@ screenshot.
   removes the only access to **Open in default browser** and **Show QR code**
   for an article in Trash.
 - `e2e/trash.spec.ts:21–31` opens the Share menu for an article in Trash.
+- **Move to Trash** is offered only in the Share menu (`Toolbar.tsx:607–618`),
+  an MUI `Menu`, which blocks the rest of the page while it is open, so the
+  bookmark popover cannot be open when an article moves to Trash from this
+  window. Annotation details open from the annotation tooltip's **Show annotation
+  details** (`src/components/content/AnnotationTooltip.tsx:103–109`), not from
+  the toolbar, and this story does not change that path.
 - The Inspector has in-Trash branches: it tells the user to restore the article
   to edit its tags or Topics and omits Related items
   (`src/components/content/Inspector.tsx:166–190`). `docs/user_guide.md`
