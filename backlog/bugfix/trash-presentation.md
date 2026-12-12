@@ -1,0 +1,62 @@
+# Fix the toolbar and status presentation of articles in Trash
+
+## Summary
+
+An article in Trash has four presentation defects in the maintainer's
+screenshot. The reading-pane toolbar shows the reload, share, bookmark, and info
+buttons, which do not apply to an article in Trash. The toolbar's **In Trash**
+and **Restore** sit left of the Reader/Summary dropdown, and **In Trash** is
+larger than the dropdown label. In the list row, the **In Trash** status wraps
+onto two lines. Correct all four.
+
+### Evidence and examples
+
+Screenshot `Trash Visual Defect.png`, supplied by the maintainer: the sidebar,
+list, and reading pane are all visible, and the open article was moved to Trash
+with **Share → Move to Trash** and kept open. The defect has not been
+reproduced separately.
+
+- For an article in Trash the toolbar still renders the reload button, disabled
+  (`Toolbar.tsx:554`, shown dimmed in the screenshot), the share button, enabled
+  (`Toolbar.tsx:578`), the bookmark button, enabled (`Toolbar.tsx:646`), and the
+  info button, enabled (`Toolbar.tsx:724–737`). The bookmark popover is
+  read-only in Trash (`Toolbar.tsx:712–717`). The Share menu offers **Open in
+  default browser** and **Show QR code**, and hides **Move to Trash**
+  (`Toolbar.tsx:607`).
+- The Inspector has in-Trash branches: it tells the user to restore the article
+  to edit its tags or Topics and omits Related items
+  (`src/components/content/Inspector.tsx:166–190`). `docs/user_guide.md`
+  ("Delete or restore articles") says that in Trash you can view an article's
+  content and annotations.
+- `Toolbar.tsx:485–497` renders `<span role="status">In Trash</span>` and a
+  **Restore** button inside `.AddressBar`, a flex row that also holds the
+  address input (`Toolbar.module.css:11–19`), before the group that holds the
+  Reader/Summary dropdown (`Toolbar.tsx:499–507`).
+- The **In Trash** span in the toolbar has no style of its own
+  (`Toolbar.tsx:487`), so it takes the toolbar's text size. The Reader/Summary
+  dropdown label is `0.8125rem` (`Toolbar.module.css:53–56`). In the screenshot
+  **In Trash** is visibly larger than **Reader**.
+- `EntityListRow.tsx:62` renders ` In Trash` inside `.Secondary`, a flex row
+  (`EntityList.module.css:164–171`). The label wraps to **In** and **Trash**
+  while the age and host stay on one line.
+
+## Requirements
+
+- The toolbar does not show the reload, share, bookmark, or info buttons for an
+  article in Trash. Update `docs/user_guide.md` and any architecture
+  documentation that describes these controls, or the Inspector, for an article
+  in Trash.
+- **In Trash** and **Restore** appear to the right of the Reader/Summary
+  dropdown, adjacent to each other as `docs/user_guide.md` ("Delete or restore
+  articles") describes.
+- The toolbar's **In Trash** text is the same size as the Reader/Summary
+  dropdown label.
+- The **In Trash** status in an `EntityList` row does not wrap.
+
+## References
+
+- `docs/user_guide.md` (Delete or restore articles)
+- `src/components/content/Toolbar.tsx`
+- `src/components/content/Toolbar.module.css`
+- `src/components/list/EntityListRow.tsx`
+- `src/components/list/EntityList.module.css`
