@@ -31,6 +31,7 @@ chips from shifting.
 
 - The tags in the Inspector's Tags view are grouped by the first letter of the
   tag name. Grouping is case insensitive.
+- A tag that begins with a digit is in the group for that digit.
 - Tags that begin with a symbol appear first.
 - No normalization of any kind is applied to tag names. Apart from grouping
   case insensitively, names are used as they are.
