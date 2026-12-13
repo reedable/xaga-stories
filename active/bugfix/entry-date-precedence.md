@@ -69,14 +69,13 @@ Where the code goes wrong, in `crates/xaga-core/src`:
 What already works: `persistence/entries.rs:128-141` (`write_entry`) records the
 time Xaga first saved an Entry in the Entry file's `created` field
 (`persistence/entries.rs:212`). An Entry that already exists is left untouched.
-The saved Feed file's entries have no way today to record that the publisher
-stated no update time. The `atom_syndication` writer always emits an `<updated>`
-element for an entry from a non-optional value (`atom_syndication` 0.12.7,
-`entry.rs:587`), so a placeholder is written in that case, and nothing marks it
-as one. Xaga owns these files and already stores its own entry-level extensions
-in the `urn:xaga:atom` namespace, such as the deletion marker
-(`atom.rs:643-667`), and the Feed's own publisher-update flag does the same job
-for the Feed's date (`atom.rs:609-618`).
+The saved Feed file's entries have no way today to tell a time the publisher
+stated from a time Xaga filled in. The `atom_syndication` writer always emits an
+`<updated>` element for an entry from a non-optional value (`atom_syndication`
+0.12.7, `entry.rs:587`), so the fetch time is written when the publisher stated
+none, and nothing distinguishes it. Xaga owns these files and already stores its
+own entry-level extensions in the `urn:xaga:atom` namespace, such as the
+`deleted` tag (`atom.rs:643-667`).
 
 ## Requirements
 
@@ -88,21 +87,24 @@ for the Feed's date (`atom.rs:609-618`).
 - Fetch time is never saved as, or mistaken for, a time the publisher stated.
   The Entry's first-seen time stays separate from the publisher's times and is
   not changed by later refreshes.
-- Each Entry saved in the Feed file records, as an extension in the
-  `urn:xaga:atom` namespace, whether the publisher stated an update time for it.
-  When the publisher stated none, the saved `<updated>` holds the time Xaga first
-  saw the Entry, and the Entry rows built from the saved Feed give that Entry no
-  update time. Entries saved before this change have no marker and keep their
-  current behavior. They are not corrected.
+- The saved Feed file keeps the publisher's times in the Atom elements that name
+  them and Xaga's own time in the `urn:xaga:atom` namespace. `<published>` holds
+  the publication time the publisher stated and is absent when it stated none.
+  `<updated>` holds the update time the publisher stated, and
+  `1970-01-01T00:00:00Z` when it stated none, because Atom requires the element
+  and the Atom library reads a missing one as that value. The `created_at`
+  extension holds the time Xaga first saw the Entry. The Entry rows built from
+  the saved Feed give no update time when `<updated>` is that value. Entries
+  saved before this change have no `created_at` and are not corrected.
 - A timestamp `feed-rs` cannot parse counts as not stated. Xaga adds no parsing of
   its own for such shapes.
 - This changes saved library data, so the change raises the minor version to
   `0.25.0-dev` with `npm run version:minor`. Add a 0.25 section to
-  `docs/architecture/library/library_version.md` that describes the marker, and
+  `docs/architecture/library/library_version.md` that describes the `created_at` field, and
   state that explicit upgrade advances the manifest without rewriting saved
   entries.
 - The implementation conforms to `docs/architecture/runtime/entry_timestamps.md`.
-  Add the saved representation of the marker to that document in this change.
+  Add the saved representation of the Entry times to that document in this change.
   The Smart Folder date description in
   `docs/architecture/library/organization_model.md` stays consistent with it.
 - Automated tests cover each of these cases through the interface that builds
