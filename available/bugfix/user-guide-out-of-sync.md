@@ -21,12 +21,6 @@ codebase.
   `topics`, `tags`, `sidebar-compact`, `shortcut-groups`), each with a `-dark`
   variant.
 
-## Sequencing
-
-Capture the Tags image after `feature/inspector-tags-grouped-by-first-letter`
-lands, so it shows the grouped chips. That story updates the Tags paragraph in
-the guide and leaves the images unchanged.
-
 ## Requirements
 
 - Each screenshot in `docs/user_guide.md` matches the current UI, in light and
