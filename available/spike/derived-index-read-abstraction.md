@@ -1,8 +1,11 @@
-# Read-model abstraction over the LanceDB cache
+# Read abstraction for the derived library index
 
 ## Summary
 
-Commands and queries call `EmbeddingsDb` directly even though durable files are authoritative and LanceDB is a derived read model. Decide whether a cache-oriented interface would clarify ownership or only add indirection.
+Commands and queries call `EmbeddingsDb` directly. The library files are
+authoritative, and LanceDB is the queryable index derived from those files.
+Decide whether an interface for index reads would clarify that ownership boundary
+or only add indirection.
 
 ### Evidence and examples
 
@@ -17,7 +20,7 @@ name in the commands and query directories; the inventory step confirms it.
 - Preserve the distinction between authoritative persistence and derived reads.
 - Define an interface around consumer needs rather than mirroring every LanceDB method.
 - Do not introduce an unused alternate implementation solely to justify a trait.
-- Account for freshness, unavailable-cache, and rebuilding states.
+- Account for index freshness and for reads when the index is unavailable or rebuilding.
 
 ## Remaining work
 
