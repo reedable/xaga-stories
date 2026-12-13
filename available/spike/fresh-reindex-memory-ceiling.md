@@ -37,4 +37,4 @@ at the design target.
 
 - [Recovery dispatch and bulk insertion](../../../../xaga/main/crates/xaga-core/src/recovery/dispatch.rs)
 - [Job payload modeling](../../deferred/spike/job-payload-modeling.md)
-- [Embedding backfill costs](../../backlog/spike/embed-backfill-per-row-costs.md)
+- [Embedding backfill costs](../../active/spike/embed-backfill-per-row-costs.md)
