@@ -92,15 +92,15 @@ own entry-level extensions in the `urn:xaga:atom` namespace, such as the
   the publication time the publisher stated and is absent when it stated none.
   `<updated>` holds the update time the publisher stated, and
   `1970-01-01T00:00:00Z` when it stated none, because Atom requires the element
-  and the Atom library reads a missing one as that value. The `created_at`
+  and the Atom library reads a missing one as that value. The `created`
   extension holds the time Xaga first saw the Entry. The Entry rows built from
   the saved Feed give no update time when `<updated>` is that value. Entries
-  saved before this change have no `created_at` and are not corrected.
+  saved before this change have no `created` and are not corrected.
 - A timestamp `feed-rs` cannot parse counts as not stated. Xaga adds no parsing of
   its own for such shapes.
 - This changes saved library data, so the change raises the minor version to
   `0.25.0-dev` with `npm run version:minor`. Add a 0.25 section to
-  `docs/architecture/library/library_version.md` that describes the `created_at` field, and
+  `docs/architecture/library/library_version.md` that describes the `created` field, and
   state that explicit upgrade advances the manifest without rewriting saved
   entries.
 - The implementation conforms to `docs/architecture/runtime/entry_timestamps.md`.
