@@ -38,7 +38,8 @@ article's data.
 - Index recovery keeps and rebuilds rows for articles in `trash/`, including
   articles trashed before this change.
 - For an article in Trash, the inline Inspector's Related view works as it does
-  for any other article.
+  for any other article, including for an article trashed before it had a
+  vector. The article's own annotations are not left out for being in Trash.
 - For an article in Trash, the inline Inspector's Tags view shows tags as it does
   in a read-only library: assigned tags are marked, and changing assignments and
   creating tags are disabled.
@@ -46,11 +47,17 @@ article's data.
   guarantees as for other files. Trashed articles remain read-only to the user.
   Changes skipped before this work are not repaired; the user can delete a tag
   that reappears.
-- Increment the library minor version.
+- Queries that filter out trashed rows must not hide them from tag rename,
+  merge, and delete.
+- An index without the new column stays readable when the library is opened
+  read-only.
+- Increment the library minor version, to 0.27.
 
 ## Out of scope
 
 - The Inspector drawer.
+- Already released apps. They have no filter for the new column when they read
+  a newer library.
 
 ## References
 
