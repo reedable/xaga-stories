@@ -4,7 +4,8 @@
 
 When an article is in Trash and the inline Inspector panel is visible, show its
 Related and Tags views. Related works as it does for any other article. Tags is
-read-only.
+read-only. Keep the article's index rows while it is in Trash and delete them
+only when Trash is emptied.
 
 ### Evidence and examples
 
@@ -28,10 +29,19 @@ article's data.
 
 ## Requirements
 
+- Moving an article to Trash keeps the index rows and vectors of the article and
+  its annotations. Delete them only when Trash is emptied. This replaces the
+  current removal on Move to Trash.
+- Add an index column that records whether a row is in Trash, and filter on it.
+- Fresh normal collection queries keep excluding trashed articles and
+  annotations.
+- Index recovery keeps and rebuilds rows for articles in `trash/`, including
+  articles trashed before this change.
 - For an article in Trash, the inline Inspector's Related view works as it does
   for any other article.
-- For an article in Trash, the inline Inspector's Tags view shows the article's
-  tags and does not allow changing them.
+- For an article in Trash, the inline Inspector's Tags view shows tags as it does
+  in a read-only library: assigned tags are marked, and changing assignments and
+  creating tags are disabled.
 
 ## Out of scope
 
@@ -41,28 +51,13 @@ article's data.
 
 Resolve these decisions before moving the story to `available/`.
 
-### Where Related gets the trashed article's vector
-
-The current design has no vector for a trashed article. None of these options is
-chosen.
-
-| Option | Benefit | Cost and risk |
-| --- | --- | --- |
-| Compute it when Related is requested, without saving it | Index contents stay as they are | Needs the embedding model and adds a wait each time it is computed |
-| Keep trashed rows in the index and exclude them elsewhere | The vector is ready | Every list, search, and count must exclude them; a missed filter shows trashed items; rebuild must cover `trash/` |
-| Save the vector separately when the article moves to Trash | The vector is ready and list queries stay as they are | Adds derived data with its own cleanup and rebuild rules; articles already in Trash have no saved vector |
-
-### Other behavior
-
-- What does the Topics view show for a trashed article? It currently says
-  "Restore this article to edit its Topics."
-- What does read-only Tags show: every library tag with the assigned ones marked
-  and all controls disabled, as in a read-only library, or only the assigned
-  tags?
-- Annotation inspection uses the same component in the drawer. Must its behavior
-  for a trashed article stay unchanged if the shared component changes?
-- What should Tags show after a tag is renamed, merged, or deleted while the
-  article is in Trash? Current behavior has not been verified.
+- Do search, counts, and other articles' Related results include trashed
+  articles and annotations?
+- Does the new column require a library minor-version increment?
+- What happens to a trashed article's tags when a tag is renamed, merged, or
+  deleted? Tag changes currently skip files in `trash/`
+  ([`tags.rs`](../../../../xaga/main/crates/xaga-core/src/tags.rs), line 738),
+  so a kept index row and its file could disagree.
 
 ## References
 
