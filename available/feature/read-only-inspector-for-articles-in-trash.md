@@ -51,7 +51,7 @@ article's data.
   merge, and delete.
 - An index without the new column stays readable when the library is opened
   read-only.
-- Increment the library minor version, to 0.27.
+- Increment the library minor version.
 
 ## Out of scope
 
