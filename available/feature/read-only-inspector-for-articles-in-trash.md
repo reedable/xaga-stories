@@ -40,6 +40,8 @@ article's data.
 - For an article in Trash, the inline Inspector's Related view works as it does
   for any other article, including for an article trashed before it had a
   vector. The article's own annotations are not left out for being in Trash.
+  A read-only library builds no rows, so Related stays empty there for an
+  article without one.
 - For an article in Trash, the inline Inspector's Tags view shows tags as it does
   in a read-only library: assigned tags are marked, and changing assignments and
   creating tags are disabled.
@@ -48,15 +50,20 @@ article's data.
   Changes skipped before this work are not repaired; the user can delete a tag
   that reappears.
 - Queries that filter out trashed rows must not hide them from tag rename,
-  merge, and delete.
+  merge, and delete. Trashed items still do not count when a merge chooses the
+  surviving tag.
 - An index without the new column stays readable when the library is opened
   read-only.
 - Increment the library minor version.
+- Browser tests cover Related and Tags for a trashed article and unchanged
+  drawer behavior, with the capture platform's fixtures extended as needed.
 
 ## Out of scope
 
 - The Inspector drawer, including Annotation inspection opened from a trashed
   article. Its behavior does not change.
+- Related and Tags for trashed articles in narrow windows, which have no inline
+  panel.
 
 ## References
 
