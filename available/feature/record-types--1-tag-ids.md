@@ -1,0 +1,53 @@
+# Tag IDs on Entry and Annotation
+
+## Summary
+
+Tag IDs are looked up after an Entry is read, just before an indexing message is
+queued, and travel beside the Article. Make them part of `Entry` and
+`Annotation`, set when the object is built.
+
+### Evidence and examples
+
+- `Entry.tags` holds readable names; its comment says "Never indexed IDs"
+  (`crates/xaga-core/src/domain.rs:182-184`).
+- `enqueue_entry` and `enqueue_entries` resolve IDs before queuing
+  (`src-tauri/src/lib.rs:213-232`, `:246`).
+- `UpsertEntry`, `UpsertEntryBatch` and `SyncAnnotations` carry `tag_ids` or
+  `annotation_tag_ids` (`crates/xaga-core/src/embeddings/service.rs:96-180`).
+- Index rows already store tag IDs
+  (`crates/xaga-core/src/embeddings/db/mod.rs:69`), and `entry_from_row` drops
+  them (`crates/xaga-core/src/embeddings/pipeline.rs:669`).
+- IDs are resolved before queuing so that a queued snapshot cannot recreate a
+  retired tag name (`docs/architecture/library/tags.md:250-256`).
+
+## Sequencing
+
+Part 1 of `record-types`. Part 2 follows.
+
+## Requirements
+
+- Every `Entry` and `Annotation` carries the tag IDs of its tag names from the
+  moment it is built.
+- No indexing message carries tag IDs beside its domain object.
+- A queued object cannot recreate a retired tag name. Rename, merge and delete
+  corrections apply to the IDs on the object.
+- Library files keep readable tag names. The library storage model is unchanged.
+- The payload sent to the UI does not gain tag IDs.
+- Update the tag storage document and the `Entry.tags` comment.
+
+## Remaining work
+
+- Decide what an object holds for a name the registry does not know. Registering
+  a name requires the library writer, which read-only mode does not have
+  (`crates/xaga-core/src/library_writer/operations.rs:642-649`).
+- Measure the cost of looking up IDs on every read at the design scale.
+
+## References
+
+- `crates/xaga-core/src/domain.rs`
+- `crates/xaga-core/src/md.rs`
+- `crates/xaga-core/src/tags.rs`
+- `crates/xaga-core/src/embeddings/service.rs`
+- `crates/xaga-core/src/recovery/`
+- `src-tauri/src/lib.rs`
+- `docs/architecture/library/tags.md`
