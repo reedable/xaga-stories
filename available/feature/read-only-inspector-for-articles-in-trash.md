@@ -33,8 +33,8 @@ article's data.
   its annotations. Delete them only when Trash is emptied. This replaces the
   current removal on Move to Trash.
 - Add an index column that records whether a row is in Trash, and filter on it.
-- Fresh normal collection queries keep excluding trashed articles and
-  annotations.
+- Trashed articles and annotations stay excluded from fresh normal collection
+  queries, search, counts, and other articles' Related results.
 - Index recovery keeps and rebuilds rows for articles in `trash/`, including
   articles trashed before this change.
 - For an article in Trash, the inline Inspector's Related view works as it does
@@ -42,22 +42,14 @@ article's data.
 - For an article in Trash, the inline Inspector's Tags view shows tags as it does
   in a read-only library: assigned tags are marked, and changing assignments and
   creating tags are disabled.
+- Tag rename, merge, and delete also apply to files in `trash/`, so a restored
+  article does not bring back an old or deleted tag. Trashed articles remain
+  read-only to the user.
+- Increment the library minor version.
 
 ## Out of scope
 
 - The Inspector drawer.
-
-## Remaining work
-
-Resolve these decisions before moving the story to `available/`.
-
-- Do search, counts, and other articles' Related results include trashed
-  articles and annotations?
-- Does the new column require a library minor-version increment?
-- What happens to a trashed article's tags when a tag is renamed, merged, or
-  deleted? Tag changes currently skip files in `trash/`
-  ([`tags.rs`](../../../../xaga/main/crates/xaga-core/src/tags.rs), line 738),
-  so a kept index row and its file could disagree.
 
 ## References
 
