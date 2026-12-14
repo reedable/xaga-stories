@@ -13,12 +13,12 @@ The inline panel already stays visible in Trash, but neither view shows the
 article's data.
 
 - [`Inspector.tsx`](../../../../xaga/main/src/components/content/Inspector.tsx)
-  omits the Related list for a trashed article (line 180) and replaces Tags with
-  "Restore this article to edit its tags." (line 166).
+  omits the Related list for a trashed article (line 135) and replaces Tags with
+  "Restore this article to edit its tags." (line 121).
 - Moving an article to Trash deletes its index rows and its annotations' rows
   (`reconcile_article_trash`,
   [`service.rs`](../../../../xaga/main/crates/xaga-core/src/embeddings/service.rs),
-  line 933). Related searches from the article's stored vector and fails with
+  line 905). Related searches from the article's stored vector and fails with
   `id not found` without one
   ([`similarity.rs`](../../../../xaga/main/crates/xaga-core/src/embeddings/db/similarity.rs),
   line 326).
@@ -42,9 +42,10 @@ article's data.
 - For an article in Trash, the inline Inspector's Tags view shows tags as it does
   in a read-only library: assigned tags are marked, and changing assignments and
   creating tags are disabled.
-- Tag rename, merge, and delete also apply to files in `trash/`, so a restored
-  article does not bring back an old or deleted tag. Trashed articles remain
-  read-only to the user.
+- Tag rename, merge, and delete also apply to files in `trash/`, with the same
+  guarantees as for other files. Trashed articles remain read-only to the user.
+  Changes skipped before this work are not repaired; the user can delete a tag
+  that reappears.
 - Increment the library minor version.
 
 ## Out of scope
