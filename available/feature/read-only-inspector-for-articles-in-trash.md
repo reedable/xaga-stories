@@ -56,8 +56,6 @@ article's data.
 ## Out of scope
 
 - The Inspector drawer.
-- Already released apps. They have no filter for the new column when they read
-  a newer library.
 
 ## References
 
