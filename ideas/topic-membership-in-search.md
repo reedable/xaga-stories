@@ -35,4 +35,3 @@ in global Search when the user does not remember where they filed it.
 - `crates/xaga-core/src/embeddings/model.rs`
 - `crates/xaga-core/src/query/items.rs`
 - `src-tauri/src/commands/embeddings.rs`
-- `backlog/spike/saved-vs-relevant-concept.md`
