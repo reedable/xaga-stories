@@ -33,8 +33,8 @@ article's data.
   its annotations. Delete them only when Trash is emptied. This replaces the
   current removal on Move to Trash.
 - Add an index column that records whether a row is in Trash, and filter on it.
-- Trashed articles and annotations stay excluded from fresh normal collection
-  queries, search, counts, and other articles' Related results.
+- Trashed articles and annotations stay excluded, as they are today, from fresh
+  normal collection queries, search, counts, and other articles' Related results.
 - Index recovery keeps and rebuilds rows for articles in `trash/`, including
   articles trashed before this change.
 - For an article in Trash, the inline Inspector's Related view works as it does
@@ -55,7 +55,8 @@ article's data.
 
 ## Out of scope
 
-- The Inspector drawer.
+- The Inspector drawer, including Annotation inspection opened from a trashed
+  article. Its behavior does not change.
 
 ## References
 
