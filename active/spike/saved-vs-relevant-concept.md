@@ -14,7 +14,7 @@ similarity to the Topic's own embedding.
 
 ## References
 
-- [Apply Saved consistently within EntityList scopes](../../available/feature/saved-qualification-in-entity-list.md)
-- [Migrate manual Topic membership to tags](../../available/feature/migrate-manual-topic-membership-to-tags.md)
+- [Apply Saved consistently within EntityList scopes](../feature/saved-qualification-in-entity-list.md)
+- [Migrate manual Topic membership to tags](../feature/migrate-manual-topic-membership-to-tags.md)
 - `crates/xaga-core/src/query/topics.rs`
 - `docs/architecture/library/organization_model.md`

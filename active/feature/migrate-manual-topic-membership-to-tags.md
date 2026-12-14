@@ -9,8 +9,8 @@ depend on the semantic scan.
 
 ## Sequencing
 
-Land [Apply Saved consistently within EntityList scopes](saved-qualification-in-entity-list.md)
-first so a migrated tag qualifies its article for Saved.
+Stack this change on [Apply Saved consistently within EntityList scopes](saved-qualification-in-entity-list.md)
+and merge Saved first so a migrated tag qualifies its article for Saved.
 
 ## Requirements
 
