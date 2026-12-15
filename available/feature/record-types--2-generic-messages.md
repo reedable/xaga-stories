@@ -20,7 +20,9 @@ Part 2 of `record-types`, after part 1. Parts 3 and 6 follow.
 ## Requirements
 
 - `Upsert`, `UpsertBatch` and `Embed` replace the messages listed above.
-- The payload is one type with a variant each for `Article`, `Topic` and `Feed`.
+- `Payload` is one type with a variant each for `Article`, `Topic` and `Feed`.
+- `UpsertBatch` holds `Article` only.
+- The message enum is named `Message`.
 - A `Feed` is handled the same way as a `Topic`: `Upsert` writes its row without
   computing a vector, then queues `Embed`. Recovery does the same.
 - Handling for `Article` and `Topic` is unchanged.
@@ -32,8 +34,6 @@ Part 2 of `record-types`, after part 1. Parts 3 and 6 follow.
   embedding always runs at Interactive.
 - Decide whether `SyncAnnotations`, which takes only an `Article`, keeps its
   name.
-- Name the payload type.
-- Decide whether the message enum itself is renamed to `Message`.
 
 ## References
 
@@ -43,4 +43,4 @@ Part 2 of `record-types`, after part 1. Parts 3 and 6 follow.
 - `src-tauri/src/lib.rs`
 - `docs/architecture/runtime/carry_intent_end_to_end.md`
 - `docs/architecture/runtime/definition_of_priority.md`
-- [Embedding payload rules](../spike/job-payload-modeling.md)
+- [Rules for ID and state messages](../spike/job-payload-modeling.md)

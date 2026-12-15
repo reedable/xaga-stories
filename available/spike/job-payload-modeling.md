@@ -1,28 +1,40 @@
-# Define embedding job payload rules
+# Define rules for messages that carry IDs and state
 
 ## Summary
 
-Embedding jobs carry different forms according to their work: authoritative domain objects, typed entity references and state patches, or relationship IDs. The rule governing those choices is implicit, and content-carrying jobs contribute to fresh-recovery memory growth.
+Some indexing messages carry typed entity references and state patches, and
+others carry raw ID strings. The rule governing those choices is implicit, and
+content-carrying messages contribute to fresh-recovery memory growth.
 
 ### Evidence and examples
 
-`Job` variants carry domain objects (`UpsertEntry` carries an `Article`,
-`UpsertTopic` a `Topic`), saved-state IDs (`SyncStateBatch`), and raw string
-IDs (`AddMember` and `RemoveMember` carry `topic_id` and `member_id` as
-`String`) (`crates/xaga-core/src/embeddings/service.rs:90–150`).
+`SyncState` carries an `EntityRef` and a `StatePatch`, and `Delete` carries an
+`EntityRef`. `SyncStateBatch`, `DeleteBatch`, `DeleteTag`,
+`ContinueTagConversion`, `SyncBookmark` and `ReconcileArticleTrash` carry raw
+`String` IDs (`crates/xaga-core/src/embeddings/service.rs:55-173`).
+
+## Sequencing
+
+Start after [`record-types` part 2](../feature/record-types--2-generic-messages.md),
+which settles the messages that carry domain objects.
 
 ## Requirements
 
-- Carry authoritative objects when work depends on the producer's committed view and rereading could observe different state.
-- Carry intent or typed identity when the consumer must apply a narrow mutation to its current row.
-- Keep payloads type-safe across entity kinds; consistency does not require collapsing semantically different jobs.
+- Carry authoritative objects when work depends on the producer's committed view
+  and rereading could observe different state.
+- Carry intent or typed identity when the consumer must apply a narrow mutation
+  to its current row.
+- Keep payloads type-safe across entity kinds; consistency does not require
+  collapsing semantically different messages.
 - Account for queue memory, ownership, retries, and stale-data behavior.
 
 ## Remaining work
 
-- Classify each job by authoritative input, mutation intent, and required consumer state.
+- Classify each message that carries IDs or state by authoritative input,
+  mutation intent, and required consumer state.
 - Identify raw identifiers that should become typed relationship payloads.
-- Compare per-kind variants with generic variants without erasing kind-specific invariants.
+- Revisit the decisions of `record-types` part 2 where this classification calls
+  them into question.
 - Coordinate the payload rule with bounded fresh-recovery dispatch.
 - Present the model and migration cost for decision.
 
