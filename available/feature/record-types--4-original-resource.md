@@ -31,6 +31,8 @@ Part 4 of `record-types`. Independent of parts 1 to 3. Part 5 follows.
   the reference for existing PDFs.
 - Trash, restore and permanent deletion keep the record and its resource
   together.
+- A record whose content is its resource is an `Article`, also when its body
+  is empty. Update the `Article` definition to say so.
 
 ## Compliance
 
@@ -47,8 +49,6 @@ PDF text extraction.
 - Name the frontmatter field.
 - Decide which types carry the reference. List results are built from index
   rows, which do not hold it.
-- Decide how the definition of `Article` covers a record whose content is its
-  resource and whose body is empty.
 - Decide whether the HTML body of a record that later gained PDF bytes counts as
   the PDF's text.
 - Define the upgrade behavior for a stored PDF that has no Markdown record.
