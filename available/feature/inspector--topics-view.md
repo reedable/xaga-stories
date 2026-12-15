@@ -19,10 +19,21 @@ manual Topic associations to tags, and no operation adds an item to a Topic.
 
 - The Inspector offers a Topics view beside Related and Tags for the targets
   that have a Related view.
-- The view lists Topics ranked by similarity to the inspected entity, using
-  the Topics' stored embeddings.
-- Selecting a Topic opens it as the Sidebar's Topic selection does. The view
-  has no control that assigns, removes, or edits Topic membership.
+- The view lists Topics whose similarity to the inspected entity is at least
+  the similarity threshold, ranked by similarity, using the Topics' stored
+  embeddings.
+- The similarity threshold is a read-only setting in `settings.json` (the
+  `UserSettings` struct in `src-tauri/src/settings.rs`), 0.8 when absent. The
+  view reads it from there and does not use `RELATED_THRESHOLD`. The setting
+  has no Settings UI and no write path in this story.
+- Selecting a Topic selects it in the Sidebar's Topics list, makes that row
+  visible in the Sidebar, and leaves the window as if the user had selected the
+  Topic from the Sidebar.
+  - When the Inspector is in a drawer, the drawer closes.
+  - When the Inspector is inline, nothing closes.
+  - A Shortcut for the same Topic does not change this. The Topics list shows
+    the selection.
+- The view has no control that assigns, removes, or edits Topic membership.
 - The view shows distinct loading, empty, and unavailable states. Unavailable
   covers indexing off and embeddings not yet available, as in Related.
 - The selected Inspector view, its state, and its refresh when the inspected
