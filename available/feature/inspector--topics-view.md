@@ -21,7 +21,7 @@ manual Topic associations to tags, and no operation adds an item to a Topic.
   and annotations.
 - The view lists Topics whose similarity to the inspected article or
   annotation is at least the similarity threshold, ranked by similarity, using
-  the Topics' stored embeddings.
+  the Topics' stored embeddings. It lists every such Topic, with no maximum.
 - The similarity threshold is a read-only setting in `settings.json` (the
   `UserSettings` struct in `src-tauri/src/settings.rs`), 0.8 when absent. The
   view reads it from there and does not use `RELATED_THRESHOLD`. The setting
@@ -31,6 +31,8 @@ manual Topic associations to tags, and no operation adds an item to a Topic.
   the Topic from the Sidebar.
   - When the Inspector is in a drawer, the drawer closes.
   - When the Inspector is inline, nothing closes.
+  - When the Sidebar is hidden, the Topic is still selected. The row does not
+    need to be visible.
   - A Shortcut for the same Topic does not change this. The Topics section
     shows the selection.
 - The view has no control that assigns, removes, or edits Topic membership.
