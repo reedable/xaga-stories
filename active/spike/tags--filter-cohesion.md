@@ -21,10 +21,8 @@ lands so the review reflects the implemented interaction.
 - Use concrete workflows, including finding a Feed in the Sidebar and
   narrowing the articles inside it in EntityList. Identify inconsistencies
   that affect those workflows and differences that help communicate scope.
-- Explore whether selecting multiple Topics should narrow EntityList in the
-  same way selecting multiple Tags does. Identify how this would interact
-  with the current collection, text and tag filters, and manual versus
-  automatic Topic membership.
+- Identify how this would interact with the current collection, text and tag
+  filters, and manual versus automatic Topic membership.
 - Compare how users browse and assign Tags and Topics. Consider opening a
   Topic directly from an article or annotation Inspector and explain how
   navigation and membership changes would be distinguished.
