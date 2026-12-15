@@ -15,7 +15,7 @@ type again. Name each message by its action and carry the type in the payload.
 
 ## Sequencing
 
-Part 2 of `entity-types`, after part 1. Parts 3 and 6 follow.
+Part 2 of `entity-types`, after part 1. Part 3 follows.
 
 ## Requirements
 

@@ -15,7 +15,7 @@ them.
 
 ## Sequencing
 
-Part 6 of `entity-types`, after part 2. Saving Notes must also exist first.
+After `entity-types` part 2. Saving Notes must also exist first.
 
 ## Requirements
 
