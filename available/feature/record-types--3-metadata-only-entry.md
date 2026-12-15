@@ -25,7 +25,7 @@ Part 3 of `record-types`, after part 2.
 ## Requirements
 
 - Feed discovery and bookmark import return and queue `Entry`.
-- The message payload gains an `Entry` variant.
+- `Payload` gains an `Entry` variant.
 - A metadata-only entry is persisted and indexed as it is today, including its
   read status, color and tags.
 - An `Entry` in the payload builds no annotation rows.

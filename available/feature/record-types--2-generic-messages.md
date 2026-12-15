@@ -21,7 +21,7 @@ Part 2 of `record-types`, after part 1. Parts 3 and 6 follow.
 
 - `Upsert`, `UpsertBatch` and `Embed` replace the messages listed above.
 - `Payload` is one type with a variant each for `Article`, `Topic` and `Feed`.
-- `UpsertBatch` holds `Article` only.
+- `UpsertBatch` holds any `Payload`.
 - The message enum is named `Message`.
 - A `Feed` is handled the same way as a `Topic`: `Upsert` writes its row without
   computing a vector, then queues `Embed`. Recovery does the same.
