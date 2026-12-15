@@ -25,8 +25,6 @@ for bookmarking or manual Topic membership.
   `pdfs/{hash12}.md` when the Entry is absent. Use the shared
   [Entry location contract](../../../xaga/main/docs/architecture/library/library_layout.md#entry-location-contract)
   for resolution and discovery.
-- Represent the Entry as a PDF explicitly; do not infer its representation only
-  from a filename extension or from the continued presence of extracted text.
 - Keep PDF presentation backed by the validated stored PDF bytes rather than
   rendering extracted Markdown as if it were the original document.
 - Attempt bounded text and metadata extraction from validated PDF bytes. When
