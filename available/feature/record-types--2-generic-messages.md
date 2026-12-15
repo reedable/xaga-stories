@@ -38,10 +38,9 @@ Part 2 of `record-types`, after part 1. Parts 3 and 6 follow.
 - Handling for `Article` and `Topic` is unchanged.
 - Update the documents and training lessons that name the old messages.
 
-## Remaining work
+## Out of scope
 
-- Decide whether `SyncAnnotations`, which takes only an `Article`, keeps its
-  name.
+- Renaming `SyncAnnotations`. It keeps its name.
 
 ## References
 
