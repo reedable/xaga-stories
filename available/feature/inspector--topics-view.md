@@ -17,8 +17,8 @@ manual Topic associations to tags, and no operation adds an item to a Topic.
 
 ## Requirements
 
-- The Inspector offers a Topics view beside Related and Tags for both articles
-  and annotations.
+- The Inspector offers a Topics view between Related and Tags for both
+  articles and annotations.
 - The view lists Topics whose similarity to the inspected article or
   annotation is at least the similarity threshold, ranked by similarity, using
   the Topics' stored embeddings. It lists every such Topic, with no maximum.
@@ -34,7 +34,8 @@ manual Topic associations to tags, and no operation adds an item to a Topic.
   - When the Inspector is inline, nothing closes.
 - The view has no control that assigns, removes, or edits Topic membership.
 - The view shows distinct loading, empty, and unavailable states. Unavailable
-  covers indexing off and embeddings not yet available, as in Related.
+  covers indexing off and embeddings not yet available. Related shows nothing
+  in the empty and unavailable cases, so the Topics view does not copy it.
 - The selected Inspector view, its state, and its refresh when the inspected
   article or annotation changes follow the existing Inspector rules in
   [Inspector](../../../../xaga/main/docs/architecture/interface/article_inspector.md).
