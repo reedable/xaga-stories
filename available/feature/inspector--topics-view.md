@@ -26,13 +26,13 @@ manual Topic associations to tags, and no operation adds an item to a Topic.
   `UserSettings` struct in `src-tauri/src/settings.rs`), 0.8 when absent. The
   view reads it from there and does not use `RELATED_THRESHOLD`. The setting
   has no Settings UI and no write path in this story.
-- Selecting a Topic selects it in the Sidebar's Topics list, makes that row
-  visible in the Sidebar, and leaves the window as if the user had selected the
-  Topic from the Sidebar.
+- Selecting a Topic selects it in the Topics section of the Sidebar, makes that
+  row visible in the Sidebar, and leaves the window as if the user had selected
+  the Topic from the Sidebar.
   - When the Inspector is in a drawer, the drawer closes.
   - When the Inspector is inline, nothing closes.
-  - A Shortcut for the same Topic does not change this. The Topics list shows
-    the selection.
+  - A Shortcut for the same Topic does not change this. The Topics section
+    shows the selection.
 - The view has no control that assigns, removes, or edits Topic membership.
 - The view shows distinct loading, empty, and unavailable states. Unavailable
   covers indexing off and embeddings not yet available, as in Related.
