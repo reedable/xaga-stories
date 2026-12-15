@@ -12,7 +12,6 @@ resource in frontmatter and in the domain types, without storing its format.
   and `tags` (`crates/xaga-core/src/persistence/pdfs.rs:241-271`).
 - The indexer probes the disk for an `Entry` with no body and no summary
   (`pdfs.rs:34-53`).
-- Images and favicons are named by the `Entry` that uses them.
 
 ## Sequencing
 
