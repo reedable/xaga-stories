@@ -35,6 +35,8 @@ Part 2 of `entity-types`, after part 1. Part 3 follows.
   | Refresh  | Maintenance | Maintenance |
   | Recovery | Maintenance | Maintenance |
 
+- Update the tier rules in `run_loop` (`crates/xaga-core/src/embeddings/service.rs`)
+  and `docs/architecture/runtime/definition_of_priority.md` to match this table.
 - Handling for `Article` and `Topic` is unchanged.
 - Update the documents and training lessons that name the old messages.
 

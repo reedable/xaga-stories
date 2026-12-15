@@ -22,6 +22,17 @@ Part 4 of `entity-types`. Independent of parts 1 to 3. Part 5 follows.
 
 - An `Entry` with an original binary resource references it in the frontmatter
   field `reference`. `Entry` carries the reference.
+- Every resource is identified by its `Entry`'s ID, the normalized URL hash.
+  The value follows the article image convention
+  (`crates/xaga-core/src/library.rs:413-421`): `../pdfs/<id>`, with no
+  extension. The `library` API builds and resolves it, in the library or in
+  Trash, and refuses any other value.
+- An `Entry` built without reading its Markdown file, such as from an index row,
+  has an `Unknown` reference, not `None`
+  (`docs/conventions/vocabulary/semantic_vocabulary.md`).
+- `EmbeddedEntry` already has a `reference` field holding an annotation's parent
+  article ID, and it flattens `Entry` (`crates/xaga-core/src/types.rs:187-197`).
+  Its serialized output must not carry two `reference` keys.
 - The format is not stored. It is read from the resource's bytes by the code
   that needs it, and an unrecognized format is refused.
 - Add no format-specific domain type.
@@ -46,10 +57,9 @@ match a recognized format is not opened.
 ## Out of scope
 
 - PDF text extraction.
-- An index column for the reference. Opening a saved article reads the full
-  `Article` by ID before it checks for a stored PDF
-  (`src/hooks/useContentLoader.ts:66-68`), so the reference does not need to be
-  on an `Entry` built from an index row.
+- An index column for the reference. A resource is identified by its `Entry`'s
+  ID, so code holding an `Entry` built from an index row finds the resource
+  through that ID.
 
 ## References
 

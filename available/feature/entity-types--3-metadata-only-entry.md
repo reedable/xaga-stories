@@ -28,9 +28,12 @@ Part 3 of `entity-types`, after part 2.
 - `Payload` gains an `Entry` variant.
 - A metadata-only article is persisted and indexed as it is today, including its
   read status, color and tags.
-- An `Entry` in the payload builds no annotation rows.
+- An `Entry` in the payload builds no annotation rows. Its upsert still removes
+  annotation rows the index holds for it, as an `Article` upsert does today
+  (`crates/xaga-core/src/embeddings/pipeline.rs:389-391`, `:168-174`).
 - Recovery sends a saved article with an empty body and no annotations as
-  `Entry`.
+  `Entry`. An empty body is exactly empty, not whitespace, so the checksum stays
+  the one computed from the `Article` (`crates/xaga-core/src/embeddings/row.rs:28-34`).
 
 ## References
 
