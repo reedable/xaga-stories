@@ -25,15 +25,17 @@ Part 4 of `record-types`. Independent of parts 1 to 3. Part 5 follows.
 - The format is not stored. It is read from the resource's bytes by the code
   that needs it, and an unrecognized format is refused.
 - Add no format-specific domain type.
-- The indexer does not probe the disk to decide whether to embed. A record with
-  a resource, no body and no summary gets no vector.
+- Indexing, including recovery, handles a record with a reference like any
+  other record and does not probe the disk. A record with no body and no summary
+  is embedded from its title, as other records are. This is intentional: a
+  stored PDF's record, whose title is its URL, gets a vector from that URL.
+  Update `docs/architecture/security/wry_pdf_routing.md`, which says recovery
+  computes no such vector.
 - Require a minor-version increment and an explicit library upgrade that adds
   the reference for existing PDFs. The upgrade leaves a stored PDF that has no
   Markdown record unchanged.
 - Trash, restore and permanent deletion keep the record and its resource
   together.
-- A record whose content is its resource is an `Article`, also when its body
-  is empty. Update the `Article` definition to say so.
 
 ## Compliance
 
@@ -48,11 +50,6 @@ match a recognized format is not opened.
   record by ID before it checks for a stored PDF
   (`src/hooks/useContentLoader.ts:66-68`), so the reference does not need to be
   on an `Entry` built from an index row.
-
-## Remaining work
-
-- Decide whether the saved article text of a record that later gained PDF bytes
-  is indexed as its text.
 
 ## References
 

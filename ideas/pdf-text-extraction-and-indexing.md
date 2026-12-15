@@ -33,9 +33,6 @@ for bookmarking or manual Topic membership.
 - When extraction is unsupported or fails, retain the PDF and metadata-only
   Entry, report the extraction outcome through the established diagnostics, and
   do not make the document disappear from the library.
-- Embed a PDF Entry only when it has meaningful extracted text or another
-  explicitly defined embedding input. Do not invent semantic content from its
-  URL or a placeholder body.
 - Treat the PDF parser as a hostile-content boundary. Enforce input, time,
   memory, output, and page-count limits; define isolation and cancellation; and
   reject parser-produced active or external content from the Markdown output.

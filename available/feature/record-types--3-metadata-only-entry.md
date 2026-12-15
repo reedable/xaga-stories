@@ -30,7 +30,7 @@ Part 3 of `record-types`, after part 2.
   read status, color and tags.
 - An `Entry` in the payload builds no annotation rows.
 - Recovery sends a saved record with an empty body and no annotations as
-  `Entry`, except a stored PDF's record, which it sends as `Article`.
+  `Entry`.
 
 ## References
 
