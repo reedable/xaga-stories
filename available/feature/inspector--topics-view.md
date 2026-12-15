@@ -28,7 +28,8 @@ manual Topic associations to tags, and no operation adds an item to a Topic.
   has no Settings UI and no write path in this story.
 - Selecting a Topic selects it in the Topics section of the Sidebar, makes that
   row visible in the Sidebar, and leaves the window as if the user had selected
-  the Topic from the Sidebar.
+  the Topic from the Sidebar. The Sidebar filter is not cleared. When it hides
+  the row, the row stays hidden.
   - When the Inspector is in a drawer, the drawer closes.
   - When the Inspector is inline, nothing closes.
   - When the Sidebar is hidden, the Topic is still selected. The row does not
