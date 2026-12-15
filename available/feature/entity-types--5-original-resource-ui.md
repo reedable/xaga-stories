@@ -3,7 +3,7 @@
 ## Summary
 
 The UI requests stored PDF bytes for each URL it opens to find out whether there
-is a PDF. Use the reference on the object instead.
+is a PDF. Use the reference on the `Entry` instead.
 
 ### Evidence and examples
 
@@ -14,20 +14,20 @@ is a PDF. Use the reference on the object instead.
 
 ## Sequencing
 
-Part 5 of `record-types`, after part 4.
+Part 5 of `entity-types`, after part 4.
 
 ## Requirements
 
 - The UI domain types carry the resource reference.
-- For an object the UI already has, it requests resource bytes only when the
-  object has a reference.
+- For an `Entry` the UI already has, it requests resource bytes only when the
+  `Entry` has a reference.
 - The UI supplies no local path to open a resource.
 - PDF viewing works as before, inline and in an external viewer.
 
-## Remaining work
+## Out of scope
 
-- Decide how a bare URL from a link or the address bar, which has no object yet,
-  finds a stored resource.
+- A URL from a link or the address bar, for which the UI has no `Entry` yet. It finds a
+  stored resource as it does today.
 
 ## References
 

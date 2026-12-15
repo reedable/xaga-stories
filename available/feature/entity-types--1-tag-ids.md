@@ -4,7 +4,7 @@
 
 Tag IDs are looked up after an Entry is read, just before an indexing message is
 queued, and travel beside the Article. Make them part of `Entry` and
-`Annotation`, set when the object is built.
+`Annotation`, set when the `Entry` or `Annotation` is built.
 
 ### Evidence and examples
 
@@ -22,7 +22,7 @@ queued, and travel beside the Article. Make them part of `Entry` and
 
 ## Sequencing
 
-Part 1 of `record-types`. Part 2 follows.
+Part 1 of `entity-types`. Part 2 follows.
 
 ## Requirements
 
@@ -38,9 +38,9 @@ Part 1 of `record-types`. Part 2 follows.
 - A name the registry does not know, such as one added in an external editor,
   has no ID until recovery registers it. Reading a file does not register it and
   does not fail on it.
-- No indexing message carries tag IDs beside its domain object.
-- A queued object cannot recreate a retired tag name. Rename, merge and delete
-  corrections apply to the IDs on the object.
+- No indexing message carries tag IDs beside its entity.
+- A queued entity cannot recreate a retired tag name. Rename, merge and delete
+  corrections apply to the IDs on the entity.
 - Library files keep readable tag names. The library storage model is unchanged.
 - The payload sent to the UI includes the tag IDs, and the UI `Entry` and
   `Annotation` types carry them.

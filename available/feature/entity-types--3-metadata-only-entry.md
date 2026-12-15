@@ -1,14 +1,14 @@
-# Metadata-only entries travel as Entry
+# Metadata-only articles travel as Entry
 
 ## Summary
 
-Feed discovery and bookmark import pass an `Article` for an entry that has only
+Feed discovery and bookmark import pass an `Article` for an article that has only
 metadata. `Article` is defined as a loaded, content-bearing Entry. Pass an
 `Entry` when metadata is all there is.
 
 ### Evidence and examples
 
-- Both create entries through `write_initial_entry`, which writes frontmatter
+- Both create articles through `write_initial_entry`, which writes frontmatter
   only and returns the `Article` read from that file
   (`crates/xaga-core/src/persistence/entries.rs:185-238`).
 - Bookmark import returns `added: Vec<Article>`
@@ -20,16 +20,16 @@ metadata. `Article` is defined as a loaded, content-bearing Entry. Pass an
 
 ## Sequencing
 
-Part 3 of `record-types`, after part 2.
+Part 3 of `entity-types`, after part 2.
 
 ## Requirements
 
 - Feed discovery and bookmark import return and queue `Entry`.
 - `Payload` gains an `Entry` variant.
-- A metadata-only entry is persisted and indexed as it is today, including its
+- A metadata-only article is persisted and indexed as it is today, including its
   read status, color and tags.
 - An `Entry` in the payload builds no annotation rows.
-- Recovery sends a saved record with an empty body and no annotations as
+- Recovery sends a saved article with an empty body and no annotations as
   `Entry`.
 
 ## References
