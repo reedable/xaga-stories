@@ -5,8 +5,8 @@
 Compare the Sidebar filter with the EntityList filter after EntityList
 supports combined text and tag filtering. Identify where their scope,
 controls, or behavior could confuse users, and determine whether either
-filter needs redesign. Review the related Tag and Topic browsing and
-assignment workflows together.
+filter needs redesign. Review the related Tag and Topic browsing workflows
+and Tag assignment together.
 
 ## Sequencing
 
@@ -21,9 +21,9 @@ lands so the review reflects the implemented interaction.
 - Use concrete workflows, including finding a Feed in the Sidebar and
   narrowing the articles inside it in EntityList. Identify inconsistencies
   that affect those workflows and differences that help communicate scope.
-- Compare how users browse and assign Tags and Topics. Consider opening a
-  Topic directly from an article or annotation Inspector and explain how
-  navigation and membership changes would be distinguished.
+- Compare how users browse Tags and Topics and how they assign Tags.
+  Consider opening a Topic directly from an article or annotation Inspector
+  and explain how navigation and Tag assignment would be distinguished.
 - Report the gaps and present options for keeping the current design or
   changing one or both filters. Explain the expected user benefit and
   trade-offs. Bring any proposed redesign to the user for decision before
