@@ -53,8 +53,8 @@ Start after `entity-types--1-tag-ids` has landed (PR #191, merged).
 
 ## Out of scope
 
-- Tags browsing (the Tags options in the header and the Tags section of the
-  Sidebar), whose collection is still queried by tag ID.
+- Tags browsing (the Tags options in the ListView header), whose collection is
+  still queried by tag ID.
 - Changing what the pills match or how they look.
 
 ## References
