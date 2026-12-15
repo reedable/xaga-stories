@@ -17,8 +17,8 @@ manual Topic associations to tags, and no operation adds an item to a Topic.
 
 ## Requirements
 
-- The Inspector offers a Topics view beside Related and Tags for the targets
-  that have a Related view.
+- The Inspector offers a Topics view beside Related and Tags for both of its
+  target kinds, Article and Annotation (`InspectorTarget` in `Inspector.tsx`).
 - The view lists Topics whose similarity to the inspected entity is at least
   the similarity threshold, ranked by similarity, using the Topics' stored
   embeddings.
