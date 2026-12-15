@@ -26,20 +26,28 @@ Part 1 of `record-types`. Part 2 follows.
 
 ## Requirements
 
-- Every `Entry` and `Annotation` carries the tag IDs of its tag names from the
-  moment it is built.
+- Every `Entry` and `Annotation` carries the tag IDs of its registered tag names
+  from the moment it is built. This includes an `Entry` built from an index
+  row, which takes the IDs the row holds.
+- Tag names and tag IDs are separate lists, not name/ID pairs. No code needs to
+  know which ID belongs to which name, so do not rely on their order.
+- Tags that are not known are represented as `Unknown`, not `None`. `Unknown`
+  differs from an empty list, which means there are no tags.
+- An `Entry` parsed from a feed or a bookmarks file has `Unknown` tags and tag
+  IDs. It is not looked up in the library while it is parsed.
+- A name the registry does not know, such as one added in an external editor,
+  has no ID until recovery registers it. Reading a file does not register it and
+  does not fail on it.
 - No indexing message carries tag IDs beside its domain object.
 - A queued object cannot recreate a retired tag name. Rename, merge and delete
   corrections apply to the IDs on the object.
 - Library files keep readable tag names. The library storage model is unchanged.
-- The payload sent to the UI does not gain tag IDs.
+- The payload sent to the UI includes the tag IDs, and the UI `Entry` and
+  `Annotation` types carry them.
 - Update the tag storage document and the `Entry.tags` comment.
 
 ## Remaining work
 
-- Decide what an object holds for a name the registry does not know. Registering
-  a name requires the library writer, which read-only mode does not have
-  (`crates/xaga-core/src/library_writer/operations.rs:642-649`).
 - Measure the cost of looking up IDs on every read at the design scale.
 
 ## References
@@ -50,4 +58,5 @@ Part 1 of `record-types`. Part 2 follows.
 - `crates/xaga-core/src/embeddings/service.rs`
 - `crates/xaga-core/src/recovery/`
 - `src-tauri/src/lib.rs`
+- `src/types.ts`
 - `docs/architecture/library/tags.md`
