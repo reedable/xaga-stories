@@ -25,13 +25,21 @@ Part 2 of `record-types`, after part 1. Parts 3 and 6 follow.
 - The message enum is named `Message`.
 - A `Feed` is handled the same way as a `Topic`: `Upsert` writes its row without
   computing a vector, then queues `Embed`. Recovery does the same.
+- `Feed` messages use these priorities:
+
+  | When     | `Upsert`    | `Embed`     |
+  | -------- | ----------- | ----------- |
+  | Add      | Interactive | Interactive |
+  | Edit     | Interactive | Interactive |
+  | Import   | Maintenance | Maintenance |
+  | Refresh  | Maintenance | Maintenance |
+  | Recovery | Maintenance | Maintenance |
+
 - Handling for `Article` and `Topic` is unchanged.
 - Update the documents and training lessons that name the old messages.
 
 ## Remaining work
 
-- Decide the priority of a `Feed` embedding. It runs at Regular today; a `Topic`
-  embedding always runs at Interactive.
 - Decide whether `SyncAnnotations`, which takes only an `Article`, keeps its
   name.
 
