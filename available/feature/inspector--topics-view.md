@@ -22,6 +22,7 @@ manual Topic associations to tags, and no operation adds an item to a Topic.
 - The view lists Topics whose similarity to the inspected article or
   annotation is at least the similarity threshold, ranked by similarity, using
   the Topics' stored embeddings. It lists every such Topic, with no maximum.
+  Each row shows the Topic's title only.
 - The similarity threshold is a read-only setting in `settings.json` (the
   `UserSettings` struct in `src-tauri/src/settings.rs`), 0.8 when absent. The
   view reads it from there and does not use `RELATED_THRESHOLD`. The setting
