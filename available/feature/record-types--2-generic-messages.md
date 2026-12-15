@@ -21,12 +21,15 @@ Part 2 of `record-types`, after part 1. Parts 3 and 6 follow.
 
 - `Upsert`, `UpsertBatch` and `Embed` replace the messages listed above.
 - The payload is one type with a variant each for `Article`, `Topic` and `Feed`.
-- Priority and handling for each type are unchanged.
+- A `Feed` is handled the same way as a `Topic`: `Upsert` writes its row without
+  computing a vector, then queues `Embed`. Recovery does the same.
+- Handling for `Article` and `Topic` is unchanged.
 - Update the documents and training lessons that name the old messages.
 
 ## Remaining work
 
-- Decide what `Upsert` does with a `Feed`, which has no upsert today.
+- Decide the priority of a `Feed` embedding. It runs at Regular today; a `Topic`
+  embedding always runs at Interactive.
 - Decide whether `SyncAnnotations`, which takes only an `Article`, keeps its
   name.
 - Name the payload type.
