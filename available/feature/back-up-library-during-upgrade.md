@@ -95,8 +95,8 @@ Checked against Xaga revision `994bb1225b1aca0cebaa4bf9d5fdaa337d7cd948`.
   the user has is to close the app.
 - The archive excludes `.xaga`.
 - The archive expands into a single folder named `<name>-<version>-<ts>/`.
-- The backup does not follow symlinks, ignores special files, and ignores
-  unreadable files.
+- The backup does not follow symlinks, ignores special files, and silently
+  skips unreadable files.
 - The backup runs while the library write lock is held, before any conversion
   starts.
 - If the archive's `.tgz` name already exists, the backup fails and the dialog
