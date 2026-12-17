@@ -52,15 +52,15 @@ has landed.
   filter.
 - The count changes when an article gains or loses its Saved state, through
   the path that updates the unread count when read status changes.
-- Measure the cost of computing the count at the design scale, using the
-  benchmark that covers the affected behavior
-  (`docs/development/verification.md`, "Design-scale benchmarks"). Record the
-  result in `docs/architecture/runtime/design_scale.md`.
 - Update the documents that describe the counts, including "Unread counts" in
-  `docs/architecture/library/organization_model.md`, and give the capture
-  platform's fixtures a Saved count. Run the checks required by
-  [UI and UX testing](../../../../xaga/main/docs/conventions/testing/ui_testing.md).
+  `docs/architecture/library/organization_model.md`.
 - The change does not alter the library storage model.
+
+## Compliance
+
+- Follow the [accessibility principle](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md)
+  and the [Design Scale](../../../../xaga/main/docs/architecture/runtime/design_scale.md)
+  architecture document. This story does not repeat them.
 
 ## Out of scope
 

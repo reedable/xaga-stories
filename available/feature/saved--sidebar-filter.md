@@ -42,12 +42,15 @@ has landed.
 - Tag rows are unaffected, as they are by the unread checkbox.
 - The new state resets on library change, like `unreadOnly`.
 - The dialog's active-filter dot badge shows when the new checkbox is checked.
-- Update the documents that describe the Sidebar filter and give the capture
-  platform's fixtures Collections with and without Saved items. Run the checks
-  required by
-  [UI and UX testing](../../../../xaga/main/docs/conventions/testing/ui_testing.md).
+- Update the documents that describe the Sidebar filter.
 - The ListView's All/Saved/Unread filter is not changed, and nothing moves
   between the ListView and the Sidebar.
+
+## Compliance
+
+- Follow the [accessibility principle](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md)
+  and the [Design Scale](../../../../xaga/main/docs/architecture/runtime/design_scale.md)
+  architecture document. This story does not repeat them.
 
 ## Out of scope
 

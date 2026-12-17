@@ -54,16 +54,13 @@ manual Topic associations to tags, and no operation adds an item to a Topic.
 - Update the Inspector and ListView architecture documents, the User Guide,
   training, and the "Topics view" row in the Xaga terminology table, which
   currently describes a tab for choosing Topics.
-- Add browser integration coverage for the view, and run the checks required by
-  [UI and UX testing](../../../../xaga/main/docs/conventions/testing/ui_testing.md).
 - The change does not alter the library storage model.
 
 ## Compliance
 
-- Accessibility: the view is usable by keyboard and screen reader, keeps focus
-  visible and in a meaningful order, and does not rely on color alone. Verify
-  these with the affected workflow. See the
-  [accessibility principle](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md).
+- Follow the [accessibility principle](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md)
+  and the [Design Scale](../../../../xaga/main/docs/architecture/runtime/design_scale.md)
+  architecture document. This story does not repeat them.
 
 ## Out of scope
 

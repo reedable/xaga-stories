@@ -33,19 +33,17 @@ ListView carries.
   merge by either identity, as `list_tag_entity_groups` does.
 - Remove the `entityIds` argument of `listTagEntities` and
   `list_tag_entity_groups_in_scope` when no other caller uses it.
-- Measure the added size of the ListView payload and the ListView's memory at
-  the design scale with `file_backed_browsing_at_design_scale`
-  (`docs/development/verification.md`, "Design-scale benchmarks"), using
-  fixture articles that have tags. Record the result in
-  `docs/architecture/runtime/design_scale.md`.
 - Update "Filtering within a collection" in
   `docs/architecture/interface/list_view.md`, which describes the scoped tag
   query and its 1,024-ID limit, and the tag query scaling section of
   `docs/architecture/runtime/design_scale.md`.
-- Give the capture platform's list fixtures tag IDs, and extend the browser
-  tests for the pills. Run the checks required by
-  [UI and UX testing](../../../../xaga/main/docs/conventions/testing/ui_testing.md).
 - The change does not alter the library storage model.
+
+## Compliance
+
+- Follow the [accessibility principle](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md)
+  and the [Design Scale](../../../../xaga/main/docs/architecture/runtime/design_scale.md)
+  architecture document. This story does not repeat them.
 
 ## Out of scope
 
