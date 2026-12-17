@@ -41,6 +41,13 @@ manual Topic associations to tags, and no operation adds an item to a Topic.
 - The view shows distinct loading, empty, and unavailable states. Unavailable
   covers indexing off and embeddings not yet available. Related shows nothing
   in the empty and unavailable cases, so the Topics view does not copy it.
+- If the query for the view fails, the Inspector reports the failure through
+  the error sink, as it does for a failed lookup (`pushError` in
+  `Inspector.tsx`). The message follows the UI copy rules for errors in the
+  shared writing style.
+- The view reloads when the inspected article or annotation changes. It
+  refreshes on an embeddings change under the same condition as Related
+  (`refreshOnEmbeddingChange` in `Inspector.tsx`).
 - The selected Inspector view, its state, and its refresh when the inspected
   article or annotation changes follow the existing Inspector rules in
   [Inspector](../../../../xaga/main/docs/architecture/interface/article_inspector.md).
