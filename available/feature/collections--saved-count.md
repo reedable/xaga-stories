@@ -16,6 +16,10 @@ that a later story can filter collections by Saved.
   `crates/xaga-core/src/persistence/feeds.rs:546`, for a Topic in
   `src-tauri/src/commands/topics.rs:88`, and for a Site in
   `crates/xaga-core/src/query/sites.rs:12-28`.
+- A Feed's unread count joins the Feed's Atom entries with the unread article
+  IDs read from the index: `count_unread_feed_entries`
+  (`crates/xaga-core/src/atom.rs:807-809`) and `db.unread_ids()`
+  (`queries.rs:97`). Read state is not stored in the Atom file.
 - Saved is a color, a tag, or at least one annotation on the article
   (`SAVED_ENTRY` in `crates/xaga-core/src/embeddings/db/queries.rs:253`).
 
@@ -35,6 +39,9 @@ has landed.
   annotations the ListView shows for that collection under the Saved filter.
 - The count is computed in the same places as the unread count for each of the
   three collections.
+- For a Feed, the Saved article IDs are read from the index with the LanceDB
+  filter for Saved and joined with the Feed's Atom entries, as the unread IDs
+  are. The Atom file gains no data and the storage model does not change.
 - The count changes when an article gains or loses its Saved state, through
   the path that updates the unread count when read status changes.
 - Measure the cost of computing the count at the design scale, using the
