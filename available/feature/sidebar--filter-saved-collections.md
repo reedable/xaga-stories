@@ -17,8 +17,9 @@ Whether it later moves into the Sidebar is decided after this ships.
 - Topic, Feed and Site rows match on title and on `unreadCount > 0`
   (`src/components/sidebar/Sidebar.tsx:97-100`). Tag rows match on name only
   (`:360-363`).
-- Shortcuts keep entries and drop Shortcuts whose `unreadCount` is 0
-  (`src/utils/projectPinTree.ts:108-118`).
+- Shortcuts keep articles and drop Shortcuts whose `unreadCount` is 0
+  (`src/utils/projectPinTree.ts:108-118`). A Shortcut to a Collection takes
+  its count from the Collection (`:77-80`).
 - No type carries a Saved count today.
 
 ## Sequencing
@@ -34,6 +35,10 @@ has landed.
   count is 0.
 - When both checkboxes and the text filter are set, a Collection must satisfy
   all of them, as the text filter and the unread checkbox combine today.
+- A Shortcut to a Feed, Topic or Site is hidden when that Collection's Saved
+  count is 0, as the unread checkbox hides it on `unreadCount`. A group of
+  Shortcuts is hidden when none of its children remain. Shortcuts to articles,
+  Smart folders, Tags and History stay visible.
 - Tag rows are unaffected, as they are by the unread checkbox.
 - The new state resets on library change, like `unreadOnly`.
 - The dialog's active-filter dot badge shows when the new checkbox is checked.
@@ -43,12 +48,6 @@ has landed.
   [UI and UX testing](../../../../xaga/main/docs/conventions/testing/ui_testing.md).
 - The ListView's All/Saved/Unread filter is not changed, and nothing moves
   between the ListView and the Sidebar.
-
-## Decisions needed
-
-- Shortcuts have no Saved count (counts for Shortcuts are out of scope in the
-  Saved count story). Under the new checkbox, should Shortcuts stay visible,
-  or does this story give them a Saved count?
 
 ## Out of scope
 

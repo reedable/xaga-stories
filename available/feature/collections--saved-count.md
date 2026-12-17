@@ -58,7 +58,9 @@ has landed.
 
 - Showing the Saved count in the Sidebar.
 - Filtering the Sidebar by the Saved count.
-- Counts for All items and for Shortcuts.
+- Counts for All items.
+- Separate counts for Shortcuts. A Shortcut to a Feed, Topic or Site reads the
+  Collection's count.
 
 ## References
 
