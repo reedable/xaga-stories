@@ -23,9 +23,9 @@ that a later story can filter collections by Saved.
 
 - Each Feed, Topic and Site carries a Saved count beside its entry count and
   unread count, in the Rust types, the payloads and the UI types.
-- The count is the number of the collection's articles that are Saved, each
-  counted once, with the same definition of Saved as the ListView's Saved
-  filter.
+- The count is the number of articles and annotations that are Saved in the
+  collection, each counted once. It equals the number of articles and
+  annotations the ListView shows for that collection under the Saved filter.
 - The count is computed in the same places as the unread count for each of the
   three collections.
 - The count changes when an article gains or loses its Saved state, through
@@ -44,7 +44,6 @@ that a later story can filter collections by Saved.
 
 - Showing the Saved count in the Sidebar.
 - Filtering the Sidebar by the Saved count.
-- Counting annotations.
 - Counts for All items and for Shortcuts.
 
 ## References
