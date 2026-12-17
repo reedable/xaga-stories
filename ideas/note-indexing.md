@@ -15,7 +15,7 @@ them.
 
 ## Sequencing
 
-After `entity-types` part 2. Saving Notes must also exist first.
+Implement saving Notes first.
 
 ## Requirements
 

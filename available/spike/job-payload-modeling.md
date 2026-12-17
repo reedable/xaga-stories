@@ -13,11 +13,6 @@ content-carrying messages contribute to fresh-recovery memory growth.
 `ContinueTagConversion`, `SyncBookmark` and `ReconcileArticleTrash` carry raw
 `String` IDs (`crates/xaga-core/src/embeddings/service.rs:55-173`).
 
-## Sequencing
-
-Start after [`entity-types` part 2](../feature/entity-types--2-generic-messages.md),
-which settles the messages that carry domain objects.
-
 ## Requirements
 
 - Carry authoritative objects when work depends on the producer's committed view
@@ -33,7 +28,7 @@ which settles the messages that carry domain objects.
 - Classify each message that carries IDs or state by authoritative input,
   mutation intent, and required consumer state.
 - Identify raw identifiers that should become typed relationship payloads.
-- Revisit the decisions of `entity-types` part 2 where this classification calls
+- Revisit the decisions in [the indexing message PR](https://github.com/reedable/xaga/pull/192) where this classification calls
   them into question.
 - Coordinate the payload rule with bounded fresh-recovery dispatch.
 - Present the model and migration cost for decision.

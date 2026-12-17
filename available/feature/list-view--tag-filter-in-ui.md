@@ -22,10 +22,6 @@ ListView carries.
   (`src/platform/native/payloads.ts:198-209`) have no tag IDs, so
   `toListEntity` builds them without `tagIds`.
 
-## Sequencing
-
-Start after `entity-types--1-tag-ids` has landed (PR #191, merged).
-
 ## Requirements
 
 - Every article and annotation that a ListView query returns carries its tag
@@ -61,6 +57,6 @@ Start after `entity-types--1-tag-ids` has landed (PR #191, merged).
 
 - [ListView data loading](../../../../xaga/main/src/components/list/useEntityListData.ts)
 - [List payload schema](../../../../xaga/main/src/platform/native/payloads.ts)
-- [Tag IDs on Entry and Annotation](../../active/feature/entity-types--1-tag-ids.md)
+- [Tag IDs on Entry and Annotation](https://github.com/reedable/xaga/pull/191)
 - [ListView behavior](../../../../xaga/main/docs/architecture/interface/list_view.md)
 - [Design scale](../../../../xaga/main/docs/architecture/runtime/design_scale.md)
