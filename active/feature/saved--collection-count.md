@@ -4,8 +4,8 @@
 
 Each Feed, Topic and Site carries an unread count and an entry count. Add a
 Saved count, computed and kept current the same way as the unread count, so
-that a later story can filter collections by Saved. A pinned Tag, Smart folder
-or History period gets a Saved count as well, so Shortcuts can be filtered.
+that a later story can filter collections by Saved. A pinned Tag or Smart folder
+gets a Saved count as well, so Shortcuts can be filtered.
 
 ### Evidence and examples
 
@@ -47,9 +47,8 @@ has landed.
 - For a Feed, the Saved article IDs are read from the index with the LanceDB
   filter for Saved and joined with the Feed's Atom entries, as the unread IDs
   are. The Atom file gains no data and the storage model does not change.
-- A pinned Tag, Smart folder and History period each carry a Saved count: the
-  number of articles and annotations the ListView shows for it under the Saved
-  filter.
+- A pinned Tag and Smart folder each carry a Saved count: the number of
+  articles and annotations the ListView shows for it under the Saved filter.
 - The count changes when an article gains or loses its Saved state, through
   the path that updates the unread count when read status changes.
 - Update the documents that describe the counts, including "Unread counts" in
@@ -68,6 +67,9 @@ has landed.
 - Counts for All items.
 - Separate counts for Shortcuts to a Feed, Topic or Site, which read the
   Collection's count.
+- A Saved count for a pinned History period. Counting one walks the period's
+  visit files and reads each visited article, and its cost is unmeasured at the
+  design target.
 
 ## References
 
