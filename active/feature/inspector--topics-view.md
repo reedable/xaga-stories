@@ -38,9 +38,9 @@ manual Topic associations to tags, and no operation adds an item to a Topic.
   - When the Inspector is in a drawer, the drawer closes.
   - When the Inspector is inline, nothing closes.
 - The view has no control that assigns, removes, or edits Topic membership.
-- The view shows distinct loading, empty, and unavailable states. Unavailable
-  covers indexing off and embeddings not yet available. Related shows nothing
-  in the empty and unavailable cases, so the Topics view does not copy it.
+- With document indexing on, the view shows distinct loading, empty, and
+  unavailable states. Unavailable covers embeddings not yet available.
+  With document indexing off, the Inspector remains hidden.
 - If the query for the view fails, the Inspector reports the failure through
   the error sink, as it does for a failed lookup (`pushError` in
   `Inspector.tsx`). The message follows the UI copy rules for errors in the
