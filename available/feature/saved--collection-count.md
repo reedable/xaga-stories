@@ -4,7 +4,8 @@
 
 Each Feed, Topic and Site carries an unread count and an entry count. Add a
 Saved count, computed and kept current the same way as the unread count, so
-that a later story can filter collections by Saved.
+that a later story can filter collections by Saved. A pinned Tag, Smart folder
+or History period gets a Saved count as well, so Shortcuts can be filtered.
 
 ### Evidence and examples
 
@@ -20,6 +21,10 @@ that a later story can filter collections by Saved.
   IDs read from the index: `count_unread_feed_entries`
   (`crates/xaga-core/src/atom.rs:807-809`) and `db.unread_ids()`
   (`queries.rs:97`). Read state is not stored in the Atom file.
+- A pinned Tag and a pinned History period carry `unreadCount: 0` and
+  `entryCount: 0` (`src/hooks/useShortcutTargets.ts:49-56`,
+  `src/readingHistory.ts:48-53`). A pinned Smart folder takes `unreadCount`
+  from its status (`useShortcutTargets.ts:36-41`).
 - Saved is a color, a tag, or at least one annotation on the article
   (`SAVED_ENTRY` in `crates/xaga-core/src/embeddings/db/queries.rs:253`).
 
@@ -42,6 +47,9 @@ has landed.
 - For a Feed, the Saved article IDs are read from the index with the LanceDB
   filter for Saved and joined with the Feed's Atom entries, as the unread IDs
   are. The Atom file gains no data and the storage model does not change.
+- A pinned Tag, Smart folder and History period each carry a Saved count: the
+  number of articles and annotations the ListView shows for it under the Saved
+  filter.
 - The count changes when an article gains or loses its Saved state, through
   the path that updates the unread count when read status changes.
 - Measure the cost of computing the count at the design scale, using the
@@ -59,7 +67,7 @@ has landed.
 - Showing the Saved count in the Sidebar.
 - Filtering the Sidebar by the Saved count.
 - Counts for All items.
-- Separate counts for Shortcuts. A Shortcut to a Feed, Topic or Site reads the
+- Separate counts for Shortcuts to a Feed, Topic or Site, which read the
   Collection's count.
 
 ## References

@@ -35,10 +35,10 @@ has landed.
   count is 0.
 - When both checkboxes and the text filter are set, a Collection must satisfy
   all of them, as the text filter and the unread checkbox combine today.
-- A Shortcut to a Feed, Topic or Site is hidden when that Collection's Saved
-  count is 0, as the unread checkbox hides it on `unreadCount`. A group of
-  Shortcuts is hidden when none of its children remain. Shortcuts to articles,
-  Smart folders, Tags and History stay visible.
+- A Shortcut to a Feed, Topic, Site, Smart folder, Tag or History period is
+  hidden when its Saved count is 0, as the unread checkbox hides it on
+  `unreadCount`. A group of Shortcuts is hidden when none of its children
+  remain. Shortcuts to articles stay visible.
 - Tag rows are unaffected, as they are by the unread checkbox.
 - The new state resets on library change, like `unreadOnly`.
 - The dialog's active-filter dot badge shows when the new checkbox is checked.
