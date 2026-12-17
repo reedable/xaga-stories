@@ -42,17 +42,27 @@ Land before `collections--saved-count`, which needs the definition.
 
 ## Requirements
 
-- The Rust layer has one authoritative definition of Saved for articles and
-  one for annotations. The documentation names where they are.
-- Every Rust place that decides Saved uses the authoritative definition: the
-  `Filterable` implementations, the Smart Folder and reading history checks,
-  and the code that builds annotation rows.
-- Every source that builds an `Entry` sets the inputs of the definition the
-  same way. A source that cannot know them says so, as `Unknown` tags do.
-- The LanceDB filter must remain a separate form of the rule. The
-  documentation says which form is authoritative, and a test checks that both
-  select the same articles and annotations for fixtures with a color, a tag,
-  an annotation, and none of them.
+- One module in `xaga-core` holds the rule for Saved and provides each form
+  the code needs. The current uses need these forms:
+  - Whether an `Entry` is Saved. Used by `ListEntity::from(Entry)`
+    (`types.rs:89`), the payload field `is_saved` (`domain.rs:268`), the
+    `Filterable` implementations (`query/filter.rs`), the Saved list built
+    from files (`query/entities.rs:152`), the Sites list (`query/sites.rs`),
+    and reading history (`library/reading_history.rs:361`).
+  - The LanceDB filter for Saved, used by `tag_predicate_for`
+    (`embeddings/db/queries.rs:304-312`) and so by the lists and tag queries
+    built on it.
+  - The Saved state of an annotation, now written as `is_saved: true` or
+    tested as a non-empty `reference` at the sites listed under Evidence.
+  The documentation names the module.
+- Every Rust place that decides Saved, including each one listed above, gets
+  the answer from that module.
+- Every source that builds an `Entry` sets the inputs of the rule the same
+  way. A source that cannot know them says so, as `Unknown` tags do.
+- The LanceDB filter must remain a separate form of the rule. The module says
+  which form is authoritative, and a test checks that both select the same
+  articles and annotations for fixtures with a color, a tag, an annotation,
+  and none of them.
 - No TypeScript code decides whether an article or annotation is Saved. The
   UI reads `isSaved` from the payload, which carries it for every article and
   annotation the ListView shows.
