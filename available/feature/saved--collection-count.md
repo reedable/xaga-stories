@@ -22,9 +22,9 @@ or History period gets a Saved count as well, so Shortcuts can be filtered.
   (`crates/xaga-core/src/atom.rs:807-809`) and `db.unread_ids()`
   (`queries.rs:97`). Read state is not stored in the Atom file.
 - A pinned Tag and a pinned History period carry `unreadCount: 0` and
-  `entryCount: 0` (`src/hooks/useShortcutTargets.ts:49-56`,
-  `src/readingHistory.ts:48-53`). A pinned Smart folder takes `unreadCount`
-  from its status (`useShortcutTargets.ts:36-41`).
+  `entryCount: 0` (`src/hooks/useShortcutTargets.ts:53-58`,
+  `src/readingHistory.ts:53-54`). A pinned Smart folder takes `unreadCount`
+  from its status (`useShortcutTargets.ts:41`).
 - Saved is a color, a tag, or at least one annotation on the article
   (`SAVED_ENTRY` in `crates/xaga-core/src/embeddings/db/queries.rs:253`).
 
