@@ -53,9 +53,10 @@ Paths are in the `develop` branch at `1f7660f1`.
 
 ## Sequencing
 
-Start after [Sidebar filter for Collections with Saved items](../../active/feature/saved--sidebar-filter.md)
-has landed on `main`. This story replaces the checkboxes it adds and uses its
-Saved counts.
+Branch from `develop`, which contains
+[Sidebar filter for Collections with Saved items](saved--sidebar-filter.md). This
+story replaces the checkboxes it adds and uses its Saved counts, so it must reach
+`main` after that story does.
 
 ## Requirements
 
