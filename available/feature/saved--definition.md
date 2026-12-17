@@ -38,7 +38,7 @@ change.
 
 ## Sequencing
 
-Land before `collections--saved-count`, which needs the definition.
+Land before `saved--collection-count`, which needs the definition.
 
 ## Requirements
 
@@ -84,4 +84,4 @@ Land before `collections--saved-count`, which needs the definition.
 - [Query filters](../../../../xaga/main/crates/xaga-core/src/query/filter.rs)
 - [ListView data loading](../../../../xaga/main/src/components/list/useEntityListData.ts)
 - [Organization model](../../../../xaga/main/docs/architecture/library/organization_model.md)
-- [Saved count for collections](collections--saved-count.md)
+- [Saved count for collections](saved--collection-count.md)

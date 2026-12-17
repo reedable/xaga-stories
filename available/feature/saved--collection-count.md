@@ -25,7 +25,7 @@ that a later story can filter collections by Saved.
 
 ## Sequencing
 
-Start after [One definition of Saved in the Rust layer](saved--single-definition.md)
+Start after [One definition of Saved in the Rust layer](saved--definition.md)
 has landed.
 
 ## Requirements

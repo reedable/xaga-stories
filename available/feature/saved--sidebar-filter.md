@@ -24,7 +24,7 @@ Whether it later moves into the Sidebar is decided after this ships.
 
 ## Sequencing
 
-Start after [Saved count for Feeds, Topics and Sites](collections--saved-count.md)
+Start after [Saved count for Feeds, Topics and Sites](saved--collection-count.md)
 has landed.
 
 ## Requirements

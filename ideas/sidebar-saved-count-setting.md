@@ -3,6 +3,6 @@
 The user chooses in settings whether the Sidebar shows each Collection's
 Saved count or its Unread count.
 
-Depends on [Saved count for Feeds, Topics and Sites](../available/feature/collections--saved-count.md).
+Depends on [Saved count for Feeds, Topics and Sites](../available/feature/saved--collection-count.md).
 
-- [Sidebar filter for Collections with Saved items](../available/feature/sidebar--filter-saved-collections.md)
+- [Sidebar filter for Collections with Saved items](../available/feature/saved--sidebar-filter.md)
