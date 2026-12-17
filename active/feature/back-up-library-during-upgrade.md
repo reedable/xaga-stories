@@ -134,6 +134,41 @@ Checked against Xaga revision `994bb1225b1aca0cebaa4bf9d5fdaa337d7cd948`.
   permitted for this story, for example adding `tar` and moving `flate2` from
   `[dev-dependencies]` to `[dependencies]` in `crates/xaga-core/Cargo.toml`.
 
+## Remaining work
+
+### Verification handoff
+
+Run the desktop smoke test on macOS in a logged-in test account with a working
+Xaga development environment. Fetch Xaga's
+`origin/feature/back-up-library-during-upgrade` and check out
+`4742856d64268d285aaa683e1f6199dd1534acc9`. Run `npm ci` and launch with
+`npm run dev`. Use disposable library copies. While Xaga is closed, set
+`library` in the test account's
+`~/Library/Application Support/xaga/settings.json` to the absolute path of
+the copy for each run.
+
+1. Open a supported older library with saved articles, reading state, tags,
+   pins, and an index. Choose **Backup and Upgrade**. Confirm the backup status
+   precedes conversion and the app reopens the upgraded copy. Use `tar -tzf`
+   on the sibling archive to confirm it has one top-level folder named with the
+   original version and local timestamp, contains the saved files, and excludes
+   `.xaga`. Extract it to a disposable location and confirm the manifest still
+   has the previous version. Check the reopened library retains the saved state.
+2. Open a fresh supported copy whose parent directory is writable only after
+   restoring its owner write permission. Before restoring it, choose
+   **Backup and Upgrade**. Verify the error leaves the source version and pending
+   target unchanged, and that the backup, regular upgrade, and read-only choices
+   are available. Restore the permission and retry the backup successfully.
+3. Open a version 0.17 library, then a nonempty library without version metadata.
+   Verify each dialog offers only **Quit**, rejects Escape and backdrop dismissal,
+   and keeps browsing and library switching unavailable.
+4. Complete the remaining appearance, lock-contention, newer-version, and
+   model-independence checks in Xaga’s
+   [desktop smoke procedure](https://github.com/reedable/xaga/blob/4742856d64268d285aaa683e1f6199dd1534acc9/docs/development/library_upgrade_verification.md).
+
+Record the commit, macOS version, pass or fail for each step, the archive listing,
+the manifest versions before and after, and the visible result of any failure.
+
 ## References
 
 - `src/components/sidebar/LibraryUpgradeControl.tsx`
