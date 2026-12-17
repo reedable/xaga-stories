@@ -19,10 +19,17 @@ that a later story can filter collections by Saved.
 - Saved is a color, a tag, or at least one annotation on the article
   (`SAVED_ENTRY` in `crates/xaga-core/src/embeddings/db/queries.rs:253`).
 
+## Sequencing
+
+Start after [One definition of Saved in the Rust layer](saved--single-definition.md)
+has landed.
+
 ## Requirements
 
 - Each Feed, Topic and Site carries a Saved count beside its entry count and
   unread count, in the Rust types, the payloads and the UI types.
+- The count uses the Saved rule from the module that story provides. It adds no
+  new definition of Saved.
 - The count is the number of articles and annotations that are Saved in the
   collection, each counted once. It equals the number of articles and
   annotations the ListView shows for that collection under the Saved filter.
