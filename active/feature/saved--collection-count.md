@@ -55,6 +55,11 @@ has landed.
 - Update the documents that describe the counts, including "Unread counts" in
   `docs/architecture/library/organization_model.md`.
 - The change does not alter the library storage model.
+- Measure at the design target the cost of a Smart Folder's Saved count when its
+  criteria set a read status. A count request for such a folder returns before
+  the corpus walk today (`crates/xaga-core/src/smart_folders.rs:440-442`), and
+  a Saved count cannot. Record the measurement, its conditions and its limits
+  in the Smart Folder section of `docs/architecture/runtime/design_scale.md`.
 
 ## Out of scope
 
