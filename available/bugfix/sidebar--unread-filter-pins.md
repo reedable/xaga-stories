@@ -22,12 +22,6 @@ articles. They should be hidden only when they have no unread items.
   the ListView would show no articles for it under the Unread filter.
 - The count that decides this changes when an article's read status changes.
 
-## Compliance
-
-- Follow the [accessibility principle](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md)
-  and the [Design Scale](../../../../xaga/main/docs/architecture/runtime/design_scale.md)
-  architecture document. This story does not repeat them.
-
 ## References
 
 - [Shortcut targets](../../../../xaga/main/src/hooks/useShortcutTargets.ts)

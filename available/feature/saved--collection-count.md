@@ -56,12 +56,6 @@ has landed.
   `docs/architecture/library/organization_model.md`.
 - The change does not alter the library storage model.
 
-## Compliance
-
-- Follow the [accessibility principle](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md)
-  and the [Design Scale](../../../../xaga/main/docs/architecture/runtime/design_scale.md)
-  architecture document. This story does not repeat them.
-
 ## Out of scope
 
 - Showing the Saved count in the Sidebar.

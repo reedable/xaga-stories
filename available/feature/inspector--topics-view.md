@@ -56,12 +56,6 @@ manual Topic associations to tags, and no operation adds an item to a Topic.
   currently describes a tab for choosing Topics.
 - The change does not alter the library storage model.
 
-## Compliance
-
-- Follow the [accessibility principle](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md)
-  and the [Design Scale](../../../../xaga/main/docs/architecture/runtime/design_scale.md)
-  architecture document. This story does not repeat them.
-
 ## Out of scope
 
 - Assigning an item to a Topic, or removing it from one.

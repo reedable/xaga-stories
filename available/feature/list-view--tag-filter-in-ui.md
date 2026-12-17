@@ -39,12 +39,6 @@ ListView carries.
   `docs/architecture/runtime/design_scale.md`.
 - The change does not alter the library storage model.
 
-## Compliance
-
-- Follow the [accessibility principle](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md)
-  and the [Design Scale](../../../../xaga/main/docs/architecture/runtime/design_scale.md)
-  architecture document. This story does not repeat them.
-
 ## Out of scope
 
 - Tags browsing (the Tags options in the ListView header), whose collection is

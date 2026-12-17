@@ -46,12 +46,6 @@ has landed.
 - The ListView's All/Saved/Unread filter is not changed, and nothing moves
   between the ListView and the Sidebar.
 
-## Compliance
-
-- Follow the [accessibility principle](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md)
-  and the [Design Scale](../../../../xaga/main/docs/architecture/runtime/design_scale.md)
-  architecture document. This story does not repeat them.
-
 ## Out of scope
 
 - Moving or removing the ListView's All/Saved/Unread filter.
