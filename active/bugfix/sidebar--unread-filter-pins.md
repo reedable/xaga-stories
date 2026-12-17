@@ -22,6 +22,25 @@ articles. They should be hidden only when they have no unread items.
   the ListView would show no articles for it under the Unread filter.
 - The count that decides this changes when an article's read status changes.
 
+## Remaining work
+
+### Verification handoff
+
+Verify commit `d08b92c0e99094d11e1997e95f9313da6f924f0e`, the head of
+`reedable/xaga` pull request 206 on branch `bugfix/sidebar--unread-filter-pins`.
+Environment: the macOS desktop test environment that `npm run verify:completion`
+requires, with dependencies installed (`npm ci`).
+
+1. Run `npm run verify:completion`. Expected: it completes with no failure. Record
+   the command's final output. Rust and native checks did not run in the
+   implementation session; no Rust or native code changed.
+2. In the running app with document indexing enabled, pin a Tag that has an
+   unread article and a History period that has visits (turn on reading history
+   first). Open **Sort and filter collections** and check **Show only collections
+   with unread items**. Expected: both shortcuts stay visible. Mark every article
+   carrying the Tag read. Expected: the Tag shortcut disappears after about a
+   second. Record what you saw for each shortcut.
+
 ## References
 
 - [Shortcut targets](../../../../xaga/main/src/hooks/useShortcutTargets.ts)
