@@ -111,6 +111,17 @@ typed values, so that no value can change a filter's meaning.
   security architecture documentation.
 - Existing behavior of the query paths is unchanged, and the full suite passes.
 
+Decisions made during implementation (2026-12-18):
+
+- LanceDB 0.33 accepts DataFusion expressions for queries and deletes. Its
+  `expr_to_sql_string` does not quote every value safely (a value with a
+  backslash before a quote escaped its literal), so Xaga never converts an
+  expression to text.
+- Filters are DataFusion expressions. Row counts use the Lance scanner with an
+  expression filter. Updates, including startup and upgrade updates of the whole
+  table, are a `merge_insert` on `id` of rows read with an expression filter. No
+  filter text remains outside tests.
+
 ### Documentation and measurement
 
 - Update "Smart Folder criteria" in `organization_model.md`, the User Guide
