@@ -6,7 +6,8 @@ After startup, 0.28.1-rc.1 keeps CPU usage high. Each Smart Folder count reads
 and parses every saved Entry file, and `SmartFoldersProvider` repeats the count
 for every folder after the notifications that background indexing emits
 continuously. Remove the Date range and Document type criteria from Smart
-Folders. The fix lands on `release/0.28.1`.
+Folders and evaluate Smart Folders with LanceDB. The 0.28.1 release cycle is
+abandoned: the fix lands on `develop` as library version 0.29.
 
 ### Evidence and examples
 
@@ -45,15 +46,28 @@ Folders. The fix lands on `release/0.28.1`.
   use `deny_unknown_fields` (`crates/xaga-core/src/smart_folders.rs:35-66`), so
   a store saved with `dateRange` or `documentType` fails to read if the fields
   are only removed.
+- Evaluated in LanceDB, Saved counts with a Read status or Color criterion took
+  189.3 and 88.3 seconds on two million rows, while the same criteria without
+  Saved took milliseconds. At 400,000 rows, reading `tags` and `items` for the
+  244,445 rows the `is_unread` bitmap index selects took 46 seconds; a full scan
+  that reads the same columns took under a second. The Saved LanceDB predicate
+  (`crate::saved::index_predicate`) needs `array_length(tags)` and
+  `array_length(items)`, so it reads those columns row by row whenever another
+  criterion uses a bitmap index.
 
 ## Requirements
 
 - Smart Folder criteria no longer include Date range or Document type. The
   Smart Folder dialog does not offer them, and evaluation does not apply them.
-- A saved Smart Folder that has a Date range or Document type still reads, and
-  evaluation ignores those criteria. The next write of
-  `metadata/smart-folders.json` omits them from every folder. The library
-  storage model does not change, and the library version does not increase.
+- The application version becomes 0.29.0-dev, and the library version 0.29.
+- Upgrading a library to 0.29 removes Date range and Document type from every
+  folder in `metadata/smart-folders.json`. Before the upgrade, a read-only 0.28
+  library still reads such a store, and evaluation ignores those criteria.
+- LanceDB derives an `is_saved` column with a bitmap index, and every Saved
+  LanceDB predicate uses it. Writable index startup adds the column to an
+  existing table and fills it for existing rows. Read-only queries on a table
+  without the column use the previous Saved LanceDB predicate. Saved counts
+  with a Read status or Color criterion do not read `tags` or `items`.
 - Smart Folder evaluation, for both counts and members, uses LanceDB queries
   instead of `walk::for_each_entry`. Tags, Read status, Colors, kind and Trash
   are LanceDB predicates. Unread and Saved counts without Topic criteria come
@@ -66,7 +80,7 @@ Folders. The fix lands on `release/0.28.1`.
 - Update the Smart Folder documentation, including the User Guide and
   `organization_model.md` ("Smart Folder criteria"), to remove both criteria.
   Update "Smart Folder shortcut counts" in `design_scale.md` to describe
-  evaluation with LanceDB.
+  evaluation with LanceDB. Record the 0.29 changes in `library_version.md`.
 
 ## References
 
