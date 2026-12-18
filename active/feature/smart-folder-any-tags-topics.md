@@ -118,9 +118,12 @@ Decisions made during implementation (2026-12-18):
   backslash before a quote escaped its literal), so Xaga never converts an
   expression to text.
 - Filters are DataFusion expressions. Row counts use the Lance scanner with an
-  expression filter. Updates, including startup and upgrade updates of the whole
-  table, are a `merge_insert` on `id` of rows read with an expression filter. No
-  filter text remains outside tests.
+  expression filter. Updates are a `merge_insert` on `id` of rows read with an
+  expression filter.
+- Deriving `is_saved` for a whole table uses one fixed expression with no values,
+  as before this story: batched `merge_insert` or delete-and-insert was estimated
+  at minutes for two million rows, against about 6 s. No other filter text remains
+  outside tests.
 
 ### Documentation and measurement
 
