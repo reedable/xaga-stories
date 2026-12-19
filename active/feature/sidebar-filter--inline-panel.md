@@ -102,6 +102,12 @@ v SHORTCUTS (4 of 81)              +
 - The **Move to…** dialog and the **Shortcut destination** dropdown list folders
   by name within each parent, with subfolders under their parent.
 
+### Tag row actions
+
+- A Sidebar tag row places its count where other collections do. Its actions
+  button takes the count's place on row hover, keyboard focus of the button, or
+  an open menu, as on shortcut rows.
+
 ### Documents
 
 - Update `docs/user_guide.md`, `docs/architecture/library/pins.md`,
