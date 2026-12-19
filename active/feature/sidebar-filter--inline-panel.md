@@ -99,6 +99,8 @@ v SHORTCUTS (4 of 81)              +
   selectable ListView header.
 - A folder's total does not place it above a shortcut. The stored pin order does
   not change.
+- The **Move to…** dialog and the **Shortcut destination** dropdown list folders
+  by name within each parent, with subfolders under their parent.
 
 ### Documents
 
