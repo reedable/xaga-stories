@@ -115,6 +115,11 @@ v SHORTCUTS (4 of 81)              +
   existing Topic, Feed, or Site form, and Shortcut for, which opens the shortcut
   destination dialog. Shortcut for is disabled in a read-only library.
 
+### History row actions
+
+- Each History row has the same actions button. Its menu has Shortcut for, which
+  replaces the pin button. Shortcut for is disabled in a read-only library.
+
 ### Documents
 
 - Update `docs/user_guide.md`, `docs/architecture/library/pins.md`,
