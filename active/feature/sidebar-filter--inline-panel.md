@@ -91,6 +91,15 @@ v SHORTCUTS (4 of 81)              +
 - Clearing the text removes the highlighting, including while the panel is
   hidden and the text changes by a change of library.
 
+### Shortcut order
+
+- At the top level of Shortcuts and inside every folder, shortcuts come before
+  folders. Each of the two groups keeps the current count or name order. This
+  applies under Unread, Saved, and All, and to the native Shortcuts menu and the
+  selectable ListView header.
+- A folder's total does not place it above a shortcut. The stored pin order does
+  not change.
+
 ### Documents
 
 - Update `docs/user_guide.md`, `docs/architecture/library/pins.md`,
@@ -111,8 +120,8 @@ Follow [Reedable's accessibility principle](https://github.com/reedable/reedable
 
 ## Out of scope
 
-- Changing what Unread, Saved, or the name filter matches, or how Collections
-  sort.
+- Changing what Unread, Saved, or the name filter matches.
+- Changing the order of the Topics, Feeds, History, Sites, or Tags sections.
 - Counts in the compact section selector.
 - Highlighting in the ListView or reading pane.
 - Changes to the All items icon or count, or to other row icons.
