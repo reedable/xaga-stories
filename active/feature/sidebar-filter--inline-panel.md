@@ -112,19 +112,31 @@ v SHORTCUTS (4 of 81)              +
 
 - Each row in the Topics, Feeds, and Sites sections has an actions button that
   behaves as the tag row button does. Its menu has Edit, which opens the
-  existing Topic, Feed, or Site form, and Shortcut for, which opens the shortcut
-  destination dialog. Shortcut for is disabled in a read-only library.
+  existing Topic, Feed, or Site form, and the shortcut action, which opens the
+  shortcut destination dialog. It is disabled in a read-only library.
 
 ### History row actions
 
-- Each History row has the same actions button. Its menu has Shortcut for, which
-  replaces the pin button. Shortcut for is disabled in a read-only library.
+- Each History row has the same actions button. Its menu has the shortcut
+  action, which replaces the pin button. It is disabled in a read-only library.
 
 ### Shortcut menu Edit
 
 - The actions menu of a Feed, Topic, or Site shortcut has Edit Feed, Edit
   Topic, or Edit Site, which opens the same form as the item's own row, beside
   Move to and Remove shortcut.
+
+### Shortcut wording
+
+- The shortcut action and its dialog title read Add “name” to Shortcuts, or Move
+  “name” in Shortcuts when the Collection already has a shortcut, on Topic, Feed,
+  Site, History, and Tag menus.
+
+### Tag edit and delete
+
+- A tag's menu offers Edit “name” and the shortcut action, not Delete. The Edit
+  tag dialog renames with Save and has Delete, which opens the existing
+  confirmation.
 
 ### Documents
 
