@@ -120,6 +120,12 @@ v SHORTCUTS (4 of 81)              +
 - Each History row has the same actions button. Its menu has Shortcut for, which
   replaces the pin button. Shortcut for is disabled in a read-only library.
 
+### Shortcut menu Edit
+
+- The actions menu of a Feed, Topic, or Site shortcut has Edit Feed, Edit
+  Topic, or Edit Site, which opens the same form as the item's own row, beside
+  Move to and Remove shortcut.
+
 ### Documents
 
 - Update `docs/user_guide.md`, `docs/architecture/library/pins.md`,
