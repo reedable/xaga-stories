@@ -108,6 +108,13 @@ v SHORTCUTS (4 of 81)              +
   button takes the count's place on row hover, keyboard focus of the button, or
   an open menu, as on shortcut rows.
 
+### Topic, Feed, and Site row actions
+
+- Each row in the Topics, Feeds, and Sites sections has an actions button that
+  behaves as the tag row button does. Its menu has Edit, which opens the
+  existing Topic, Feed, or Site form, and Shortcut for, which opens the shortcut
+  destination dialog. Shortcut for is disabled in a read-only library.
+
 ### Documents
 
 - Update `docs/user_guide.md`, `docs/architecture/library/pins.md`,
