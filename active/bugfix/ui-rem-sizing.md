@@ -65,20 +65,6 @@ text stays legible and meaning is preserved when users change text size.
 
 - Check the title bar natively at 24px.
 
-## Out of scope
-
-- A zoom or interface text size control.
-- Article content in the reading pane (`src/text/buildEntryHtml.ts`) and its
-  appearance settings, which the user already controls in px.
-
-## Remaining work
-
-- Narrowest window: at a 24px root size in a 320px window, the 15rem Sidebar is
-  wider than the window, so Refresh and the add buttons are cut off and the
-  other columns are off-screen. The columns have rem widths and do not collapse
-  with window width. Needs a decision on the layout behavior.
-- Check the title bar natively at 24px.
-
 ## References
 
 - [App layout](../../../../xaga/main/docs/architecture/interface/app_layout.md)
