@@ -46,12 +46,6 @@ v TOPICS (3 of 40)
     Travel                        2
 ```
 
-## Sequencing
-
-This story builds on the inline Sidebar filter panel, which is on Xaga `main`.
-Its story is
-[sidebar-filter--inline-panel](../../active/feature/sidebar-filter--inline-panel.md).
-
 ## Requirements
 
 - The filter panel has a separate context input between the All, Saved, and
