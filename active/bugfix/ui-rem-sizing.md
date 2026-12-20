@@ -36,7 +36,8 @@ Paths are in the `main` branch at `765fb68d`.
 - At a 24px root size, text, icons, controls, and their spacing grow together.
   Nothing is clipped or overlapping, and every control stays reachable in the
   Sidebar, ListView, reading pane controls, Inspector, dialogs, and settings,
-  including at the narrowest window size.
+  in a window large enough for that size. The highest supported magnification is
+  a 320 by 256 window at a 16px root size.
 - These stay in px: borders, focus outlines and their offsets, corner radii, and
   the title bar space reserved for the macOS window controls, which do not scale.
 - Sizes measured or positioned in JavaScript remain correct at a 24px root size,
@@ -52,6 +53,16 @@ text stays legible and meaning is preserved when users change text size.
 - Cover scaling with browser tests that set a 24px root font size and check the
   surfaces listed above.
 - Compare the interface at 16px before and after.
+- Check the title bar natively at 24px.
+
+## Out of scope
+
+- A zoom or interface text size control.
+- Article content in the reading pane (`src/text/buildEntryHtml.ts`) and its
+  appearance settings, which the user already controls in px.
+
+## Remaining work
+
 - Check the title bar natively at 24px.
 
 ## Out of scope
