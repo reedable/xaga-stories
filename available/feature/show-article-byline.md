@@ -4,7 +4,8 @@
 
 Show the credited author names and publisher's publication date beneath the
 article title in the HTML Reader when either field is available. Use the same
-byline in Summary and Article views.
+byline in Summary and Article views. Feed entries and articles saved directly
+from webpages can have either field, both fields, or neither.
 
 ### Evidence and examples
 
@@ -21,6 +22,9 @@ the person's email slot and uses `author` as a placeholder name. It maps
 
 ## Requirements
 
+- Retrieve available byline metadata for the article being opened. For Feed
+  entries, use locally saved item metadata. For articles saved directly from
+  webpages, use any byline fields already available on the saved article.
 - Use the Article's publisher-stated publication timestamp for the byline.
   Omit the date when it is absent or invalid. Update time and first-seen time
   serve as effective Entry dates only.
@@ -30,8 +34,11 @@ the person's email slot and uses `author` as a placeholder name. It maps
   and parser placeholder names.
 - Show both fields when available, the single available field when the other
   is missing, and omit the byline when both are missing. Verify these cases
-  in both Reader views, including when opening a previously saved article with
-  metadata available locally. Opening saved content must work offline.
+  in both Reader views. Cover a previously saved Feed entry with both fields,
+  a Feed entry with either field alone, an Atom entry or RSS item with neither
+  usable field, and a standalone saved webpage with no byline metadata.
+  Missing metadata leaves the article readable with no placeholder or error.
+  Opening saved content must work offline.
 - If implementation changes the library storage model, increment the minor
   version while Xaga is at major version zero.
 
