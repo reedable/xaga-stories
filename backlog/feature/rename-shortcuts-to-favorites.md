@@ -25,10 +25,10 @@ interface, semantic vocabulary, documentation, and code.
 
 ## Remaining work
 
-Decide which compatibility-sensitive names should be retained at storage,
-navigation state, and IPC boundaries and which, if any, require migration.
-An approved change to the library storage model requires a minor-version
-increment while Xaga remains at major version zero.
+Decide whether saved navigation state and IPC names such as `shortcutId`
+and shortcut commands should be renamed or retained for compatibility.
+Renaming the library store requires a minor-version increment while Xaga
+remains at major version zero.
 
 ## References
 
