@@ -1,23 +1,24 @@
-# Exclude Topics from Inspector Related results
+# Exclude Topics and Feeds from Inspector Related results
 
 ## Summary
 
 The Inspector has separate **Related** and **Topics** tabs. Related currently
-queries for similar entities without restricting the result kind. Show similar
-Topics in the dedicated Topics tab and exclude them from Related.
+queries for similar entities without restricting the result kind. Exclude
+Topics and Feeds from Related. Similar Topics belong in the dedicated Topics
+tab.
 
 ## Requirements
 
-- Exclude Topic results from Related for every Inspector target, including
+- Exclude Topic and Feed results from Related for every Inspector target, including
   Articles, stored PDFs with an Entry, and Annotations, in both inline and
   drawer presentations where supported.
 - Apply the exclusion before the 12-result limit. Preserve the existing
   similarity cutoff, ranking, and selection behavior for eligible items,
   including Articles and Annotations.
-- Verify with indexed data containing a Topic that ranks above an eligible
-  Related item. Confirm that the Topic is absent from Related and does not take
-  a slot from an eligible match. Confirm that a Topic meeting the Topics tab's
-  own threshold still appears there.
+- Verify with indexed data containing a Topic and a Feed that would otherwise
+  rank in the top 12, plus at least 12 eligible matches. Confirm that Related
+  shows 12 eligible matches in similarity order. Confirm that a Topic meeting
+  the Topics tab's own threshold still appears there.
 
 ## References
 
