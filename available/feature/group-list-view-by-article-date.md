@@ -2,9 +2,11 @@
 
 ## Summary
 
-When a Topic ListView uses **Sort by most recent**, group its rows by calendar
-date and keep the current date heading visible while scrolling. This includes
-the automatic use of the date sort while relevance ranking is unavailable.
+In every ListView already ordered newest first by effective date, group rows by
+calendar date and keep the current date heading visible while scrolling. This
+covers collections with implicit date ordering, including Feeds, Sites, All
+items, Tags, and Smart Folders, and Topics using **Sort by most recent**,
+including when that sort is the fallback while relevance ranking is unavailable.
 
 ## Requirements
 
@@ -18,15 +20,17 @@ the automatic use of the date sort while relevance ranking is unavailable.
   while the heading is pinned.
 - Switching to **Sort by most relevant** removes the date headings. Switching
   back restores them. Recompute groups for the displayed rows when the
-  collection or filter changes.
+  collection or filter changes. Views with other orderings keep their existing
+  presentation.
 - Preserve selection, keyboard navigation across date boundaries, and scroll
   restoration by row identity. A restored date-sorted startup view shows the
   same headings as a live view for the same visible rows. Keep virtualized
   rendering for the live list.
-- Verify the behavior with rows on both sides of local midnight, more than one
-  row on the same day, different years, undated rows, and a filter that removes
-  a whole group. Update the ListView behavior documentation, User Guide, and
-  training where they describe the affected view.
+- Verify grouping in a Topic using each sort option and a collection with
+  implicit date ordering. Exercise rows on both sides of local midnight, more
+  than one row on the same day, different years, undated rows, and a filter
+  that removes a whole group. Update the ListView behavior documentation, User
+  Guide, and training where they describe the affected views.
 
 ## Compliance
 
@@ -38,13 +42,6 @@ remains visible when moving between rows beneath the sticky heading.
 
 Changes to timestamps, sorting, and collection membership. Reading History
 uses visit order, and article detail lists use passage order.
-
-## Remaining work
-
-Confirm whether grouping applies only to Topics, where users see the
-**Sort by most recent** control, or to every collection that already sorts its
-rows by effective date. Applying it to all date-sorted collections would also
-cover views such as Feeds, Sites, and All items, which have no sort control.
 
 ## References
 
