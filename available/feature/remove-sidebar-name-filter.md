@@ -3,9 +3,10 @@
 ## Summary
 
 Remove the **Filter collections** text input from the Sidebar filter panel, with
-the behavior that depends on it: narrowing the Sidebar by Collection name,
-highlighting the matching text in names, and the clear control. The panel keeps
-the All, Saved, and Unread choice.
+the clear control. The panel keeps the All, Saved, and Unread choice and the
+**Filter library** input. **Filter library** takes over what the removed input
+did: its words also narrow the Sidebar by Collection name and highlight the
+matching text in names. The Sidebar shows the union of the two results.
 
 ### Evidence and examples
 
@@ -15,7 +16,8 @@ Paths are in Xaga `main`.
   `src/components/sidebar/SidebarFilterPanel.tsx`. Its test ids are
   `filter-collections` and `clear-collection-filter`.
 - `Sidebar.tsx` matches Collection titles against the text (`nameFilter`) and
-  provides it to `HighlightedName` through `NameHighlightContext`.
+  provides it to `HighlightedName` through `NameHighlightContext`, which holds
+  one string. **Filter library** can hold several words.
 - `AppLayout.tsx` holds the text through `useNameFilter`. It resets when the
   library changes.
 - `SidebarFilterControl.tsx` counts a non-empty text as an active filter, which
@@ -26,20 +28,45 @@ Paths are in Xaga `main`.
 
 ## Requirements
 
-- The filter panel shows only the All, Saved, and Unread choice, and the context
-  input **Filter library**, added in [Xaga PR #221](https://github.com/reedable/xaga/pull/221).
-- No code path filters or highlights Sidebar names by typed text. Remove the
-  name-filter state, props, hook, highlight context, and their tests.
+- The filter panel shows only the All, Saved, and Unread choice, and the
+  **Filter library** input, added in [Xaga PR #221](https://github.com/reedable/xaga/pull/221).
+- No code path takes text from the removed input. Remove its state, props, hook,
+  and their tests.
+- The words of **Filter library** also match Collection names. A name matches when
+  it contains every word, ignoring case, as the removed input matched. A chosen
+  tag is not a word, takes no part in name matching, and does not narrow names.
+  With no words, no name matches.
+- A Collection is shown when it passes the existing library filter, or its name
+  matches. The name match ignores tags and the All, Saved, and Unread choice. A
+  Collection shown only for its name appears under every choice, including
+  Unread and Saved, and under any chosen tag.
+- A Collection's number and the list it opens follow the choice and the library
+  filter, never its name. A Collection shown only for its name can show 0 and
+  open an empty list. The number still equals the items its list shows.
+- Collections keep the order of the existing library filter: number, descending,
+  then name.
+- Names in the Sidebar sections highlight every case-insensitive occurrence of
+  each word, including group names, as they now do for the removed text. A
+  Collection shown for its items can have no highlight. With no words, nothing
+  is highlighted.
+- Replace the single-string `NameHighlightContext` and the match logic in
+  `HighlightedName` so that they take several words. Keep their tests, extended
+  to several words, overlapping occurrences, and case folding that changes
+  length.
 - Section headers read `matched of total` only when the All, Saved, or Unread
-  choice, or the context, filters Collections.
+  choice, or the library filter, filters Collections. Matched counts the union.
 - The filter button's dot and accessible name reflect only the choice and the
-  context.
+  library filter.
 - Opening the panel with the button focuses the first control in the panel. Escape
   still closes the panel and returns focus to the button.
 - Update `docs/user_guide.md` and `docs/architecture/library/pins.md`, and any
   training lesson that mentions the input.
 - Remove references to the input from the remaining documents that describe the
   panel.
+- Restore the Cocoa selector `description` in `src-tauri`, which the summary
+  rename changed to `summary`. The native GUI suite stops at
+  `src-tauri/tests/webview_policy.rs` until it is restored, and so blocks
+  `npm run verify:completion` for this story.
 
 ## Compliance
 
@@ -48,20 +75,21 @@ Follow [Reedable's accessibility principle](https://github.com/reedable/reedable
 - After the input is removed, keyboard focus order in the panel stays logical and
   focus moves to a control that exists when the panel opens.
 
-### Native WebView verification
-
-On the code shipped in Xaga PR #221, the native collection filter menu test
-passed. The native GUI suite then stopped in
-`src-tauri/tests/webview_policy.rs` because the summary rename changed the
-Objective-C selector `description` to `summary`. Restore the Cocoa selector
-`description`, then run `npm run verify:completion` on the final changes in a
-macOS desktop session. Confirm that `webview_policy` passes and the remaining
-native GUI tests run to completion.
-
 ## Out of scope
 
-- Changing what All, Saved, Unread, or the context match.
+- Changing which items All, Saved, Unread, or the library filter match, or the
+  contents of any list.
 - Filtering inside the ListView.
+
+## Remaining work
+
+### Verification handoff
+
+On the code shipped in Xaga PR #221, the native collection filter menu test
+passed, and the native GUI suite then stopped in `webview_policy`. On the final
+changes, in a macOS desktop session, run `npm run verify:completion`. Record
+that `webview_policy` passes and that the remaining native GUI tests run to
+completion.
 
 ## References
 
