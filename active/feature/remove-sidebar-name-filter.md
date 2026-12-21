@@ -5,7 +5,7 @@
 Remove the **Filter collections** text input from the Sidebar filter panel, with
 the clear control. The panel keeps the All, Saved, and Unread choice and the
 **Filter library** input. **Filter library** takes over what the removed input
-did: its words also narrow the Sidebar by Collection name and highlight the
+did: its text also narrow the Sidebar by Collection name and highlight the
 matching text in names. The Sidebar shows the union of the two results.
 
 ### Evidence and examples
@@ -17,7 +17,8 @@ Paths are in Xaga `main`.
   `filter-collections` and `clear-collection-filter`.
 - `Sidebar.tsx` matches Collection titles against the text (`nameFilter`) and
   provides it to `HighlightedName` through `NameHighlightContext`, which holds
-  one string. **Filter library** can hold several words.
+  one string. **Filter library** holds one text, which items match as one
+  phrase (`matches_text` in `crates/xaga-core/src/query/library_filter.rs`).
 - `AppLayout.tsx` holds the text through `useNameFilter`. It resets when the
   library changes.
 - `SidebarFilterControl.tsx` counts a non-empty text as an active filter, which
@@ -32,10 +33,10 @@ Paths are in Xaga `main`.
   **Filter library** input, added in [Xaga PR #221](https://github.com/reedable/xaga/pull/221).
 - No code path takes text from the removed input. Remove its state, props, hook,
   and their tests.
-- The words of **Filter library** also match Collection names. A name matches when
-  it contains every word, ignoring case, as the removed input matched. A chosen
-  tag is not a word, takes no part in name matching, and does not narrow names.
-  With no words, no name matches.
+- The text of **Filter library** also matches Collection names. A name matches
+  when it contains the trimmed text, ignoring case, as items do and as the
+  removed input matched. A chosen tag takes no part in name matching and does not
+  narrow names. With no text, no name matches.
 - A Collection is shown when it passes the existing library filter, or its name
   matches. The name match ignores tags and the All, Saved, and Unread choice. A
   Collection shown only for its name appears under every choice, including
@@ -46,13 +47,11 @@ Paths are in Xaga `main`.
 - Collections keep the order of the existing library filter: number, descending,
   then name.
 - Names in the Sidebar sections highlight every case-insensitive occurrence of
-  each word, including group names, as they now do for the removed text. A
-  Collection shown for its items can have no highlight. With no words, nothing
+  the text, including group names, as they now do for the removed text. A
+  Collection shown for its items can have no highlight. With no text, nothing
   is highlighted.
-- Replace the single-string `NameHighlightContext` and the match logic in
-  `HighlightedName` so that they take several words. Keep their tests, extended
-  to several words, overlapping occurrences, and case folding that changes
-  length.
+- `HighlightedName` and `NameHighlightContext` keep taking one string, now the
+  trimmed, lowercased text of **Filter library**. Keep their tests.
 - Section headers read `matched of total` only when the All, Saved, or Unread
   choice, or the library filter, filters Collections. Matched counts the union.
 - The filter button's dot and accessible name reflect only the choice and the
