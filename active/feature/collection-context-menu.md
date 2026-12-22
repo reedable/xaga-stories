@@ -2,8 +2,9 @@
 
 ## Summary
 
-Remove the three-dot actions button from collection rows in the Sidebar (Feed,
-Topic, Site, Tag, History Collection, and Favorites rows). A secondary click on a row
+Remove the three-dot actions button from every collection row: in the Sidebar
+(Feed, Topic, Site, Tag, History Collection, and Favorites rows) and in the
+collection dropdown of the List View header shown when the Sidebar is hidden. A secondary click on a row
 opens a context menu with the actions that row's menu offers today. The
 menu is an optional convenience: it offers no action that deletes a collection,
 such as Delete Feed or Delete Topic, and it offers Remove Favorite. The Edit
@@ -12,8 +13,9 @@ button remains the authoritative source of every collection action.
 ### Evidence and examples
 
 The button exists in `src/components/sidebar/CollectionActions.tsx` (Feeds,
-Topics, Sites, History Collections), `src/components/TagActions.tsx` (Tags), and
-the Favorites tree's action menu
+Topics, Sites, History Collections), `src/components/TagActions.tsx` (Tags, in the Sidebar and in the header dropdown
+at `src/components/list/EntityListHeader.tsx:379`), and the Favorites tree's
+action menu
 (`src/components/sidebar/ShortcutTree.tsx`). Row geometry and
 the count's hiding on hover are in `RowActions.module.css` and
 `ShortcutTree.module.css`. No context menu exists today (`onContextMenu` appears
@@ -21,7 +23,8 @@ nowhere in `src`).
 
 ## Requirements
 
-- No collection row shows the three-dot actions button. The styles and tests that exist
+- No collection row shows the three-dot actions button, in the Sidebar or in the
+  hidden-Sidebar collection dropdown. The styles and tests that exist
   only for it are removed, and a row's count stays visible on hover.
 - A secondary click, Control-click, or the keyboard context-menu key on a row
   opens a context menu at the pointer or the row. Escape or an outside click
