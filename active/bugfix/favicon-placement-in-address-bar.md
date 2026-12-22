@@ -49,6 +49,27 @@ sides of `25rem` before changing anything. The cause may differ.
 - Loading, storing, or validating favicons.
 - Redesigning the toolbar or moving the icon into the address field.
 
+## Remaining work
+
+### Verification handoff
+
+Implemented and merged into the local `develop` worktree at `8acc09cc` (story
+commit `9409a732` on `bugfix/favicon-placement-in-address-bar`). Not pushed.
+Typecheck of the changed files and `oxfmt` passed. The browser test, lint, and
+the completion gate have not run, and the overlap was never reproduced before
+the fix.
+
+On `develop`, with dependencies installed (`npm ci`,
+`npx playwright install chromium`):
+
+1. `npm run test:browser -- --grep "site icon is centered"`. Expect three
+   passing tests (1400, 900, 520px). To confirm the test detects the bug,
+   revert the `.Favicon` rules in `Toolbar.module.css` and expect a failure.
+2. `npm run verify:completion`.
+3. In the running app, open an article with a stored favicon and one without.
+   Expect the icon centered on the URL text, clear of the capsule outline, in
+   light and dark themes, at wide and narrow pane widths. Record screenshots.
+
 ## References
 
 - [Toolbar component](../../../../xaga/develop/src/components/content/Toolbar.tsx)
