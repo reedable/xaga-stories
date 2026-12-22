@@ -27,7 +27,12 @@ Observed on macOS 27.2.1 with `NSButton` push buttons sized by `sizeToFit()`
 | large | 28 | 13 | 70 | 42 |
 | extraLarge | 36 | 13 | 78 | 50 |
 
-Not measured: corner radius, and the bezel size of circular and toggle controls.
+Not measured: corner radius (offscreen and shown-window bitmap renders came back
+transparent; a screenshot of a visible window is needed), and the bezel size of
+circular and toggle controls.
+
+All 8 `<button>` elements in `src/` are rendered by MUI components, so a
+`createTheme` component override reaches them.
 
 ## Requirements
 
@@ -62,8 +67,9 @@ Not measured: corner radius, and the bezel size of circular and toggle controls.
   regular only, or regular plus small for dense areas such as the sidebar).
 - **Which controls count as buttons.** Whether `IconButton`, `ToggleButton`,
   and `ButtonBase`-based list controls take the new sizing, or only `Button`.
-- **Location of central styling.** The MUI theme is one candidate; the user
-  decides the mechanism, with its costs for non-MUI elements.
+- **Location of central styling.** The MUI theme (`createTheme` component
+  overrides) is the candidate the code supports: every button in `src/` is MUI.
+  The user decides the mechanism.
 
 ## References
 

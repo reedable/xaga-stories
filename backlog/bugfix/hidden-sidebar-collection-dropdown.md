@@ -9,38 +9,42 @@ use it.
 
 ### Evidence and examples
 
-The user's screenshot (Sidebar hidden, **All items** selected) shows the header
-dropdown as bare text with a trailing arrow, with Refresh above it.
+The shared dropdown is `Dropdown` (`src/components/Dropdown.tsx`), added on
+`develop` in commit `6b99c802`. It wraps a single-choice MUI `Select` in the
+capsule style with macOS pop-up chevrons, and says to style it there, not at
+call sites. The Sidebar's **Collection list** selector (`Sidebar.tsx:234`) and
+the Topic sort (`EntityListHeader.tsx:339`) already use it.
 
-The hidden-Sidebar dropdown is a MUI `Select` with `multiple`, a custom
-`renderValue`, and its fieldset border removed
-(`src/components/list/EntityListHeader.tsx:176`,
-`src/components/list/EntityList.module.css:78–86`). The compact Sidebar's
-**Collection list** dropdown is a `TextField select` with the `standard` variant
-(`src/components/sidebar/Sidebar.tsx:239–257`). Other dropdowns:
+The user's screenshot (Sidebar hidden, **All items** selected) shows the
+hidden-Sidebar collection dropdown as bare text with a trailing arrow. It is a
+raw MUI `Select` with `multiple` and a borderless fieldset
+(`EntityListHeader.tsx:172–205`, `EntityList.module.css` `.CollectionSelect`).
 
-- Topic sort: `Select`, `standard` variant (`EntityListHeader.tsx:343`).
-- Appearance settings: two `Select`s (`src/components/settings/AppearanceSettings.tsx:109,156`).
-- Shortcut destination: a native-option `TextField select`
-  (`src/components/dialogs/ShortcutDestination.tsx:85`), described in
-  `docs/architecture/library/pins.md` as the shared destination control. It is
-  shared only among the shortcut forms.
-- Other `TextField select` uses: `ShortcutTree.tsx:604`, `Toolbar.tsx:501`,
-  `EditFeedDialog.tsx:268`.
+Other selects on `develop` that do not use `Dropdown`:
 
-The repository has no dropdown component shared across these.
+- `src/components/settings/AppearanceSettings.tsx:108,155` (`Select`)
+- `src/components/content/Toolbar.tsx:501` (`TextField select`)
+- `src/components/dialogs/EditFeedDialog.tsx:268` (`TextField select`)
+- `src/components/dialogs/ShortcutDestination.tsx:85` (native-option
+  `TextField select`), used by the Feed, Topic, Site, and shortcut forms
+- `src/components/sidebar/ShortcutTree.tsx:601` (`TextField select`)
+
+`Dropdown` omits `variant` and `size` and renders a single choice. The
+hidden-Sidebar dropdown is multi-select, with Tag checkboxes, per-Tag actions,
+and custom Tab handling.
 
 ## Requirements
 
-- The hidden-Sidebar dropdown uses the shared dropdown.
-- One shared dropdown component provides every dropdown in the app, including
-  the native-option destination control and the dialog selects. No component
-  builds its own `Select` or `TextField select`.
-- The shared component preserves the existing behavior of each use, including
+- The hidden-Sidebar collection dropdown uses `Dropdown`.
+- `Dropdown` provides every dropdown in the app, including the native-option
+  destination control and the dialog selects. No component builds its own
+  `Select` or `TextField select`. Extend `Dropdown` where a use needs more than
+  it supports today.
+- `Dropdown` preserves the existing behavior of each use, including
   the hidden-Sidebar dropdown's multi-select Tag rows, its per-Tag actions and
   Tab handling, and the keyboard and screen-reader names that the existing tests
   check (`aria-label`, `role="combobox"`, `data-testid`).
-- Document the shared component and its use in durable documentation.
+- Document `Dropdown` and its use in durable documentation.
 - Update the e2e, component, and capture tests that depend on the old markup.
 
 ## Compliance
@@ -52,14 +56,9 @@ The repository has no dropdown component shared across these.
 - DRY: one authoritative implementation of the dropdown. See the
   [DRY principle](https://github.com/reedable/reedable/blob/main/docs/principles/dry.md).
 
-## Unresolved decisions
-
-- **Which dropdown is the shared one.** The repository has no dropdown component
-  shared across the app (see Evidence and examples). The user names the existing
-  dropdown, or the design, that every dropdown follows.
-
 ## References
 
+- [Shared Dropdown (on `develop`)](../../../../xaga/main/src/components/Dropdown.tsx)
 - [Hidden-Sidebar selector](../../../../xaga/main/src/components/list/EntityListHeader.tsx)
 - [Compact Sidebar dropdown](../../../../xaga/main/src/components/sidebar/Sidebar.tsx)
 - [Shortcut destination control](../../../../xaga/main/src/components/dialogs/ShortcutDestination.tsx)

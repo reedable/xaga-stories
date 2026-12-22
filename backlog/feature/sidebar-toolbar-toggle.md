@@ -17,9 +17,13 @@ not change it (`docs/architecture/interface/app_layout.md`).
 The user supplied a reference icon: a rounded rectangle with a narrow filled
 panel on its left, in the outlined style used by the toolbar.
 
+The shared toolbar controls `ToolbarCapsule` and `ToolbarControls` (`develop`
+commit `6b99c802`) already draw the Sidebar's filter and refresh group
+(`AppLayout.tsx:296`).
+
 ## Requirements
 
-- A toolbar button toggles the Sidebar, using the same `setShowSidebar` path as
+- A toolbar button, built from the shared toolbar controls, toggles the Sidebar, using the same `setShowSidebar` path as
   the menu item, so the preference persists and the menu checkmark stays in
   sync in both directions.
 - The macOS menu item remains and behaves as it does today.
