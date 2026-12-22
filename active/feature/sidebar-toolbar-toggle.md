@@ -39,6 +39,16 @@ only when the Sidebar is shown. The filter panel is rendered by the Sidebar
   title, and operates by keyboard with a visible focus indicator.
 - It is available whether the Sidebar is shown or hidden, so a user who hides the
   Sidebar can show it again from the List View toolbar.
+- Showing and hiding the Sidebar animates its width, with the other columns
+  following it, using the duration and easing of inline Search (300 ms,
+  `cubic-bezier(0.4, 0, 0.2, 1)`) and no fading. The Sidebar is inert while it
+  slides away, then unmounts.
+- The List View header changes height in the same interval: the heading row and
+  the collection selector collapse and expand over each other, without fading.
+- With `prefers-reduced-motion: reduce`, neither changes with animation.
+- A toggle pressed from the keyboard leaves focus on the toggle in the group that
+  remains available.
+- The Sidebar fills the full height of its row while shown and while sliding.
 - Add component and e2e coverage for toggling from the button and from the menu
   event; update the user guide and the layout documentation.
 
@@ -54,6 +64,30 @@ only when the Sidebar is shown. The filter panel is rendered by the Sidebar
 - The hidden-Sidebar dropdown defect (see
   [the dropdown bugfix](../bugfix/hidden-sidebar-collection-dropdown.md)).
 
+## Remaining work
+
+### Verification handoff
+
+Verify on a macOS desktop build; the browser tests cannot reach the native menu
+or a real display.
+
+- **Commit:** merge `c8cf3406` in the local `develop` worktree
+  (`/Users/reedable/Development/xaga/develop`), which merges the feature branch
+  `feature/sidebar-toolbar-toggle` at `44bdb60f`. Nothing is pushed.
+- **Menu checkmark.** Open View. Click the toolbar toggle: **Show Sidebar** is
+  unchecked and the Sidebar hides. Click the toggle again: it is checked and the
+  Sidebar shows. Choose **View > Show Sidebar** each way: the toggle's pressed
+  state follows. Record the observed checkmark after each step.
+- **Animation.** With Reduce Motion off, hide and show the Sidebar. The width
+  slides, the list and reading pane follow, and the header changes height with
+  it. Record any jump, gap, flicker, or a reading pane or Search that changes
+  presentation mid-slide. With Reduce Motion on, both change at once.
+- **Keyboard.** Tab to the toggle and press Space: focus stays on a toggle after
+  the Sidebar hides, and after it shows.
+- **Full browser suite.** `npm run test:browser` on the merged commit, with port
+  1421 free. On this machine 35 tests across 32 specs fail on the unmodified
+  base `6b99c802` as well; the story's change adds none, but they are unresolved.
+
 ## References
 
 - [Menu definition](../../../../xaga/main/src-tauri/src/menus.rs)
@@ -61,5 +95,6 @@ only when the Sidebar is shown. The filter panel is rendered by the Sidebar
 - [Sidebar button group](../../../../xaga/main/src/components/sidebar/Sidebar.tsx)
 - [List View header](../../../../xaga/main/src/components/list/EntityListHeader.tsx)
 - [App layout code](../../../../xaga/main/src/AppLayout.tsx)
+- [Layout motion](../../../../xaga/main/src/hooks/useLayoutMotion.ts)
 - [App layout](../../../../xaga/main/docs/architecture/interface/app_layout.md)
 - [User guide](../../../../xaga/main/docs/user_guide.md)
