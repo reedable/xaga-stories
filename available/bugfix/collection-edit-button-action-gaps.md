@@ -22,8 +22,6 @@ Gap, Tags. No Edit button appears in a Tag list. Rename, merge, delete, and
 Favorite destination are offered only by the `TagActions` button, in the Sidebar
 row and in each tag of the hidden-Sidebar collection dropdown
 (`src/components/TagActions.tsx`, `src/components/list/EntityListHeader.tsx:379`).
-A Tags sidebar list selects one tag at a time
-([Organization model](https://github.com/reedable/xaga/blob/main/docs/architecture/library/organization_model.md)).
 
 Gap, History. A History Collection's list has no Edit button. Its Favorite
 destination (add, move, remove) exists only in the Sidebar row menu
