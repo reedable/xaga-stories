@@ -24,6 +24,19 @@ The rule is not a `ToolbarDivider`: `.AddressBar .ArticleView` in
 chevrons. Below a `32rem` container width the label is hidden and only the icon
 shows.
 
+Measured on macOS 27.2 with `NSPopUpButton` (titles "Summary" and "Reader",
+"Reader" selected) sized by `sizeToFit()`, at each control size's system font:
+
+| Control size | Height (pt) | Font (pt) | Width (pt) |
+|---|---|---|---|
+| mini | 16 | 9 | 73 |
+| small | 20 | 11 | 89 |
+| regular | 24 | 13 | 105 |
+| large | 28 | 13 | 113 |
+| extraLarge | 36 | 13 | 127 |
+
+Heights equal the push-button heights in the shared button styling story.
+
 ## Requirements
 
 - No rule separates the article view dropdown from the Refresh button, at every
@@ -52,8 +65,10 @@ shows.
 How small the dropdown becomes is not specified. The user decides which of
 these applies, and the story moves to `available/` after:
 
-- Match the height of the adjacent `large` icon buttons, leaving width to its
-  content with reduced horizontal padding.
+- The macOS `small` pop-up button: 1.25rem high, 11px text.
+- The macOS `regular` pop-up button: 1.5rem high, 13px text.
+- Match the height of the adjacent `large` icon buttons (2rem), leaving width to
+  its content with reduced horizontal padding.
 - Shrink every `Dropdown` in the app, not only this one.
 - A specific height or width the user names.
 
@@ -65,4 +80,5 @@ these applies, and the story moves to `available/` after:
 - [Dropdown styles](../../../../xaga/develop/src/components/Dropdown.module.css)
 - [Xaga UI styling](../../../../xaga/develop/docs/conventions/interface/ui_styling.md)
 - [Article view browser test](../../../../xaga/develop/e2e/feed-article-view.spec.ts)
+- [Share button styling](../../active/feature/shared-button-styling.md)
 - [Site icon placement](../../active/bugfix/favicon-placement-in-address-bar.md)
