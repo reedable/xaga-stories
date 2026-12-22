@@ -18,8 +18,10 @@ others.
   (same file, Pins and Shortcuts).
 - The Tags list is described by comparison to the others: "as the Collection
   lists do" (same file, Tags).
-- The pin store lists Tag targets beside Feed and Topic targets
-  (`docs/architecture/library/pins.md`, Tag shortcuts).
+- `isCollection` "accepts either a managed collection or a Site"
+  (`docs/architecture/interface/type_identity.md`, Type guards).
+- The User Guide sets Tags beside collections: "Browse collections and tags" and
+  "like Feeds and Topics" (`docs/user_guide.md`, Tags).
 
 ## Requirements
 
@@ -30,11 +32,13 @@ others.
   definition.
 - The Organization model's selection and editing text covers Tags wherever it
   names Feed, Topic, and Site as the Collections.
-- The other documents that describe Collections or Tags agree with the
-  Organization model.
+- `type_identity.md` describes `isCollection` so that a Tag is a Collection.
+- The User Guide describes Tags as Collections where it separates them from
+  Feeds, Topics, and Sites.
 
 ## References
 
 - [Organization model](https://github.com/reedable/xaga/blob/main/docs/architecture/library/organization_model.md)
 - [Pins](https://github.com/reedable/xaga/blob/main/docs/architecture/library/pins.md)
-- [Tags](https://github.com/reedable/xaga/blob/main/docs/architecture/library/tags.md)
+- [Type identity](https://github.com/reedable/xaga/blob/main/docs/architecture/interface/type_identity.md)
+- [User Guide](https://github.com/reedable/xaga/blob/main/docs/user_guide.md)
