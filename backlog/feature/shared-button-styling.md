@@ -16,10 +16,24 @@ styling is central today. Components override button appearance in their own
 CSS, for example `src/components/list/EntityList.module.css:102` and
 `src/components/sidebar/RowActions.module.css:10`.
 
+Observed on macOS 27.2.1 with `NSButton` push buttons sized by `sizeToFit()`
+(title "Cancel" for the text row, a `plus` symbol for the icon row):
+
+| Control size | Height (pt) | Font (pt) | Width with "Cancel" (pt) | Width, icon only (pt) |
+|---|---|---|---|---|
+| mini | 16 | 9 | 47 | 26 |
+| small | 20 | 11 | 56 | 32 |
+| regular | 24 | 13 | 66 | 38 |
+| large | 28 | 13 | 70 | 42 |
+| extraLarge | 36 | 13 | 78 | 50 |
+
+Not measured: corner radius, and the bezel size of circular and toggle controls.
+
 ## Requirements
 
 - Button dimensions (height, padding, font size, and corner radius) match the
-  macOS 27 button sizes the user specifies.
+  macOS 27 button sizes the user chooses from the observed table. Corner radius
+  is measured before implementation.
 - One location defines button styling. Every Xaga button reads its styling from
   that location; no component restates the shared dimensions.
 - Per-component overrides remain only for deliberate exceptions, each
@@ -44,9 +58,8 @@ CSS, for example `src/components/list/EntityList.module.css:102` and
 
 ## Unresolved decisions
 
-- **Target sizes.** Which macOS 27 button sizes apply (for example, regular,
-  small, and mini), and what are their exact dimensions? No source for macOS 27
-  dimensions exists in the repository; the user supplies it.
+- **Target sizes.** Which of the observed macOS 27 sizes Xaga uses (for example,
+  regular only, or regular plus small for dense areas such as the sidebar).
 - **Which controls count as buttons.** Whether `IconButton`, `ToggleButton`,
   and `ButtonBase`-based list controls take the new sizing, or only `Button`.
 - **Location of central styling.** The MUI theme is one candidate; the user
