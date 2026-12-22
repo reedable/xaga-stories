@@ -37,6 +37,8 @@ The confirmation dialog, the `listTrashedEntries` count, `emptyTrash`, and the
   List View architecture doc so later bulk actions are added there.
 - The footer button's accessible name, keyboard operation, and visible focus
   match Mark all read.
+- The footer is `2.5rem` high including its top border, the height of a Sidebar
+  section header, so the two top lines meet. A browser test compares them.
 - Update the e2e and component coverage that locates the button, and update the
   user guide's Trash section.
 
