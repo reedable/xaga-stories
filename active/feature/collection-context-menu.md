@@ -3,7 +3,7 @@
 ## Summary
 
 Remove the three-dot actions button from collection rows in the Sidebar (Feed,
-Topic, Site, History Collection, and Favorites rows). A secondary click on a row
+Topic, Site, Tag, History Collection, and Favorites rows). A secondary click on a row
 opens a context menu with the actions that row's menu offers today. The
 menu is an optional convenience: it offers no action that deletes a collection,
 such as Delete Feed or Delete Topic, and it offers Remove Favorite. The Edit
@@ -12,7 +12,8 @@ button remains the authoritative source of every collection action.
 ### Evidence and examples
 
 The button exists in `src/components/sidebar/CollectionActions.tsx` (Feeds,
-Topics, Sites, History Collections) and the Favorites tree's action menu
+Topics, Sites, History Collections), `src/components/TagActions.tsx` (Tags), and
+the Favorites tree's action menu
 (`src/components/sidebar/ShortcutTree.tsx`). Row geometry and
 the count's hiding on hover are in `RowActions.module.css` and
 `ShortcutTree.module.css`. No context menu exists today (`onContextMenu` appears
