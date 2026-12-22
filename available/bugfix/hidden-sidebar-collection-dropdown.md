@@ -65,5 +65,5 @@ and custom Tab handling.
 - [App layout](../../../../xaga/main/docs/architecture/interface/app_layout.md)
 - [List view](../../../../xaga/main/docs/architecture/interface/list_view.md)
 - [Xaga UI styling](../../../../xaga/main/docs/conventions/interface/ui_styling.md)
-- [Share button styling](../feature/shared-button-styling.md)
+- [Share button styling](../../backlog/feature/shared-button-styling.md)
 - [UI and UX testing](../../../../xaga/main/docs/conventions/testing/ui_testing.md)
