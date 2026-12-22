@@ -18,6 +18,9 @@ others.
   (same file, Pins and Shortcuts).
 - The Tags list is described by comparison to the others: "as the Collection
   lists do" (same file, Tags).
+- "Choosing another collection closes it and leaves Tags browsing"
+  (`docs/architecture/interface/list_view.md`, Tag header menu) sets Tags apart
+  from collections.
 - `isCollection` "accepts either a managed collection or a Site"
   (`docs/architecture/interface/type_identity.md`, Type guards).
 - The User Guide sets Tags beside collections: "Browse collections and tags" and
@@ -32,6 +35,8 @@ others.
   definition.
 - The Organization model's selection and editing text covers Tags wherever it
   names Feed, Topic, and Site as the Collections.
+- `list_view.md` no longer sets Tags apart from collections in the sentence
+  above.
 - `type_identity.md` describes `isCollection` so that a Tag is a Collection.
 - The User Guide describes Tags as Collections where it separates them from
   Feeds, Topics, and Sites.
@@ -40,5 +45,6 @@ others.
 
 - [Organization model](https://github.com/reedable/xaga/blob/main/docs/architecture/library/organization_model.md)
 - [Pins](https://github.com/reedable/xaga/blob/main/docs/architecture/library/pins.md)
+- [ListView behavior](https://github.com/reedable/xaga/blob/main/docs/architecture/interface/list_view.md)
 - [Type identity](https://github.com/reedable/xaga/blob/main/docs/architecture/interface/type_identity.md)
 - [User Guide](https://github.com/reedable/xaga/blob/main/docs/user_guide.md)
