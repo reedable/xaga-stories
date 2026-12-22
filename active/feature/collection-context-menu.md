@@ -37,7 +37,7 @@ nowhere in `src`).
 ## Out of scope
 
 - Adding actions to the Edit button. See
-  [collection-edit-button-action-gaps](../../available/bugfix/collection-edit-button-action-gaps.md).
+  [collection-edit-button-action-gaps](../bugfix/collection-edit-button-action-gaps.md).
 - Context menus on article rows, List View rows, or the reading pane.
 - Renaming Shortcuts to Favorites in code. See
   [rename-shortcuts-to-favorites](../../backlog/feature/rename-shortcuts-to-favorites.md).
