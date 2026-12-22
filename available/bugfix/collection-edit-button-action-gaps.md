@@ -18,7 +18,7 @@ row menu: Edit, Favorite destination (**No favorite** removes the favorite; a
 folder moves it), and Delete for Feed and Topic (`EditFeedDialog.tsx`,
 `EditTopicDialog.tsx`, `EditSiteDialog.tsx`).
 
-Gap, History. A History collection's list has no Edit button. Its Favorite
+Gap, History. A History Collection's list has no Edit button. Its Favorite
 destination (add, move, remove) exists only in the Sidebar row menu
 (`src/components/sidebar/HistoryList.tsx:80`).
 
@@ -31,14 +31,14 @@ Favorites, and removing it removes its definition
 
 ## Requirements
 
-- A History collection's list shows an Edit button offering a Favorite
-  destination control.
+- A History Collection's list shows an Edit button offering a Favorite
+  destination control, as the Site Edit dialog does (`EditSiteDialog.tsx`).
 - A Smart Folder's Edit button offers its criteria (View criteria when read-only),
   a Favorite destination control to move it within Favorites, and Delete to remove
   it, as the Feed and Topic Edit dialogs do, with the confirmations and
   read-only behavior of the Favorites tree menu.
-- With the Sidebar hidden, browser tests move and remove a Smart Folder, and add and remove a History collection in Favorites,
-  from the Edit button.
+- With the Sidebar hidden, browser tests move and remove a Smart Folder, and add
+  and remove a History Collection in Favorites, from the Edit button.
 
 ## Out of scope
 
