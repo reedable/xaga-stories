@@ -42,11 +42,10 @@ Heights equal the push-button heights in the shared button styling story.
 - No rule separates the article view dropdown from the Refresh button, at every
   pane width and in light and dark themes. The `.ArticleView` border, margin,
   and padding that draw it are removed.
-- The article view dropdown is visibly smaller than today: **unresolved**, see
-  below.
-- The change goes through `Dropdown.tsx`, `Dropdown.module.css`, or
-  `CapsuleField.module.css` when it applies to dropdowns generally, or through
-  `className` placement and size when it applies only here.
+- The article view dropdown is 1.5rem high (the macOS `regular` pop-up button),
+  with 13px text. It is measurably shorter than the 2rem icon buttons beside it.
+- Only this dropdown changes. The change is placement and size through
+  `className`; the shared `Dropdown` styles stay as they are.
 - The dropdown's value, menu items, `aria-label`, `data-testid="article-view"`,
   focus indicator, and the icon-only form below `32rem` keep their current
   behavior. Chevrons and the selected label are not clipped.
@@ -56,21 +55,9 @@ Heights equal the push-button heights in the shared button styling story.
 
 ## Out of scope
 
-- Other dropdowns, unless the user chooses to change the shared `Dropdown`.
+- Other dropdowns and the shared `Dropdown` styles.
 - The dividers inside the Back/Forward capsule.
 - Moving or reordering toolbar controls.
-
-## Open decision
-
-How small the dropdown becomes is not specified. The user decides which of
-these applies, and the story moves to `available/` after:
-
-- The macOS `small` pop-up button: 1.25rem high, 11px text.
-- The macOS `regular` pop-up button: 1.5rem high, 13px text.
-- Match the height of the adjacent `large` icon buttons (2rem), leaving width to
-  its content with reduced horizontal padding.
-- Shrink every `Dropdown` in the app, not only this one.
-- A specific height or width the user names.
 
 ## References
 
