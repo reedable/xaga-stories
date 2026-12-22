@@ -2,22 +2,13 @@
 
 ## Summary
 
-Make Xaga buttons match the size of macOS 27 buttons, and define their styling
-in one central place that every Xaga button uses.
+Xaga buttons take their size from one theme entry at the macOS 27 control sizes.
+The remaining work is the icon-only button shape, the documentation and
+screenshots that show the old sizes, and the unattributed browser-suite failures.
 
 ### Evidence and examples
 
-Xaga buttons come from MUI (`Button`, `IconButton`, `ToggleButton`, and
-`ButtonBase`) in about 25 components, for example
-`src/components/sidebar/LibraryUpgradeControl.tsx:350` and
-`src/components/search/SearchResultList.tsx:142`. The MUI theme sets only the
-palette mode (`src/providers/AppearanceProvider.tsx:60–62`), so no button
-styling is central today. Components override button appearance in their own
-CSS, for example `src/components/list/EntityList.module.css:102` and
-`src/components/sidebar/RowActions.module.css:10`.
-
-Observed on macOS 27.2.1 with `NSButton` push buttons sized by `sizeToFit()`
-(title "Cancel" for the text row, a `plus` symbol for the icon row):
+Measured on macOS 27.2.1 with `NSButton` push buttons sized by `sizeToFit()`:
 
 | Control size | Height (pt) | Font (pt) | Width with "Cancel" (pt) | Width, icon only (pt) |
 |---|---|---|---|---|
@@ -27,52 +18,38 @@ Observed on macOS 27.2.1 with `NSButton` push buttons sized by `sizeToFit()`
 | large | 28 | 13 | 70 | 42 |
 | extraLarge | 36 | 13 | 78 | 50 |
 
-Not measured: corner radius (offscreen and shown-window bitmap renders came back
-transparent; a screenshot of a visible window is needed), and the bezel size of
-circular and toggle controls.
-
-All 8 `<button>` elements in `src/` are rendered by MUI components, so a
-`createTheme` component override reaches them.
+In capture mode at root size 16, the Edit Topic dialog's Cancel button measures
+66.5 × 24 px with 13 px text and 12 px side padding. Its minus and plus buttons
+measure 24 × 24 px. Corner radius against macOS is not measured: bitmap renders
+of `NSButton` came back transparent.
 
 ## Requirements
 
-- Button dimensions (height, padding, font size, and corner radius) match the
-  macOS 27 button sizes the user chooses from the observed table. Corner radius
-  is measured before implementation.
-- One location defines button styling. Every Xaga button reads its styling from
-  that location; no component restates the shared dimensions.
-- Per-component overrides remain only for deliberate exceptions, each
-  with a stated reason.
-- Lengths follow the [Xaga UI styling](../../../../xaga/main/docs/conventions/interface/ui_styling.md)
-  convention.
-- Update the browser captures and e2e tests that depend on the old button
-  dimensions.
-- Document where button styling lives in durable documentation.
-
-## Compliance
-
-- Accessibility: text stays legible at changed sizes, focus remains visible, and
-  essential buttons remain keyboard-operable. Verify with a changed text size
-  and the keyboard. See the
-  [accessibility principle](https://github.com/reedable/reedable/blob/main/docs/principles/accessibility.md).
+- Icon-only buttons follow the shape the user chooses. They are square at the
+  macOS regular height today; a macOS icon-only push button is 38 × 24 pt.
+- Cancel and Delete in dialogs are borderless text buttons, and macOS dialog
+  buttons all have a bezel. The user decides whether that changes.
+- The User Guide and training screenshots show the current button sizes.
+- Each browser-suite failure is attributed to this work or to `develop`.
 
 ## Out of scope
 
-- Non-button controls such as text fields, checkboxes, and menu items, unless
-  the user adds them.
+- Non-button controls such as text fields, checkboxes, and menu items.
 
-## Unresolved decisions
+## Remaining work
 
-- **Target sizes.** Which of the observed macOS 27 sizes Xaga uses (for example,
-  regular only, or regular plus small for dense areas such as the sidebar).
-- **Which controls count as buttons.** Whether `IconButton`, `ToggleButton`,
-  and `ButtonBase`-based list controls take the new sizing, or only `Button`.
-- **Location of central styling.** The MUI theme (`createTheme` component
-  overrides) is the candidate the code supports: every button in `src/` is MUI.
-  The user decides the mechanism.
+- Resolve the unattributed browser failures. These specs failed in a full run
+  and were not re-run against a clean `develop`: `document-indexing`,
+  `filter-history`, `library-filter`, `mark-all-read`, `new-feed-list`,
+  `shortcut-sticky`, `sidebar-height`, `sidebar-virtualization`,
+  `smart-folders`. Fifteen failures in `pdf-bookmarks`, `read-only`,
+  `resizable-layout`, `shortcut-actions-visibility`, and `sidebar-controls`, and
+  four in `sidebar-filter`, also fail on `develop` before this work.
+- Regenerate the User Guide images with `npm run guide:capture`.
 
 ## References
 
 - [Xaga UI styling](../../../../xaga/main/docs/conventions/interface/ui_styling.md)
-- [Theme setup](../../../../xaga/main/src/providers/AppearanceProvider.tsx)
-- [UI and UX testing](../../../../xaga/main/docs/conventions/testing/ui_testing.md)
+- [Button theme](../../../../xaga/main/src/theme/appTheme.ts)
+- [Button size test](../../../../xaga/main/e2e/button-size.spec.ts)
+- [Browser capture](../../../../xaga/main/docs/development/browser_capture.md)
