@@ -44,8 +44,8 @@ Favorites, and removing it removes its definition
   the same shape: a name and a Favorite destination.
 - A Smart Folder's Edit button offers its criteria (View criteria when read-only),
   a Favorite destination control to move it within Favorites, and Delete to remove
-  it, as the Feed and Topic Edit dialogs do, with the confirmations and
-  read-only behavior of the Favorites tree menu.
+  it. Move and Delete behave as Move to… and Remove Smart Folder do in the
+  Favorites tree menu, including read-only behavior.
 - With the Sidebar hidden, browser tests rename, merge, and delete a Tag, move
   and remove a Smart Folder, and add and remove a History Collection in
   Favorites, from the Edit button.
