@@ -1,4 +1,4 @@
-# Move Empty Trash to the List View footer
+# Move Empty Trash to the List View footer and fix Restore
 
 ## Summary
 
@@ -6,6 +6,10 @@ Move **Empty Trash** from the top of the Trash list into the List View footer,
 where **Mark all read** sits. The footer becomes the home for the list's bulk
 actions; this story moves Empty Trash and establishes that rule, and later bulk
 actions follow it.
+
+The same Trash screen has a second defect: the toolbar's **Restore** button is
+smaller than the **Reader** menu beside it and has no accent fill although it is
+the call to action. This story fixes both.
 
 ### Evidence and examples
 
@@ -20,6 +24,17 @@ The footer is `css.Toolbar` at `EntityList.tsx:732–750`. It holds **Mark all
 read** (`data-testid="mark-all-read"`), which is disabled in Trash
 (`selectedScope.id === TRASH.id`) and absent when `articleScopeId` is set.
 Empty Trash is not subject to the `articleScopeId` condition today.
+
+### Restore
+
+In the article toolbar for a Trashed article, Restore was `<Button size="small">`
+with no `variant` (`Toolbar.tsx`): `1.25rem` high with `0.6875rem` text
+(`appTheme.ts`). The Reader menu is the shared `Dropdown`, `1.5rem` through
+`className` in `Toolbar.module.css`, the macOS regular size. macOS 27 sizes push
+buttons and pop-up buttons alike at each control size (measured with
+`sizeToFit()` on macOS 27.2.1: 16, 20, 24, 28, and 36 pt, mini to extra large).
+The theme gives the accent fill to `variant="contained"`. MUI's base button sets
+`margin: 0`, so a one-class margin rule on it does not apply.
 
 The confirmation dialog, the `listTrashedEntries` count, `emptyTrash`, and the
 `announceTrashEmptied` event are unchanged.
@@ -39,6 +54,11 @@ The confirmation dialog, the `listTrashedEntries` count, `emptyTrash`, and the
   match Mark all read.
 - The footer is `2.5rem` high including its top border, the height of a Sidebar
   section header, so the two top lines meet. A browser test compares them.
+- Restore, in the Trash toolbar, is the regular size (`1.5rem`, `0.8125rem` text),
+  the same as the Reader menu, which does not change. It takes the accent fill
+  (`variant="contained"`), keeps its disabled state and the focus move to it after
+  Move to Trash, and has `0.25rem` after it, equal to the space above and below it
+  in the `2rem` capsule. A browser test compares its height with Reader's.
 - Update the e2e and component coverage that locates the button, and update the
   user guide's Trash section.
 
@@ -54,10 +74,17 @@ The confirmation dialog, the `listTrashedEntries` count, `emptyTrash`, and the
   `useRestoreStartupView.ts:19–26`). They are not combined, so hiding the footer
   in Article scope does not affect Empty Trash.
 
+- **Which Trash toolbar control is wrong (decided).** Restore. Reader keeps the
+  regular size.
+- **Restore is the call to action (decided).** It takes the accent fill.
+
 ## Out of scope
 
 - Adding other bulk actions. They follow the footer rule in a later story.
 - Changing the confirmation dialog or what Empty Trash deletes.
+- Reader and `Dropdown`. Whether `Dropdown` gets themed sizes is not decided and
+  is not part of this story.
+- The "Restore article?" dialog.
 
 ## References
 
