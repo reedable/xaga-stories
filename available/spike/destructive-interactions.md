@@ -41,8 +41,8 @@ Deletions of library organization, read in the code at Xaga `6c9211b3`
   again would not bring back, and what **Remove folder** does with the folder's
   contents.
 
-The macOS styling work on `feature/content-dark-mode` changes how these dialogs
-look and leaves this behavior for this spike.
+The macOS styling work in pull requests #237 to #240 changed how these dialogs
+look and left this behavior for this spike.
 
 ## Requirements
 
