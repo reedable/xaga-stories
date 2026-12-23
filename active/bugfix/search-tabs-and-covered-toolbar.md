@@ -6,12 +6,15 @@
 - The Search heading and filter do not fit inside the Search panel.
 - **The window title bar is an invisible cover over the top of the Search library… button. Clicks there do not register.**
 - The window drag area is not tall enough.
+- In full screen, the title bar slides down over the top row when the cursor is at the top edge.
 
 ### Evidence and examples
 
 **Search filter** (query `AI-hulud`, **Entries** selected): the filter is a row of separate bordered toggle buttons. The "Results for" heading and **Entries** extend past the panel's left border, and **Feeds** is cut off on the right.
 
 **Covered button**: clicking near the top of **Search library…** does nothing.
+
+**Full screen**: the bar is about 31pt tall and hides most of the Sidebar buttons, the **All items** heading, and the article toolbar. In Finder nothing slides down, and the traffic lights fade in where they normally sit.
 
 From the code, not reproduced in the running app:
 
@@ -34,8 +37,17 @@ From the code, not reproduced in the running app:
 - The window drag area covers the full height of the toolbar row across the window. It is currently only the 24px title bar.
 - Buttons, fields, and other controls are excluded from the drag area and receive their own clicks.
 - Double-clicking the drag area still maximizes or restores the window.
+- In full screen, nothing slides over the top row, and the traffic lights fade in where they normally sit when the cursor is near.
 - Browser tests check that the filter lies within the panel and that a click near the top of each toolbar button reaches it, and fail before the fix.
 - Window dragging is checked in the desktop app.
+
+## Remaining work
+
+### Verification handoff
+
+In the desktop app (`npm run dev` on `bugfix/search-tabs-and-covered-toolbar`):
+
+- Drag blank space across the top row, and double-click it: the window moves, then maximizes or restores.
 
 ## References
 
