@@ -41,14 +41,6 @@ From the code, not reproduced in the running app:
 - Browser tests check that the filter lies within the panel and that a click near the top of each toolbar button reaches it, and fail before the fix.
 - Window dragging is checked in the desktop app.
 
-## Remaining work
-
-### Verification handoff
-
-In the desktop app (`npm run dev` on `bugfix/search-tabs-and-covered-toolbar`):
-
-- Drag blank space across the top row, and double-click it: the window moves, then maximizes or restores.
-
 ## References
 
 - [`SearchResultList.tsx`](https://github.com/reedable/xaga/blob/main/src/components/search/SearchResultList.tsx)
