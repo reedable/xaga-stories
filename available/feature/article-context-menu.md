@@ -1,4 +1,4 @@
-# Add an article context menu and use title case for buttons and menu items
+# Add an article context menu and apply macOS capitalization across the app
 
 ## Summary
 
@@ -6,8 +6,8 @@ A secondary click on an article in the ListView opens a context menu that change
 its read status, marks it and the articles above it read, or adds it to Favorites. Today
 an article must be opened to change its read status or add it to Favorites, and
 only **Mark all read** changes several articles at once. The **Share** menu takes
-the same read-status labels, and every button and menu item in the app uses title
-case.
+the same read-status labels. Every button, menu item, and alert title in the app
+follows macOS capitalization.
 
 ### Evidence and examples
 
@@ -38,6 +38,23 @@ run time:
 | Other buttons | Download model, Download diagnostics, Copy diagnostics, Clear tags, Switch library, Open error console, Close error console |
 | Native menus | Error console, Export Feeds As OPML…, All items, No favorites in folder |
 | History Collections, shown in menus | Last 7 days, Last 30 days |
+
+These alert titles do not follow it either:
+
+| Kind | Current title | New title |
+| --- | --- | --- |
+| Fragment | Favorite unavailable | Favorite Unavailable |
+| Fragment | Similarity check unavailable | Similarity Check Unavailable |
+| Fragment | Library upgrade complete | Library Upgrade Complete |
+| Fragment | Upgrading library | Upgrading Library |
+| Fragment | Read-only library | Read-Only Library |
+| Sentence | Search model verification failed | Search model verification failed. |
+| Sentence | Library cannot open | Library cannot open. |
+| Sentence | Library could not open for writing (native) | Library could not open for writing. |
+
+The UI styling guide says every alert title uses sentence case, which contradicts
+the capitalization rule. Xaga's writing style keeps “library” lowercase in labels
+without limiting that to sentence case.
 
 ## Requirements
 
@@ -72,7 +89,7 @@ run time:
   a partial save failure, a read-only library, and indexing off.
 - The User Guide, ListView behavior, and App layout describe the menu.
 
-### Title case
+### Capitalization
 
 - The visible text of every button, menu item, dropdown option, and menu title uses
   title case, in the main window, Settings, dialogs, and the native menus. This
@@ -84,6 +101,15 @@ run time:
   the Collection's name appears, including the sidebar and ListView header.
 - The error console's window title and heading match its menu item, **Error
   Console**.
+- An alert title that is a fragment uses title case without ending punctuation. One
+  that is a complete sentence uses sentence case with ending punctuation, so
+  questions such as **Restore article?** stay as they are.
+- The placeholders **Loading Favorite…**, **Favorite Unavailable**, and
+  **Unavailable Tag** are spelled the same wherever they stand in for a name,
+  because menus show them too.
+- The UI styling guide states the alert title rule. Xaga's writing style limits the
+  lowercase “library” to sentence-case text, so a button reads **Switch Library**
+  and a tooltip reads **Refresh library**.
 - Names the user or a publisher chose, such as those of Feeds, Topics, Tags, and
   folders, keep their capitalization.
 - The User Guide, training, other durable documentation, and tests use the new
@@ -97,8 +123,7 @@ run time:
   capitalization.
 - Text that the capitalization rule keeps in sentence case: tooltips and the
   accessible names of icon-only controls, headings, form and settings labels,
-  status text, and messages.
-- Titles of alerts.
+  messages, and status text other than the placeholders above.
 
 ## References
 
@@ -115,5 +140,6 @@ run time:
 - [`menus.rs`](https://github.com/reedable/xaga/blob/main/src-tauri/src/menus.rs)
 - [`shortcuts_menu.rs`](https://github.com/reedable/xaga/blob/main/src-tauri/src/shortcuts_menu.rs)
 - [UI styling](https://github.com/reedable/xaga/blob/main/docs/conventions/interface/ui_styling.md)
+- [Xaga terminology and UI copy](https://github.com/reedable/xaga/blob/main/docs/conventions/writing/writing_style.md)
 - [Capitalization](https://github.com/reedable/reedable/blob/main/docs/writing/writing-style.md#capitalization)
 - [Rename Shortcuts to Favorites](../../backlog/feature/rename-shortcuts-to-favorites.md)
