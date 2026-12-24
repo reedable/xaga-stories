@@ -29,10 +29,6 @@ From the code at `37215f45` (0.30.3), not from running the app:
 - Each row shows the article's own date, through `Byline` and `getEntityDate`.
   `list_entries` drops the visit time, so the list cannot show it. A list in
   visit order therefore shows article dates that look out of order.
-- Opening an article from a History Collection does not record a visit, so the
-  article keeps its earlier position. The User Guide documents this.
-- A displayed History list does not reload when a visit is recorded, such as
-  after following a link in the open article to another article. Its counts do.
 
 Existing tests check the order of visits. None checks the order of the listed
 articles against conflicting article dates.
@@ -43,8 +39,6 @@ articles against conflicting article dates.
   period, most recent first, whatever their article dates.
 - The order holds with the Unread, Saved, and All filters, with the library
   filter, with document indexing off, and in a restored startup view.
-- When a reading is recorded while a History Collection is displayed, the list
-  shows the article in its new position without a manual refresh.
 - History rows show the article date, as they do now.
 - A native test and a browser test cover the example above: the list is Baz, Bar,
   Foo, and each row shows its article date.
@@ -54,8 +48,8 @@ articles against conflicting article dates.
 
 - The order of any other list.
 - Showing the reading time in History rows, or grouping them by day.
-- Recording a visit when an article is opened from a History Collection. It keeps
-  its previous visit time, as the User Guide documents.
+- The documented rules for which article opens record a visit, and for keeping a
+  displayed list stable.
 
 ## Remaining work
 
@@ -72,5 +66,5 @@ confirm with the user what remains of the report.
 - [`dateGroups.ts`](https://github.com/reedable/xaga/blob/main/src/components/list/dateGroups.ts)
 - [`SavedStartupList.tsx`](https://github.com/reedable/xaga/blob/main/src/components/list/SavedStartupList.tsx)
 - [`reading-history.spec.ts`](https://github.com/reedable/xaga/blob/main/e2e/reading-history.spec.ts)
-- [ListView date groups](https://github.com/reedable/xaga/blob/main/docs/architecture/interface/list_view.md#date-groups)
+- [Reading History Collections](https://github.com/reedable/xaga/blob/main/docs/architecture/interface/list_view.md#reading-history-collections)
 - [Revisit articles with History](https://github.com/reedable/xaga/blob/main/docs/user_guide.md#revisit-articles-with-history)
