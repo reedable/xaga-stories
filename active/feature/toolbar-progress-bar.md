@@ -25,12 +25,6 @@ From reading the code at `bdd48247`; not yet reproduced in the app:
   page. A load can outlast it: Xaga can take up to 1 more second to capture a page
   that timed out, then up to 30 seconds to process it, and then saves it.
 
-## Sequencing
-
-Claim this story after [article view in history](../../active/feature/article-view-in-history.md)
-lands. That story adds downloads for missing article bodies and also changes
-`EntityView`.
-
 ## Requirements
 
 - The bar runs along the bottom edge inside the address bar capsule and follows its
