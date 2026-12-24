@@ -39,8 +39,9 @@ From reading [pull request 241](https://github.com/reedable/xaga/pull/241) at
 - Opening an article from a History Collection still records no visit and does not
   change its position.
 - Opening an article from any other list still starts in its default view.
-- The change ships with a minor-version increment, and the library upgrade
-  preserves existing visits.
+- The change ships in 0.31 under the minor-version increment made by the first
+  story. It needs its own increment only if 0.31 is released without it.
+- The library upgrade preserves existing visits.
 - The User Guide and ListView behavior describe History Collections as the
   exception to the default view.
 
