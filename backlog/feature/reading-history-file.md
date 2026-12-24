@@ -40,9 +40,10 @@ xaga-history
 
 - A record is a UNIX timestamp in microseconds, an article ID, and optionally `S`
   (Summary) or `R` (Reader). Without a view, the article opens in its default view.
-- A record counts only if it starts with exactly 16 digits, with no leading space
-  removed, and its whole ID is that of an existing article. Any other line is skipped
-  without an error. Any record can be partial, and losing one is acceptable.
+- A record is valid only if it starts with exactly 16 digits, with no leading space
+  removed, and its ID is exactly 12 lowercase hexadecimal characters, the form of every
+  article file name. Any other line is skipped without an error. Any record can be
+  partial, and losing one is acceptable.
 - A new file is written atomically with `xaga-history` and no newline after it.
 - Xaga adds to or changes the file only if its first line is exactly `xaga-history`.
   If the file was read and that line differs, the writable instance replaces it with a
@@ -59,12 +60,19 @@ xaga-history
 - Listing and counting do not read the whole file again for each request.
 - A read-only instance still shows visits that the writing instance has added.
 - History lists still work with document indexing off.
+- Under **All**, a Collection includes visited articles that are in Trash, with the
+  existing **In Trash** label on the row. Today it leaves them out when the list loads.
+  Opening one shows **In Trash** and **Restore**, as elsewhere. **Saved** and
+  **Unread** leave out articles in Trash.
 
 ### Sidebar counts
 
-- **All** shows how many articles a period lists, without reading unread or Saved state.
+- **All** counts from the history in memory alone, with no index query and no check of
+  article files. Its number includes articles in Trash, as the list does. An article
+  whose file was deleted outside Xaga can still be counted, although the list skips it.
 - **Saved** reads the Saved article IDs in one query and compares them with the history
-  in memory, instead of looking up the visited articles in batches.
+  in memory, instead of looking up the visited articles in batches. The query already
+  leaves out articles in Trash.
 - **Unread** shows no number for History Collections or their favorites, and Xaga does
   not count them. They stay visible, as Collections without a count do today, and
   opening one still lists its unread articles. A folder's total leaves them out.
@@ -72,7 +80,8 @@ xaga-history
 
 ### Emptying Trash
 
-- Articles in Trash keep their records, so **Restore** brings their history back.
+- Moving an article to Trash and restoring it leave its records unchanged. Emptying
+  Trash is what takes an article out of History.
 - Emptying Trash removes the articles' history first, whether or not recording is on:
   their records, then their saved Back/Forward destinations. The Trash journal record,
   Feeds, Favorites, article files, and index rows follow.
@@ -89,6 +98,7 @@ xaga-history
   upgrade can run again.
 - A test cuts and blanks a record at every position and checks that it is never read
   as another article or another time.
+- Browser tests cover an article in Trash in a History list under each filter.
 - Tests cover a failure at each step of emptying Trash, and a damaged first line.
 - The benchmark covers at least 600,000 records, with repeat visits and changes of
   view. `design_scale.md` records the time to read the file and to count.
