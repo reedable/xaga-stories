@@ -5,8 +5,9 @@ its comment are committed. Preserve copying, native context menus, and
 dragging a selection across existing highlights without accidentally
 opening an existing highlight’s controls.
 
-Explore whether annotation removal should support Undo as part of the
-[destructive interactions review](../active/spike/destructive-interactions.md).
+Explore whether deleting an annotation should support Undo. Today its palette asks
+in place, following the
+[destructive actions convention](https://github.com/reedable/xaga/blob/main/docs/conventions/interface/destructive_actions.md).
 
 - [Annotation tooltip](../../../xaga/main/src/components/content/AnnotationTooltip.tsx)
 - [Selection and annotation interactions](../../../xaga/main/src/components/content/HtmlReader.tsx)
