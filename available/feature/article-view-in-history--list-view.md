@@ -38,23 +38,14 @@ From reading [pull request 241](https://github.com/reedable/xaga/pull/241) at
   are not rewritten.
 - Opening an article from a History Collection still records no visit and does not
   change its position.
+- Switching views in an article opened from a History Collection does not change the
+  saved visit. Opening it from that Collection again uses the saved view.
 - Opening an article from any other list still starts in its default view.
 - The change ships in 0.31 under the minor-version increment made by the first
   story. It needs its own increment only if 0.31 is released without it.
 - The library upgrade preserves existing visits.
 - The User Guide and ListView behavior describe History Collections as the
   exception to the default view.
-
-## Remaining work
-
-Decide what happens when the user switches views in an article opened from a
-History Collection:
-
-- **Update the saved visit.** The article opens in the new view next time. This
-  matches Back and Forward, where switching updates the current entry. Browsing
-  History then changes saved visits, though not their times.
-- **Leave the saved visit unchanged.** History keeps the view used at the time of
-  the visit. A view switched while browsing History is not remembered there.
 
 ## References
 

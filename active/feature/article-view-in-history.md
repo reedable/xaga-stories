@@ -34,7 +34,7 @@ From reading the code at Xaga 0.30.2; not yet reproduced in the app:
 ## Sequencing
 
 1. This story.
-2. [Restore the article view from History Collections](../../backlog/feature/article-view-in-history--list-view.md)
+2. [Restore the article view from History Collections](../../available/feature/article-view-in-history--list-view.md)
 
 ## Requirements
 
