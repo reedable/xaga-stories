@@ -26,10 +26,11 @@ guide's text and left the images alone.
 
 ## Sequencing
 
-Work from the local `develop` branch, which combines #250,
+Branch from `origin/main`. Write the text and take the screenshots against the local
+`develop` branch, which combines #250,
 [#251](https://github.com/reedable/xaga/pull/251), and
 [#252](https://github.com/reedable/xaga/pull/252) before they merge. Merge this
-story's pull request after those three.
+story's pull request after #250, whose behavior the guide describes.
 
 ## Requirements
 
