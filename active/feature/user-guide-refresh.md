@@ -4,7 +4,8 @@
 
 Several UI changes are landing close together, and the User Guide's screenshots
 were left for one pass once they settle. Retake the screenshots and check that the
-guide's text matches the app.
+guide's text matches the app. Review the rest of Xaga's documentation for statements
+that the code has outgrown.
 
 ### Evidence and examples
 
@@ -25,13 +26,15 @@ guide's text and left the images alone.
 
 ## Sequencing
 
-Start after #250 merges and the user confirms that the current UI changes have
-settled.
+Work from the local `develop` branch, which combines #250,
+[#251](https://github.com/reedable/xaga/pull/251), and
+[#252](https://github.com/reedable/xaga/pull/252) before they merge. Merge this
+story's pull request after those three.
 
 ## Requirements
 
-- Every image the guide uses, in light and dark, matches the app on `main` at the
-  time of capture. Create them with `npm run guide:capture`.
+- Every image the guide uses, in light and dark, matches the app on `develop` at
+  the time of capture. Create them with `npm run guide:capture`.
 - The script runs to completion. Update its selectors where labels have changed.
 - Each image's alternative text describes what the new image shows.
 - The labels, menu items, and steps in the guide match the app. Include deleting and
@@ -40,6 +43,8 @@ settled.
   script.
 - `topics.png` and `topics-dark.png` are deleted and not replaced, and
   `browser_capture.md` no longer says the script captures Topics.
+- The other documents under `docs/`, and the repository's README, agree with the
+  code on `develop`. Correct statements that the code has outgrown.
 
 ## Out of scope
 
