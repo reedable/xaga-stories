@@ -97,6 +97,8 @@ xaga-history
 
 - Shrinking the file or removing repeated records.
 - The format of saved Back/Forward destinations.
+- Showing which History Collections have unread articles. See
+  [Decide how History Collections show unread articles](../spike/unread-history-collections.md).
 - Unread counts for Feeds and other Collections.
 
 ## References
