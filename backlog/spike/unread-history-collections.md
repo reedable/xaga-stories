@@ -39,6 +39,8 @@ run each on a machine with other load.
 - The History runs had 100,000 visited articles with three visits each. All of them
   were unread and Saved, so every lookup returned every ID it asked for. Half of the
   two million rows were unread.
+- The All Items and All Tags times come from another fixture of the same size with only
+  10,000 unread articles, so they do not compare directly with the History times.
 - The ~7.5 s covers 196 queries: 98 for unread and 98 for Saved, each with up to 1,024
   IDs. The two sets run at the same time, so unread alone is not simply half.
 - Not measured: `unread_ids()`, which loads every unread ID; the lookup for unread state
