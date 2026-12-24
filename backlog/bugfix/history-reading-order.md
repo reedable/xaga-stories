@@ -3,13 +3,23 @@
 ## Summary
 
 A History Collection appears to be sorted by article date. It must be ordered by
-when each article was read, most recent first, and the list must make that order
-evident.
+when each article was read, most recent first. Rows keep showing the article date.
 
 ### Evidence and examples
 
-Reported by the user, without the Collection, app version, or articles involved.
-The cause is not confirmed.
+Reported by the user for **Today**. The app version and the order actually shown
+were not given, and the cause is not confirmed.
+
+Example: three articles are read today, in this order.
+
+| Read | Title | Article date |
+| ---- | ----- | ------------ |
+| 1st  | Foo   | 1 Jan 2026   |
+| 2nd  | Bar   | 10 Oct 2025  |
+| 3rd  | Baz   | 3 Mar 2026   |
+
+- Expected in **Today**: Baz, Bar, Foo.
+- Sorted by article date, the list would be Baz, Foo, Bar.
 
 From the code at `37215f45` (0.30.3), not from running the app:
 
@@ -35,28 +45,23 @@ articles against conflicting article dates.
   filter, with document indexing off, and in a restored startup view.
 - When a reading is recorded while a History Collection is displayed, the list
   shows the article in its new position without a manual refresh.
-- A native test and a browser test use articles whose reading order is the
-  reverse of their article dates.
-- The date shown in History rows, and the effect of reopening an article from
-  History, follow the decisions under **Remaining work**.
-- The User Guide and the ListView architecture document describe the result.
+- History rows show the article date, as they do now.
+- A native test and a browser test cover the example above: the list is Baz, Bar,
+  Foo, and each row shows its article date.
+- The User Guide states that History lists the most recently read article first.
 
 ## Out of scope
 
 - The order of any other list.
-- The dates shown outside History Collections.
+- Showing the reading time in History rows, or grouping them by day.
+- Recording a visit when an article is opened from a History Collection. It keeps
+  its previous visit time, as the User Guide documents.
 
 ## Remaining work
 
-- Reproduce the report. Record the Collection, the app version, and the expected
-  and actual order of at least two articles. If the order does follow article
-  dates, find the cause and add it to the evidence.
-- Decide what date History rows show: the reading time in place of the article
-  date, both, or the article date as now. Showing the reading time also allows
-  headings by the day read.
-- Decide whether opening an article from a History Collection counts as reading
-  it. If it does, the article moves to the top of the list while the user is
-  browsing it.
+Reproduce the example in the app and record the version and the order shown. If
+the order is wrong, find the cause and add it to the evidence. If it is right,
+confirm with the user what remains of the report.
 
 ## References
 
