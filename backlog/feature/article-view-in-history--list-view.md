@@ -8,8 +8,8 @@ history story does this for **Back** and **Forward** only.
 
 ### Evidence and examples
 
-Reported by the user while going through a History Collection: an article last
-viewed in Reader does not open in Reader.
+Reported by the user: going through a History Collection does not show each
+article in the view, Summary or Reader, it was viewed in.
 
 From reading [pull request 241](https://github.com/reedable/xaga/pull/241) at
 `e6e78963`, not from running the app:
