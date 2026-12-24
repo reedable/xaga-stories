@@ -73,6 +73,29 @@ From reading the code at Xaga 0.30.2; not yet reproduced in the app:
 
 - Recording the view for PDFs or for tag selections with no article open.
 
+## Remaining work
+
+### Verification handoff
+
+Verify commit `15b7c7569160eafedb02643d89f86ab426da61bb` on
+`feature/article-view-in-history` ([pull request 241](https://github.com/reedable/xaga/pull/241))
+on macOS with a desktop session. The browser tests mock page downloads and saved
+history files, so these checks remain:
+
+1. Run `npm run test:gui` from the checkout. Expect every native test to pass.
+2. Run the app on a copy of a 0.30 library that has saved reading history, and
+   upgrade the library. Expect Back to open older entries in the current default
+   view.
+3. Open a Feed article with no saved body in **Summary** and switch to
+   **Reader**. Expect a loading status, then the body.
+4. Switch views on one article, open another, and quit. Reopen Xaga and choose
+   Back. Expect the first article in the view last used there.
+5. Repeat step 3 for an article in Trash, and in a second Xaga window opened
+   read-only on the same library. Expect the body to appear with no error, and
+   to be missing from the article's saved file.
+
+Record the macOS version, the result of each step, and any error details.
+
 ## References
 
 - [`EntityView.tsx`](https://github.com/reedable/xaga/blob/main/src/components/content/EntityView.tsx)
