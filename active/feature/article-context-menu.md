@@ -78,6 +78,11 @@ without limiting that to sentence case.
   and all those above it are already read.
 - **Mark This and Above as Read** saves and indexes in batches as **Mark all read**
   does, and reports each article that could not be saved the same way.
+- A date heading's context menu offers **Mark Above as Read**, which marks every
+  unread article above the heading and none below it. It is disabled when nothing
+  above would change. The first heading has no menu. The heading does not become a
+  tab stop: **Mark This and Above as Read** on the last article above it makes the
+  same change from the keyboard.
 - Changed articles stay in the open list, including with the Unread filter. Unread
   counts update, as does the **Share** menu when the open article changes.
 - The Favorites item is absent when indexing is off, as in the **Share** menu.
@@ -85,7 +90,7 @@ without limiting that to sentence case.
 - Annotations, articles in Trash, and the **Saved view** shown at startup have no
   context menu.
 - Browser tests open the menu by pointer and by keyboard and perform each item.
-  They cover a date-grouped list, a list containing annotations, the first article,
+  They cover date headings, a list containing annotations, the first article,
   a partial save failure, a read-only library, and indexing off.
 - The User Guide, ListView behavior, and App layout describe the menu.
 
@@ -118,7 +123,8 @@ without limiting that to sentence case.
 ## Out of scope
 
 - Context menus on annotations.
-- Marking the articles below an article read.
+- Marking the articles below an article or a date heading read, or marking one day
+  read.
 - Changing what any existing button or menu item does, or its wording beyond
   capitalization.
 - Text that the capitalization rule keeps in sentence case: tooltips and the
