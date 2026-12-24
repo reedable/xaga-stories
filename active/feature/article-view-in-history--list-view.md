@@ -3,8 +3,9 @@
 ## Summary
 
 Opening an article from a History Collection in the ListView must show it in the
-view recorded for that visit, **Summary** or **Reader**. The article view in
-history story does this for **Back** and **Forward** only.
+view recorded for that visit, **Summary** or **Reader**.
+[Pull request 241](https://github.com/reedable/xaga/pull/241) does this for
+**Back** and **Forward** only.
 
 ### Evidence and examples
 
@@ -23,13 +24,6 @@ From reading [pull request 241](https://github.com/reedable/xaga/pull/241) at
 - The User Guide says that opening an article again from a list starts in its
   default view.
 
-## Sequencing
-
-1. [Record the article view in history](article-view-in-history.md)
-2. This story, on a branch based on
-   [pull request 241](https://github.com/reedable/xaga/pull/241). If that pull
-   request is still open when this work is finished, stack this one behind it.
-
 ## Requirements
 
 - Each recorded visit saves the article view last shown during that visit.
@@ -43,8 +37,8 @@ From reading [pull request 241](https://github.com/reedable/xaga/pull/241) at
 - Switching views in an article opened from a History Collection does not change the
   saved visit. Opening it from that Collection again uses the saved view.
 - Opening an article from any other list still starts in its default view.
-- The change ships in 0.31 under the minor-version increment made by the first
-  story. It needs its own increment only if 0.31 is released without it.
+- The change ships in 0.31 under the minor-version increment made by pull
+  request 241. It needs its own increment only if 0.31 is released without it.
 - The library upgrade preserves existing visits.
 - The User Guide and ListView behavior describe History Collections as the
   exception to the default view.
