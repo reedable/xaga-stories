@@ -21,9 +21,9 @@ Moving the control to fix the first case would misalign the second.
 ## Requirements
 
 - When a Topic is shown, the toolbar has a sort button immediately before the
-  settings button. With the Sidebar shown, it is a separate round button. With the
-  Sidebar hidden, it joins the capsule that holds settings, Refresh, and the
-  Sidebar toggle. Lists that have no sort control today have no sort button.
+  settings button. With the Sidebar shown, the two share one capsule. With the
+  Sidebar hidden, both are in the capsule that also holds Refresh and the Sidebar
+  toggle. Lists that have no sort control today have no sort button.
 - The button opens a menu with **Most Relevant** and **Most Recent**. A checkmark
   marks the current sort, and choosing an item applies it as the control does now.
 - The row that held the sort control is gone, with no empty space in its place.
