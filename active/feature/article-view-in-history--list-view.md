@@ -25,8 +25,10 @@ From reading [pull request 241](https://github.com/reedable/xaga/pull/241) at
 
 ## Sequencing
 
-1. [Record the article view in history](../../active/feature/article-view-in-history.md)
-2. This story, claimed after the first one lands.
+1. [Record the article view in history](article-view-in-history.md)
+2. This story, on a branch based on
+   [pull request 241](https://github.com/reedable/xaga/pull/241). If that pull
+   request is still open when this work is finished, stack this one behind it.
 
 ## Requirements
 
