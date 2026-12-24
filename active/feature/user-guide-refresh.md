@@ -20,7 +20,8 @@ guide's text and left the images alone.
   checked: whether those images include the changes in #249.
 - `topics.png` and `topics-dark.png` are not used by the guide, and
   `scripts/capture-user-guide.mjs` does not create them.
-  `docs/development/browser_capture.md` says the script captures Topics.
+  `docs/development/browser_capture.md` says the script captures Topics. They show
+  adding an article to a Topic by hand, which `e0fe53fa` removed on 2026-12-13.
 
 ## Sequencing
 
@@ -37,17 +38,13 @@ settled.
   removing, context menus, confirmations, and the article toolbar in a narrow window.
 - The training lessons and `browser_capture.md` agree with the updated guide and
   script.
-- The unused Topics images are resolved as the user decides.
+- `topics.png` and `topics-dark.png` are deleted and not replaced, and
+  `browser_capture.md` no longer says the script captures Topics.
 
 ## Out of scope
 
 - Changes to the app's UI or labels. Record a problem found in the app as a separate
   story.
-
-## Remaining work
-
-- Ask the user whether to delete the two Topics images, or to capture them again and
-  use them in the guide's Topics section.
 
 ## References
 
