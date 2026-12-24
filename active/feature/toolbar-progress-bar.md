@@ -63,6 +63,30 @@ From reading the code at `bdd48247`; not yet reproduced in the app:
 - The separate progress bar at the top of the article in `ArticleReader`.
 - Progress bars in lists, search results, and the search model download.
 
+## Remaining work
+
+### Verification handoff
+
+Check commit `0248bef9a9204f41da698e3c5114724bee7a345a` on `feature/toolbar-progress-bar`
+([pull request #243](https://github.com/reedable/xaga/pull/243)) in the Mac app. The
+browser tests use a mock and do not load real pages. Use a writable test library and
+an internet connection, and leave **Article load timeout** at 10 seconds to start.
+
+1. Enter the URL of an unsaved article in the address bar. The bar fills from the
+   left inside the address bar, jumps to full when the article is ready, and
+   disappears. Nothing moves.
+2. Choose **Reload this page**. The bar behaves the same way.
+3. Choose **Show original site**. The bar runs in the main window until the page is
+   saved, although the site window stays open.
+4. Set **Article load timeout** to 30 seconds and reload. The bar fills about three
+   times as slowly.
+5. Load a URL that does not respond. The bar reaches full at the timeout, disappears
+   when the load ends, and the error appears.
+6. Turn on **Reduce motion** in macOS and reload. The bar advances in steps.
+7. Turn on VoiceOver and reload. The load is announced once.
+
+Record the macOS version, the result of each step, and a screenshot of the bar.
+
 ## References
 
 - [`Toolbar.tsx`](https://github.com/reedable/xaga/blob/main/src/components/content/Toolbar.tsx)
