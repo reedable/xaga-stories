@@ -31,6 +31,11 @@ From reading the code at Xaga 0.30.2; not yet reproduced in the app:
   view still parse if the new field is optional, but older Xaga versions reject
   records that have one.
 
+## Sequencing
+
+1. This story.
+2. [Restore the article view from History Collections](../../backlog/feature/article-view-in-history--list-view.md)
+
 ## Requirements
 
 ### History
