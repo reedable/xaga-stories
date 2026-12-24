@@ -69,7 +69,8 @@ xaga-history
 
 - **All** counts from the history in memory alone, with no index query and no check of
   article files. Its number includes articles in Trash, as the list does. An article
-  whose file was deleted outside Xaga can still be counted, although the list skips it.
+  whose file was deleted outside Xaga can still be counted, although the list skips it;
+  see [Integrity](#integrity).
 - **Saved** reads the Saved article IDs in one query and compares them with the history
   in memory, instead of looking up the visited articles in batches. The query already
   leaves out articles in Trash.
@@ -77,6 +78,20 @@ xaga-history
   not count them. They stay visible, as Collections without a count do today, and
   opening one still lists its unread articles. A folder's total leaves them out.
 - The library filter still shows how many matching articles each period lists.
+
+### Integrity
+
+Reading History is a convenience, and losing some of it is acceptable. Keep it as cheap
+as possible at runtime.
+
+- Recovery does not check, repair, or reconcile history against the article files or the
+  index. Adding a record does not wait for a disk sync.
+- These results are intended, not bugs: a crash can lose recent visits, a damaged record
+  is dropped without a message, a damaged first line starts a new history, and a count
+  under **All** can include an article whose file was deleted outside Xaga.
+- `library_layout.md` and `crash_consistency.md` state this exception and these results,
+  so that they are not reported or fixed as bugs. A comment where the count is computed
+  points there.
 
 ### Emptying Trash
 
@@ -118,4 +133,5 @@ xaga-history
 - [Collection filter](https://github.com/reedable/xaga/blob/main/docs/architecture/library/pins.md#collection-filter)
 - [Reading History Collections](https://github.com/reedable/xaga/blob/main/docs/architecture/interface/list_view.md#reading-history-collections)
 - [Library directory layout](https://github.com/reedable/xaga/blob/main/docs/architecture/library/library_layout.md#data-ownership-and-derived-indexes)
+- [Crash consistency](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/crash_consistency.md)
 - [Design scale](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/design_scale.md#sidebar-filter-counts)
