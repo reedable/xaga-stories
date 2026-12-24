@@ -29,7 +29,8 @@ Read in the code at Xaga `4045af67` (2026-12-24).
 
 ### File format
 
-The first line identifies the file. Each record starts with a newline instead of
+Visits are in `metadata/reading-history/visits.log`. The first line identifies the
+file. Each record starts with a newline instead of
 ending with one, so a partial record cannot run into the next.
 
 ```text
@@ -123,7 +124,7 @@ as possible at runtime.
 - Shrinking the file or removing repeated records.
 - The format of saved Back/Forward destinations.
 - Showing which History Collections have unread articles. See
-  [Decide how History Collections show unread articles](../spike/unread-history-collections.md).
+  [Decide how History Collections show unread articles](../../backlog/spike/unread-history-collections.md).
 - Unread counts for Feeds and other Collections.
 
 ## References

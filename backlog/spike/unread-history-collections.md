@@ -17,7 +17,7 @@ Read in the code and docs at Xaga `4045af67` (2026-12-24), except where noted.
   unread article, which grows with intake, and every visited article, which grows with
   reading.
 - Today the sidebar shows an unread count for each period and hides periods with none.
-- [Store Reading History visits in one append-only file](../feature/reading-history-file.md)
+- [Store Reading History visits in one append-only file](../../active/feature/reading-history-file.md)
   removes the number under **Unread** and keeps every period visible. The user can
   still find the article by opening the period, but nothing shows which periods have
   one, and most open an empty list.
