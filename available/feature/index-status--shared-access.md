@@ -107,7 +107,7 @@ one added.
 - Reporting in a read-only window that another Xaga process is still building the
   index.
 - `list_annotations`, which
-  [Remove unused app routes](remove-unused-app-routes.md)
+  [Remove unused app routes](../../active/feature/remove-unused-app-routes.md)
   removes.
 - Changing the library storage model.
 
