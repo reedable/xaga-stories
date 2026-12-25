@@ -10,7 +10,9 @@ metadata columns in one query and find the rows without a vector in a second.
 
 `list_entries_meta` runs a query with no column projection and collects every
 batch before it builds the map. A benchmark compared it with two alternatives on
-synthetic tables in which 2% of rows had no vector. All three produced the same map.
+synthetic tables in which 2% of rows had no vector
+([xaga#274](https://github.com/reedable/xaga/pull/274)). All three produced the
+same map.
 
 Measured with release builds on an Apple M1 Max, macOS 27.2.1. Memory is the
 median peak physical footprint, with each read in its own process:
@@ -31,11 +33,6 @@ median peak physical footprint, with each read in its own process:
 - **Remaining cost:** finding the rows without a vector still adds temporary
   memory, about 170 MiB at 100,000 rows and 340 MiB at 400,000. The map itself
   still grows with the table.
-
-## Sequencing
-
-Start after the benchmark on the Xaga branch
-`spike/embedding-reads--recovery-metadata-memory` merges.
 
 ## Requirements
 
