@@ -27,8 +27,8 @@ Read in the code at Xaga `92daf7b2` (2026-12-25).
 
 ## Out of scope
 
-- Names that mean Favorites. See
-  [Rename shortcuts and pins to favorites](../../active/feature/rename-shortcuts-to-favorites.md).
+- Names that mean Favorites, which
+  [#278](https://github.com/reedable/xaga/pull/278) renamed.
 - Changing what All Items and Trash show or where they appear.
 
 ## Remaining work

@@ -21,15 +21,11 @@ checked again at `e61dcf6d`.
 | `onLoaderPageLoaded` | The `Platform` method and its `useEvents` wrapper have no users. |
 | `listTags`, `list_tags` | Returns the `tags` field of the `read_tag_status` result. Its only caller, `MissingShortcutDialog`, checks whether a Tag ID exists. |
 
-## Sequencing
-
-Start after
-[Rename Shortcuts to Favorites](../../active/feature/rename-shortcuts-to-favorites.md)
-merges. It changes many of the same files. In its unmerged work, the routes that end
-in `Pinned` become `setFeedFavorite`, `setTopicFavorite`, and `setEntryFavorite`, with
-matching command names. `onEntryPinChanged` becomes `onEntryFavoriteChanged`, and
-`MissingShortcutDialog` becomes `MissingFavoriteDialog`. The table above uses the
-names on `main` at `e61dcf6d`.
+The table uses the names at `e61dcf6d`.
+[#278](https://github.com/reedable/xaga/pull/278) has since renamed the routes that end
+in `Pinned` to `setFeedFavorite`, `setTopicFavorite`, and `setEntryFavorite`, with
+matching command names. `onEntryPinChanged` is now `onEntryFavoriteChanged`, and
+`MissingShortcutDialog` is now `MissingFavoriteDialog`.
 
 ## Requirements
 
