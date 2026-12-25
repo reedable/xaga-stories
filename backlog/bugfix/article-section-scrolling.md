@@ -37,8 +37,8 @@ From the code:
 
 ## Out of scope
 
-- Links whose section is not in the article. The
-  [broken links story](../../active/bugfix/article-fragment-links.md) covers them.
+- Links whose section is not in the article. They
+  [render as text](https://github.com/reedable/xaga/pull/267).
 - Keeping section `id`s when an article is saved, and restoring them in articles
   that are already saved.
 
