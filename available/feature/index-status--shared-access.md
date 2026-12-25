@@ -46,7 +46,7 @@ These results come from reading the code at `e61dcf6d`. The app was not run.
 2. Complete this story before
    [Show why the library index cannot be used](index-status--unavailable-views.md).
 
-[Rebuild the library index from the app](../../available/feature/rebuild-index-in-app.md)
+[Rebuild the library index from the app](rebuild-index-in-app.md)
 also reports build progress. Whichever story lands second uses the status the first
 one added.
 
@@ -88,9 +88,9 @@ one added.
 - A failure to open the index is logged with its cause. No status change deletes or
   recreates an index.
 - With **Index documents** off, All Items and Feeds still read files.
-- Tests cover each status, a missing model and a failed model with a healthy index, an upgrade that
-  cannot reopen the index, a failed read while Ready, an interrupted first build, and
-  a read-only window that sees another process's changes.
+- Tests cover each status, a missing model and a failed model with a healthy index,
+  an upgrade that cannot reopen the index, a failed read while Ready, an interrupted
+  first build, and a read-only window that sees another process's changes.
 - The time added by refreshing the handle on every read is measured with two million
   rows and recorded in `design_scale.md`.
 - Architecture documentation describes the access path, the freshness rule, and the
@@ -107,7 +107,7 @@ one added.
 - Reporting in a read-only window that another Xaga process is still building the
   index.
 - `list_annotations`, which
-  [Remove unused app routes](../../available/feature/remove-unused-app-routes.md)
+  [Remove unused app routes](remove-unused-app-routes.md)
   removes.
 - Changing the library storage model.
 

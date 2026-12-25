@@ -65,7 +65,7 @@ merges. It supplies the statuses used here.
 
 - Reading a Feed's articles from files when the index has failed.
 - Rebuilding a failed index. See
-  [Rebuild the library index from the app](../../available/feature/rebuild-index-in-app.md).
+  [Rebuild the library index from the app](rebuild-index-in-app.md).
   If that story has landed, the Failed message points to its action.
 - A notice during routine recovery at startup.
 
