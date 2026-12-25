@@ -1,8 +1,11 @@
 # Privacy presets: Permissive, Vigilant, Paranoid
 
 Let users choose a privacy posture once instead of working through each switch
-in **Settings → Privacy**. A preset sets the individual controls, which stay
-visible and editable.
+in **Settings → Privacy**. A preset is a shortcut: it
+sets the individual controls once, and they stay visible and editable. It is not
+a mode, so no behavior depends on which preset was chosen, only on the settings
+themselves. When the settings match no preset, Settings shows **Custom**. A
+later release that changes a preset does not change anyone's saved settings.
 
 - **Permissive**: articles look and work as publishers intended. Publishers and
   image hosts can learn more about the reader.
@@ -83,18 +86,60 @@ This is a larger commitment than the other Paranoid changes:
   with the library but can be forgotten. Either needs a recovery path.
 - It converts every file, and must survive interruption. Plain copies can remain
   in earlier backups, upgrade archives, and storage snapshots.
-- File names, sizes, and dates can still reveal information unless they are
-  hidden too.
+- [File names reveal what the user saved](#names-that-identify-articles), so
+  encrypting only the contents is not enough. Sizes and dates can reveal
+  information too.
 - Browsing without an index reads files directly, so decryption adds to the
   slowest path.
 
-Turning indexing on for an encrypted library would have to be refused, or
-explained as writing its content unencrypted, until the index can be protected
-too. An export to plain files should always be available.
+Encryption is offered only when **Index documents** and **Record reading
+history** are both off. An encrypted library with a readable index gives false
+security: anyone who looks beside the files finds much of the same text. A
+warning does not fix that.
 
-Before promising encryption, find every other place library content is written
-unencrypted, such as saved window state, logs, temporary files, and PDFs opened
-in another app.
+Turning those settings off is not enough, because today both keep their existing
+data. Encrypting also deletes the index and saved history. While the library is
+encrypted, both settings stay off and explain why; turning either on means
+decrypting the library first. Paranoid sets all three together, and a user on
+another preset can reach the same state one setting at a time. An export to
+plain files should always be available.
+
+The index is the obvious leak, but any other readable copy has the same effect.
+Do not ship encryption until every place Xaga writes library content has been
+found and either encrypted, removed, or named to the user. Check saved window
+state, logs, temporary files, upgrade archives, and PDFs opened in another app.
+
+### Names that identify articles
+
+Many names in a library are the first 12 hexadecimal characters of the SHA-256
+of a URL, with no secret involved. Someone who suspects the user read a
+particular article can hash its URL and look for the name, without decrypting
+anything.
+
+- **Reading history** is the worst case. Each visit is stored under the
+  article's ID in a file named for the time, so a match can show that the user
+  opened the article, and when. This is why history must be off and deleted
+  before encryption is offered.
+- **Article, PDF, and image files** allow the same check. A match shows that the
+  library holds the article, though not that the user read it. Articles whose
+  ID comes from their Feed can be matched if that ID is known.
+
+**Requirement: an encrypted library must name files with a keyed hash, using a
+secret key.** An ordinary salt is not enough. A salt stored in readable form lets
+the same person add it to the suspected URL, hash that, and find the match.
+
+```text
+today:      name = SHA-256(url)
+encrypted:  name = HMAC-SHA-256(name key, url)
+```
+
+- Derive the name key from the library's encryption key, and never store it in
+  readable form. With the library unlocked, Xaga can still go straight from a URL
+  to its file.
+- Apply this to every name that identifies content: articles, PDFs, images,
+  Feeds, and website icons. IDs supplied by a Feed need it too.
+- Encrypting an existing library renames its files and updates the references
+  between them. No old name may remain.
 
 ## Turning on Paranoid
 
@@ -134,21 +179,15 @@ without an explicit request.
 
 - Can a user choose Paranoid without encryption, for example to keep using other
   editors with the library?
-- Does each library have its own recovery key? What happens when a user on
-  Paranoid opens a library that is not encrypted?
+- Does each library have its own recovery key?
 - What happens to earlier plain copies, such as upgrade archives beside the
   library? Xaga can list the ones it made, but not backups made elsewhere.
-- What happens when a user changes one control after choosing a preset? Showing
-  **Custom** is simple; showing "Vigilant, 1 change" keeps the starting point
-  visible.
-- If a later release changes a preset or adds a setting, do existing users
-  follow the preset or keep their saved values?
 - Does Paranoid suspend the list of sites with kept sessions, or clear it?
   Switching back should not lose the user's list. Data already saved by
   websites also stays on disk unless the user clears it.
 - Indexing and reading history are set per library, while the Privacy settings
-  apply to all libraries. Is a preset chosen per library, or does Paranoid turn
-  indexing off in every library the user opens?
+  apply to all libraries. Does a preset set the per-library controls only for the
+  open library? Settings would then need to show which libraries still differ.
 - Do **Allow unencrypted HTTP** and **Allow HTTPS connections on other ports**
   stay outside presets? They are security protections, and Permissive should not
   quietly weaken them.
