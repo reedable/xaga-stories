@@ -75,4 +75,4 @@ Decide:
 - [`types.rs`](https://github.com/reedable/xaga/blob/main/crates/xaga-core/src/types.rs)
 - [Type identity](https://github.com/reedable/xaga/blob/main/docs/architecture/interface/type_identity.md)
 - [Layer ownership](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/layer_ownership.md)
-- [Save and show Feed descriptions](feed-descriptions.md)
+- [Save and show Feed descriptions](https://github.com/reedable/xaga/pull/269)
