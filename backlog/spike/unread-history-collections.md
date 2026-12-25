@@ -16,15 +16,15 @@ Read in the code and docs at Xaga `4045af67` (2026-12-24), except where noted.
 - The result is usually very small, but both sets it comes from can be large: every
   unread article, which grows with intake, and every visited article, which grows with
   reading.
-- Today the sidebar shows an unread count for each period and hides periods with none.
-- [Store Reading History visits in one append-only file](../../active/feature/reading-history-file.md)
-  removes the number under **Unread** and keeps every period visible. The user can
+- Before 0.32 the sidebar showed an unread count for each period and hid periods with
+  none. [Store Reading History visits in one append-only file](https://github.com/reedable/xaga/pull/258)
+  removed the number under **Unread** and keeps every period visible. The user can
   still find the article by opening the period, but nothing shows which periods have
   one, and most open an empty list.
 
 #### Known measurements
 
-From `design_scale.md`: release builds on an Apple M1 Max, two million index rows, one
+From `design_scale.md` before 0.32, with one file per visit: release builds on an Apple M1 Max, two million index rows, one
 run each on a machine with other load.
 
 | Request                                                            |   Time |
