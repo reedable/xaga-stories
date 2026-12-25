@@ -103,9 +103,8 @@ one added.
   reach the index after the model loads, as they do now when it is missing.
 - Reporting in a read-only window that another Xaga process is still building the
   index.
-- `list_annotations`, which
-  [Remove unused app routes](../../active/feature/remove-unused-app-routes.md)
-  removes.
+- `list_annotations`, which [#280](https://github.com/reedable/xaga/pull/280)
+  removed.
 - Changing the library storage model.
 
 ## References
