@@ -92,7 +92,7 @@ Mac with Xaga 0.31.0 installed. The clear command was not run.
 - PDFs opened in another app, and copies made by macOS or backup software.
 - The wording of the **Clear Website Data…** confirmation about undoing the
   action, covered by
-  [Align the remaining destructive prompts](../feature/align-remaining-destructive-prompts.md).
+  [Align the remaining destructive prompts](../../backlog/feature/align-remaining-destructive-prompts.md).
 
 ## Remaining work
 
