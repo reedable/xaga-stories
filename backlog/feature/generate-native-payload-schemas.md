@@ -6,9 +6,8 @@ Generate the Zod schemas for everything Rust sends to the UI from the Rust types
 in `camelCase`, and remove the handwritten schemas and field renaming in
 `src/platform/native/payloads.ts`.
 
-The [type generation spike](../../active/spike/ts-type-codegen.md) built the
-generator with `ts-rs` and `ts-to-zod`. It covers event names, error codes, `Feed`,
-and the Tag payloads. This story covers the other payloads.
+The generator from [#268](https://github.com/reedable/xaga/pull/268) uses `ts-rs`
+and `ts-to-zod`. It covers event names, error codes, `Feed`, and the Tag payloads. This story covers the other payloads.
 
 ### Evidence and examples
 
@@ -29,10 +28,6 @@ From the code:
   field and `serde` attributes, so it cannot derive what these types send.
 - Some events have no schema. `loader:closed`, `feeds:imported`, and
   `bookmarks:imported` only declare a TypeScript type.
-
-## Sequencing
-
-Starts after the prototype on Xaga's `spike/ts-type-codegen--ts-rs` branch merges.
 
 ## Requirements
 
