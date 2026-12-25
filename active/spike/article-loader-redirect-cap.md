@@ -28,6 +28,13 @@ not establish redirect count, especially for HTTPS tunnels and reused connection
 - Determine which redirect classes are visible through current Tauri/Wry hooks,
   including response-to-download navigation, and whether a Wry extension would
   expose any missing main-frame events.
+- Prototype a Wry callback for
+  `webView:didReceiveServerRedirectForProvisionalNavigation:` that only reports
+  the redirect. Xaga counts redirects and stops the load or destroys the webview
+  when the count exceeds the cap. Record whether the callback fires once per
+  main-frame redirect, whether Xaga can attach a handler before the first
+  redirect without patching Tauri, and whether the request over the cap is sent
+  before the load stops. Keep the Wry prototype local.
 - Establish whether subresource redirect chains can be observed and refused. If
   they cannot, separate that limitation from enforceable main-frame behavior.
 - Present the enforceable scopes and their tradeoffs for a user decision. The
@@ -37,6 +44,6 @@ not establish redirect count, especially for HTTPS tunnels and reused connection
 ## References
 
 - `src-tauri/src/article_loader.rs`
-- [Wry navigation policy](https://github.com/reedable/wry/blob/566f7b984147d58e05e69c8dcf8cf6336cc465bb/src/wkwebview/navigation.rs)
+- [Wry navigation policy](https://github.com/reedable/wry/blob/343436e2f856f941fb311cde9299fbc95a372901/src/wkwebview/navigation.rs)
 - `crates/xaga-core/src/network_proxy.rs`
 - `docs/architecture/security/fetching_remote_content.md`
