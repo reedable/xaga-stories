@@ -17,7 +17,8 @@ Read in the code at Xaga `4045af67` (2026-12-24).
 - `history_counts_at_design_scale`, with 100,000 visited articles and 300,000 visits,
   took 13.0 s for four periods: about 5 s for the walk and 7.5 s to read unread and
   Saved state from the index. The sidebar repeats the count after each visit and each
-  change of reading or Saved state, under every choice of the collection filter.
+  change of reading or Saved state, under Unread and Saved. Under All it requests no
+  History or Tag counts, so they are missing or out of date there.
 - `filter_entry_ids` looks up 1,024 visited articles per query, so those 100,000
   articles take 98 queries for unread state and 98 for Saved state.
 - Opening an article marks it read, so a visited article is unread only if the user
