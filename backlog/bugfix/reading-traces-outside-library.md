@@ -38,23 +38,37 @@ Mac with Xaga 0.31.0 installed. The clear command was not run.
 - It works while loader windows are open, or tells the user what to close first.
 - If any part cannot be cleared, the user sees an error. The command never
   reports success for data that remains.
-- Library files and settings, including the list of kept sites, do not change.
+- Library files, settings, the list of kept sites, and saved main window state do
+  not change.
 
 ### Data Xaga no longer uses
 
 - Leftover WebKit caches from earlier versions are removed without the user
   having to run a command. Data still in use is kept.
-- Removing a site from **Keep website sessions**, and turning off **Keep main
-  window state between launches**, follow the behavior chosen under
-  **Remaining work**.
+- Removing a site from **Keep website sessions** deletes its saved data right
+  away. Settings says so before the user removes the site. If a loader window is
+  using the data, it is deleted once that window closes.
+- Turning off **Keep main window state between launches** deletes the saved
+  state. If the running window still uses it, it is deleted by the next launch.
+- Data left by sites removed, or by the preference turned off, in earlier
+  versions is deleted too.
+- A deletion that fails is reported or retried at the next launch, and is not
+  shown as complete.
 
 ### Logs
 
-- Release logs contain no article, Feed, or bookmark URLs and no titles. This
-  includes URLs inside error values that are logged.
+- Release logs contain no article, Feed, or bookmark URLs, no article IDs, and no
+  titles. This includes values inside logged errors.
 - Log messages still identify the operation and the kind of failure.
 - The error shown to the user can still name the Feed or bookmark that failed.
-- Logs written by earlier versions do not keep these values indefinitely.
+- A normal shutdown deletes that run's log, including any rotated file.
+- After a crash or forced quit, the log stays through the next run so the user
+  can report the problem. The next normal shutdown deletes it.
+- Startup deletes every other leftover log, including those written by earlier
+  versions.
+- Xaga never deletes the log of another running Xaga process. Today all builds
+  and processes share `Xaga.log`, and switching libraries starts the new process
+  before the old one exits.
 
 ### Verification
 
@@ -62,8 +76,10 @@ Mac with Xaga 0.31.0 installed. The clear command was not run.
   per-site store, clears it, and confirms that the records are gone.
 - The clear command is checked in a bundled build as well as a development
   build, using a disposable identity. Tests never clear a real user's data.
-- Tests cover a failed clear and the log messages for a failed Feed refresh and
+- Tests cover a failed clear, and the log messages for a failed Feed refresh and
   a failed bookmark import.
+- Tests cover the log after a normal shutdown, after a crash and the following
+  run, after switching libraries, and with two processes running.
 - The User Guide and the security architecture documents describe the resulting
   behavior.
 
@@ -82,20 +98,6 @@ Mac with Xaga 0.31.0 installed. The clear command was not run.
 
 Confirm in a bundled build with a disposable identity that the clear command
 misses the installed app's data.
-
-Decide:
-
-1. **Removing a kept site.** Delete its saved data immediately, ask each time, or
-   keep the data and say so in Settings.
-2. **Turning off main window state.** Delete the saved state, or keep the current
-   documented behavior. If it is kept, decide whether **Clear Website Data…**
-   also removes it.
-3. **Article IDs in logs.** Remove them, or keep them for diagnosis even though
-   they can be matched to a known URL.
-4. **Existing logs.** Delete them once after updating, or let them be replaced as
-   the log rotates.
-5. **Scope.** Keep one story, or split the clear command fix from the rest so it
-   can be released first.
 
 ## References
 
