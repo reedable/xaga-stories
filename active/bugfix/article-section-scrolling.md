@@ -20,19 +20,15 @@ From the code:
 - The click handler in `buildEntryHtml` cancels every link click and sends the
   resolved `a.href` to the parent. For a `#section` link, that is the `blob:` URL
   plus the fragment. `ArticleReader` passes it to `selectUrl` unchecked.
-- Readability rewrites `#section` to a full URL, such as
-  `https://example.org/post#section`, when the page has a base URL. Such a link
-  does not produce a `blob:` address.
 
 ## Requirements
 
 - Activating a link to a section that exists in the displayed article, by pointer
   or keyboard, scrolls to that section.
 - Doing so does not change the selected article or add a history entry.
-- This applies to a bare fragment and to a full URL that differs from the
-  article's own URL only by its fragment.
 - A `blob:` address from the article document never reaches the router.
-- Links to other pages behave as they do now.
+- A full URL is a regular navigation and behaves as it does now, even when it
+  points to a section of the same article.
 - Browser tests cover a section that exists and a link to another page.
 
 ## Out of scope
