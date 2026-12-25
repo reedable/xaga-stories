@@ -46,7 +46,7 @@ These results come from reading the code at `e61dcf6d`. The app was not run.
 2. Complete this story before
    [Show why the library index cannot be used](index-status--unavailable-views.md).
 
-[Rebuild the library index from the app](rebuild-index-in-app.md)
+[Rebuild the library index from the app](../../active/feature/rebuild-index-in-app.md)
 also reports build progress. Whichever story lands second uses the status the first
 one added.
 

@@ -51,7 +51,7 @@ names on `main` at `e61dcf6d`.
 ## Out of scope
 
 - `reset_embeddings`, which
-  [Rebuild the library index](rebuild-index-in-app.md) uses or removes.
+  [Rebuild the library index](../../active/feature/rebuild-index-in-app.md) uses or removes.
 - `loader_will_unload`, which records a diagnostic.
 
 ## References
