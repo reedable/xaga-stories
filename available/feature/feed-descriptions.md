@@ -22,38 +22,32 @@ From the code, not from running the app:
 ## Requirements
 
 - Adding or refreshing a Feed saves the publisher's description from RSS, Atom,
-  and JSON feeds as the `subtitle` in the Feed's `.atom` file.
+  and JSON feeds as the `subtitle` in the Feed's `.atom` file. The saved
+  description is plain text: HTML tags are removed and character references are
+  decoded before it is saved.
 - An existing Feed gets its description at its next successful refresh, without
   being added again.
-- A changed description updates the Feed's embedding. An unchanged description
-  does not cause the Feed to be embedded again.
+- When a successfully fetched and parsed feed has no description, a refresh
+  clears the saved one. A failed refresh keeps it.
+- A changed or cleared description updates the Feed's embedding. An unchanged
+  description does not cause the Feed to be embedded again.
 - **Edit Feed** shows the description under the label "Description" as plain,
-  selectable text that cannot be edited. HTML tags and character references do
-  not appear in it.
+  selectable text that cannot be edited.
 - A long description does not push the dialog's buttons out of view.
 - **Edit Feed** omits the row when the Feed has no description. **Add Feed** does
   not show it.
 - Refreshing keeps the Feed's name, default article view, and creation time.
 - Tests cover each feed format, a missing description, a description containing
-  HTML, and an existing Feed that gains a description.
+  HTML, an existing Feed that gains a description, a refresh that clears a
+  description, and a failed refresh that keeps one.
+- The change increments Xaga's minor version, because it changes the library
+  storage model.
 - The User Guide describes the row in **Edit Feed**.
 
 ## Out of scope
 
 - Editing a Feed's description or adding keywords to a Feed.
 - Showing the description outside **Edit Feed**.
-
-## Remaining work
-
-Decide:
-
-- Whether a refresh clears a saved description when the publisher no longer
-  supplies one, or keeps the last one.
-- Whether HTML is removed before the description is saved, which also keeps it
-  out of the embedding, or only when it is shown.
-- Whether saving `subtitle` changes the library storage model. If it does, the
-  story must require a minor-version increment. The format already allows the
-  field, and Xaga already reads it.
 
 ## References
 
@@ -63,4 +57,5 @@ Decide:
 - [`payloads.ts`](https://github.com/reedable/xaga/blob/main/src/platform/native/payloads.ts)
 - [`EditFeedDialog.tsx`](https://github.com/reedable/xaga/blob/main/src/components/dialogs/EditFeedDialog.tsx)
 - [Library layout](https://github.com/reedable/xaga/blob/main/docs/architecture/library/library_layout.md)
+- [Upgrading a library](https://github.com/reedable/xaga/blob/main/docs/library_upgrade.md)
 - [Handling persisted content](https://github.com/reedable/xaga/blob/main/docs/architecture/security/handling_persisted_content.md)
