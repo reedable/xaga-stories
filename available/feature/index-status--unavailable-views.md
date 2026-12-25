@@ -25,7 +25,7 @@ the app.
 ## Sequencing
 
 Start after
-[Give app index reads one access path and an index status](index-status--shared-access.md)
+[Give app index reads one access path and an index status](../../active/feature/index-status--shared-access.md)
 merges. It supplies the statuses used here.
 
 ## Requirements

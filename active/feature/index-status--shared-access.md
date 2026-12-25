@@ -44,7 +44,7 @@ These results come from reading the code at `e61dcf6d`. The app was not run.
    [Rename shortcuts and pins to favorites](../../active/feature/rename-shortcuts-to-favorites.md)
    merges. It changes many of the same files.
 2. Complete this story before
-   [Show why the library index cannot be used](index-status--unavailable-views.md).
+   [Show why the library index cannot be used](../../available/feature/index-status--unavailable-views.md).
 
 [Rebuild the library index from the app](../../active/feature/rebuild-index-in-app.md)
 also reports build progress. Whichever story lands second uses the status the first
