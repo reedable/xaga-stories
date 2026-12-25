@@ -119,7 +119,9 @@ anything.
 - **Reading history** is the worst case. Each visit is stored under the
   article's ID in a file named for the time, so a match can show that the user
   opened the article, and when. This is why history must be off and deleted
-  before encryption is offered.
+  before encryption is offered. A keyed hash does not make history safe: the
+  visit times still show when the user was reading something, even if the
+  article cannot be identified.
 - **Article, PDF, and image files** allow the same check. A match shows that the
   library holds the article, though not that the user read it. Articles whose
   ID comes from their Feed can be matched if that ID is known.
@@ -140,6 +142,45 @@ encrypted:  name = HMAC-SHA-256(name key, url)
   Feeds, and website icons. IDs supplied by a Feed need it too.
 - Encrypting an existing library renames its files and updates the references
   between them. No old name may remain.
+
+### Times that reveal reading
+
+Turning history off does not remove every record of when the user was reading.
+Opening an unread article marks it read by rewriting its file, so the file's
+modification date shows about when it was opened. Encryption and keyed names do
+not hide that date, and synced copies and backups can keep a series of them.
+
+**Current direction: write nothing when an article is opened.** An encrypted
+library does not save read state on opening, so there is no new date to hide.
+Articles stay unread unless the user marks them.
+
+### Alternatives for hiding times
+
+Setting every modification date to a fixed value is only a partial fix:
+
+- The file system keeps a separate change time that apps cannot normally set.
+  Folder dates, snapshots, and system logs can show activity too.
+- Sync services and backups can record when they received a changed file.
+- Backup and sync tools that compare size and modification date could miss a
+  real change and keep an outdated copy.
+
+Randomly re-encrypting files as decoys would make one file's date weaker
+evidence. The same text encrypts to different bytes each time, so a decoy can
+look like a real edit. Changing only the date would not: comparing two copies
+shows that the content is the same. Random re-encryption still has weaknesses:
+
+- Decoys written only while Xaga is open hide which article changed, but still
+  show when Xaga was in use. Hiding that needs a schedule unrelated to the
+  user's activity, even while Xaga is closed.
+- A real edit that changes a file's size can stand out from decoys that do not.
+- Each decoy is synced and backed up again, and rewrites user data for no other
+  reason, which adds a chance of sync conflicts or damage.
+
+Consider it only for writes that cannot be avoided, such as annotations, and not
+in a first version.
+
+Saving an annotation or a newly downloaded article body still leaves a time. The
+setup sequence should say so instead of promising that no trace remains.
 
 ## Turning on Paranoid
 
