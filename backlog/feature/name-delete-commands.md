@@ -25,10 +25,9 @@ Read in the code at Xaga `e6073b3d` (2026-12-26).
 
 ## Sequencing
 
-The active stories
-[bookmark-files--imported-collection](../../active/feature/bookmark-files--imported-collection.md)
-and [saved--commented-articles](../../active/feature/saved--commented-articles.md) change
-the same platform and library files. Start after both have merged.
+The active story
+[saved--commented-articles](../../active/feature/saved--commented-articles.md) changes
+the same platform and library files. Start after it has merged.
 
 ## References
 

@@ -25,13 +25,8 @@ Read in the code at Xaga `658e3d67` (2026-12-26), and not reproduced:
 
 ## Sequencing
 
-1. [Show imported articles in an Imported collection](../../active/feature/bookmark-files--imported-collection.md).
-   Until it lands, an article exported only for its comment or annotation arrives
-   Blue.
-2. [Count commented articles as Saved](../../active/feature/saved--commented-articles.md)
-3. This story.
-
-The second story does not depend on the first.
+1. [Count commented articles as Saved](../../active/feature/saved--commented-articles.md)
+2. This story.
 
 ## Requirements
 
