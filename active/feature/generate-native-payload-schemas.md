@@ -48,15 +48,12 @@ From the code:
 - The build fails when a generated file does not match Rust.
 - `ts-rs` is not compiled into the shipped app.
 - The browser tests and the native GUI suite pass.
+- One pull request delivers the whole story.
 
 ## Out of scope
 
 - Generating Tauri command names, arguments, or call wrappers.
 - Changing what the UI displays.
-
-## Remaining work
-
-Decide whether to deliver this in one pull request or several, split by payload group.
 
 ## References
 
