@@ -30,12 +30,13 @@ Read in the code at Xaga `9007ecfe` and in Firefox's `BookmarkHTMLUtils.sys.mjs`
   when importing. It has no way to escape one.
 - Xaga allows commas in tag names.
 - `export_bookmarks_with_writer` keeps only articles with a bookmark color.
+- `Op::BookmarkEntry` uses Blue for an entry without `COLOR`, and replaces an existing
+  article's color with it. A tagged article without a bookmark would arrive Blue.
 
 ## Sequencing
 
-1. [Show imported articles in an Imported collection](bookmark-files--imported-collection.md).
-   Until it lands, importing a tagged article without a bookmark turns it Blue.
-2. This story.
+1. This story.
+2. [Show imported articles in an Imported collection](bookmark-files--imported-collection.md)
 
 ## Requirements
 
@@ -47,8 +48,7 @@ Read in the code at Xaga `9007ecfe` and in Firefox's `BookmarkHTMLUtils.sys.mjs`
 - Export opens a save dialog that suggests a file name based on the tag's name.
 - The file contains every article and stored PDF that has the tag directly,
   bookmarked or not. It omits those in Trash.
-- `TAGS` holds all of each article's tags, not only the exported one. **Export
-  Bookmarks…** writes `TAGS` too.
+- `TAGS` holds all of each article's tags, not only the exported one.
 - Export reads the saved article files, so it is complete while the index is
   rebuilding. It works in a read-only library.
 - If any article file cannot be read, the user is told that the export is incomplete.
@@ -65,6 +65,9 @@ Read in the code at Xaga `9007ecfe` and in Firefox's `BookmarkHTMLUtils.sys.mjs`
   tags.
 - Each name is matched to an existing tag by the library's tag name rules. A name
   without a match creates a tag.
+- An entry with tags but no `COLOR` gets no bookmark color, and an article already in
+  the library keeps its color. A supported `COLOR` applies as now. An entry with
+  neither still becomes Blue until the Imported collection story lands.
 - An article already in the library gains the tags in the file. It keeps its other
   tags, title, summary, dates, content, comment, annotations, and reading state.
 - Importing the same file again changes nothing.
@@ -85,6 +88,8 @@ Read in the code at Xaga `9007ecfe` and in Firefox's `BookmarkHTMLUtils.sys.mjs`
 
 ## Out of scope
 
+- Any change to **Export Bookmarks…**. What a bookmark means in Xaga is to be discussed
+  separately.
 - New Xaga attributes, including ones for article comments or for tag names with
   commas.
 - Article text, images, and PDF files. The file carries links, so the other library

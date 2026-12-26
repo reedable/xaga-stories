@@ -2,8 +2,8 @@
 
 ## Summary
 
-Importing bookmarks gives every article a bookmark color, Blue when the file has
-none. Stop adding or changing colors the file does not contain. Instead, list
+Importing bookmarks gives an article a Blue bookmark when the file has no color for
+it. Stop adding or changing colors the file does not contain. Instead, list
 imported articles in a built-in **Imported** view, between All Items and Trash, as
 Imports does in Apple Photos.
 
@@ -21,8 +21,9 @@ Read in the code at Xaga `9007ecfe` (2026-12-26):
 
 ## Sequencing
 
-1. This story.
-2. [Export and import tagged articles](bookmark-files--tagged-articles.md)
+1. [Export and import tagged articles](bookmark-files--tagged-articles.md), which stops
+   using Blue for entries with tags.
+2. This story, which stops using it for all others.
 
 ## Requirements
 
@@ -31,11 +32,14 @@ Read in the code at Xaga `9007ecfe` (2026-12-26):
   its color.
 - **Imported** appears below All Items and above Trash in the sidebar, and in the
   collection menu used while the sidebar is hidden.
-- It lists the articles added by bookmark imports, grouped by import date with the
-  latest import first.
+  It is always visible, even before anything is imported.
+- It lists every article from an imported bookmarks file, including those already in
+  the library, so the user can see that nothing was missed. Articles are grouped by
+  import date with the latest import first.
 - The import date is saved in the article's file and can be restored to the index
   from there. It is separate from the date added, which still comes from the file.
-- Importing the same file again does not change an article's import date.
+- Importing an article again updates its import date, so the latest import always shows
+  everything it contained. Each article is listed once.
 - Imported works with document indexing off, as All Items and Trash do.
 - Articles in Trash do not appear in Imported. Restoring one returns it.
 - Being imported does not make an article Saved.
@@ -53,17 +57,9 @@ Read in the code at Xaga `9007ecfe` (2026-12-26):
 - Removing an article from Imported without moving it to Trash.
 - Feeds imported from OPML.
 - Removing Blue from articles imported earlier.
-
-## Remaining work
-
-Decide:
-
-- Whether **Export Bookmarks…** includes imported articles without a color. It
-  exports only articles with one, so bookmarks imported from a browser would no
-  longer be exported again. Proposed: include them.
-- Whether Imported also lists articles that were already in the library when the
-  file was imported. Proposed: no, only those the import added.
-- Whether Imported is visible before anything is imported. Proposed: yes, like Trash.
+- Any change to **Export Bookmarks…**. It exports only articles with a color, so it
+  leaves out articles imported without one. What a bookmark means in Xaga is to be
+  discussed separately.
 
 ## References
 
@@ -73,5 +69,5 @@ Decide:
 - [Sidebar](https://github.com/reedable/xaga/blob/main/src/components/sidebar/Sidebar.tsx)
 - [Bookmarks and color](https://github.com/reedable/xaga/blob/main/docs/architecture/library/organization_model.md#reading-state-bookmarks-and-color)
 - [Data ownership](https://github.com/reedable/xaga/blob/main/docs/architecture/library/library_layout.md#data-ownership-and-derived-indexes)
-- [Name the built-in views](name-built-in-views.md), which renames the code this
+- [Name the built-in views](../../backlog/feature/name-built-in-views.md), which renames the code this
   story extends
