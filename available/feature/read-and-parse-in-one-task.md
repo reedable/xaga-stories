@@ -10,7 +10,7 @@ file in one task on the blocking pool, and give recovery the parsed article.
 
 `bulk_insert_at_design_scale` read 20,000 files of 1.7 KB, four at once, on an Apple M1
 Max while other work was running. "Now" is how recovery reads after
-[Read four files at once](../../active/feature/faster-fresh-recovery.md).
+[#299](https://github.com/reedable/xaga/pull/299).
 
 | Time per file | Now | One task |
 | --- | ---: | ---: |
@@ -26,15 +26,6 @@ Max while other work was running. "Now" is how recovery reads after
   a missing ID, or log a malformed file. No rebuild has been measured with one task.
 - `read_entry` in `persistence/walk.rs` parses a file to check it, and
   `repair_embeddings` in `recovery/embeddings.rs` parses the returned text again.
-
-## Sequencing
-
-1. [Read four files at once and insert 4,096 rows at a time](../../active/feature/faster-fresh-recovery.md)
-   merges. It adds the overlapping reads that this story changes.
-2. This story starts.
-
-[Fill an empty index in stages](staged-fresh-recovery.md) changes the same scan. Either
-can go first, but they should not be in progress together.
 
 ## Requirements
 
