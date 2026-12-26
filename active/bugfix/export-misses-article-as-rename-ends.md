@@ -27,6 +27,17 @@ reproduced, and nobody has reported it. The time in which it can happen is short
   another cause. The test had no index, so the rename did not change the file.
   [#301](https://github.com/reedable/xaga/pull/301) corrects the test.
 
+### Result
+
+Tests confirmed the problem at `e4b14184` (2026-12-26), for a rename and for a merge.
+[#307](https://github.com/reedable/xaga/pull/307) corrects the export.
+
+- One case remains. If the Tag is renamed twice during one export, and the second rename
+  ends between reading a file and looking up its tags, the article can still be left out.
+- Opening an article, listing the articles of a Feed, and listing Trash also look up tags
+  after reading the file. A tag could be missing there until the next read. This comes
+  from reading the code and has not been reproduced. It needs a separate decision.
+
 ## Sequencing
 
 Start after [#301](https://github.com/reedable/xaga/pull/301) merges. It changes the
