@@ -36,12 +36,14 @@ Read in the code at Xaga `4b6bf063` (2026-12-26).
 - `collectionId` records which Collection is open, in the navigation state, saved reading
   history, and the startup view. It replaces the six fields and the startup view's kind
   and ID.
-- An optional `isFavorite` is saved with `collectionId` when the Collection was opened from
-  Favorites, because the same Collection can also be in its own list, such as Feeds.
+- An optional `isFavorite` qualifies `collectionId`. When true, the open Collection is the
+  one in Favorites, not the one in its own list, such as Feeds.
 - Returning to a Collection looks for it in this order, once the lists have loaded:
   1. In Favorites, if `isFavorite` is true.
   2. In its own place in the sidebar.
   3. If it is in neither, Xaga opens All Items.
+- The sidebar highlights only the place where that order finds the open Collection. A
+  Collection opened from Favorites is highlighted there and not also in its own list.
 - Opening one Tag sets `collectionId`. `tagIds` is only for browsing several Tags together,
   which still works.
 - A favorite resolves to the Collection it refers to. `SmartFolderFavorite` and
