@@ -23,6 +23,7 @@ Read in the code at Xaga `4b6bf063` (2026-12-26).
   recorded in `tagIds` instead.
 - The startup view in `startupViewSnapshot.ts` saves the open Collection separately, as a
   kind and an ID.
+- `articleScopeId` is set only when an article is opened from Favorites.
 - Saved reading history has five of the six. It omits `smartFolderId`, so Back and Forward
   do not return to a Smart Folder.
 - `find_destination` in `navigation.rs` uses the field names to drop a deleted Feed or
@@ -38,11 +39,13 @@ Read in the code at Xaga `4b6bf063` (2026-12-26).
   and ID.
 - An optional `isFavorite` qualifies `collectionId`. When true, the open Collection is the
   one in Favorites, not the one in its own list, such as Feeds.
-- Returning to a Collection looks for it in this order, once the lists have loaded:
+- `isFavorite` qualifies `entryId` in the same way when an article itself is opened from
+  Favorites. There is then no `collectionId`. This replaces `articleScopeId`.
+- Returning to a Collection or a favorite article looks for it in this order, once the lists have loaded:
   1. In Favorites, if `isFavorite` is true.
-  2. In its own place in the sidebar.
-  3. If it is in neither, Xaga opens All Items.
-- The sidebar highlights only the place where that order finds the open Collection. A
+  2. In its own place in the sidebar. An article has none.
+  3. If it is in neither, Xaga opens All Items. An article stays open for reading.
+- The sidebar highlights only the place where that order finds what is open. A
   Collection opened from Favorites is highlighted there and not also in its own list.
 - Opening one Tag sets `collectionId`. `tagIds` is only for browsing several Tags together,
   which still works.
@@ -62,7 +65,7 @@ Read in the code at Xaga `4b6bf063` (2026-12-26).
 
 - Changing what a Collection lists or where it appears.
 - The format of `favorites.yaml`, which stores references.
-- `articleScopeId` and `openingFeedId`, which do not record an open Collection.
+- `openingFeedId`, which records the Feed whose reading preference applies to an article.
 
 ## References
 
