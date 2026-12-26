@@ -43,9 +43,9 @@ These results come from reading the code at `e61dcf6d`. The app was not run.
 Complete this story before
 [Show why the library index cannot be used](../../available/feature/index-status--unavailable-views.md).
 
-[Rebuild the library index from the app](../../active/feature/rebuild-index-in-app.md)
-also reports build progress. Whichever story lands second uses the status the first
-one added.
+Rebuilding the index from the app, added in
+[#281](https://github.com/reedable/xaga/pull/281), also reports build progress. Use
+the status it added.
 
 ## Requirements
 

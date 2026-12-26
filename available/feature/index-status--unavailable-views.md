@@ -64,9 +64,9 @@ merges. It supplies the statuses used here.
 ## Out of scope
 
 - Reading a Feed's articles from files when the index has failed.
-- Rebuilding a failed index. See
-  [Rebuild the library index from the app](../../active/feature/rebuild-index-in-app.md).
-  If that story has landed, the Failed message points to its action.
+- Rebuilding a failed index, which
+  [#281](https://github.com/reedable/xaga/pull/281) added. The Failed message points
+  to its action.
 - A notice during routine recovery at startup.
 
 ## References
