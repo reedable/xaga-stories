@@ -58,8 +58,8 @@ Read in the code at Xaga `9007ecfe` (2026-12-26):
 - Feeds imported from OPML.
 - Removing Blue from articles imported earlier.
 - Any change to **Export Bookmarks…**. It exports only articles with a color, so it
-  leaves out articles imported without one. What a bookmark means in Xaga is to be
-  discussed separately.
+  leaves out articles imported without one. See
+  [Export everything in Saved](bookmark-files--saved-articles.md).
 
 ## References
 

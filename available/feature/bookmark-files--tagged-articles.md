@@ -81,15 +81,16 @@ Read in the code at Xaga `9007ecfe` and in Firefox's `BookmarkHTMLUtils.sys.mjs`
   an article, names with commas, quotes, and non-Latin text, names that differ only
   in case, an article without a bookmark, an existing article, and one in Trash.
   They also import a file exported by Firefox.
-- The user guide says what the file carries, what it leaves out, and what happens
-  to tag names with commas. `handling_user_supplied_content.md`,
+- The user guide says what the file carries, what happens to tag names with commas,
+  and that comments, annotations, article text, images, and PDF files are left out. `handling_user_supplied_content.md`,
   `command_surface.md`, `tags.md`, `organization_model.md`, and `list_view.md`
   describe the new behavior.
 
 ## Out of scope
 
-- Any change to **Export Bookmarks…**. What a bookmark means in Xaga is to be discussed
-  separately.
+- Any change to **Export Bookmarks…**. See
+  [Export everything in Saved](bookmark-files--saved-articles.md), which also adds the
+  training lesson on moving articles between libraries.
 - New Xaga attributes, including ones for article comments or for tag names with
   commas.
 - Article text, images, and PDF files. The file carries links, so the other library
