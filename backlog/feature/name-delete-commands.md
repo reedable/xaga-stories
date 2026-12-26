@@ -23,12 +23,6 @@ Read in the code at Xaga `e6073b3d` (2026-12-26).
 - Saved libraries and journals still open.
 - Names for taking something out of a place keep Remove.
 
-## Sequencing
-
-The active story
-[saved--commented-articles](../../active/feature/saved--commented-articles.md) changes
-the same platform and library files. Start after it has merged.
-
 ## References
 
 - [Destructive actions](https://github.com/reedable/xaga/blob/main/docs/conventions/interface/destructive_actions.md)

@@ -17,10 +17,9 @@ Read in the code at Xaga `9007ecfe` (2026-12-26):
 
 ## Sequencing
 
-1. [Count commented articles as Saved](../../active/feature/saved--commented-articles.md)
-2. [Export every tagged article when a Tag rename ends during the export](../../active/bugfix/export-misses-article-as-rename-ends.md).
+1. [Export every tagged article when a Tag rename ends during the export](../../active/bugfix/export-misses-article-as-rename-ends.md).
    It changes how an export looks up tags, which this story reuses.
-3. This story.
+2. This story.
 
 ## Requirements
 
