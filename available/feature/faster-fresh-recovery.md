@@ -28,11 +28,6 @@ little.
 - `for_each_entry` in `persistence/walk.rs` already reads 16 files at once and keeps
   their order.
 
-## Sequencing
-
-Start after the pull request for `spike/bulk-insert-tuning` merges. It adds the
-`bulk_insert_at_design_scale` benchmark and the results in `design_scale.md`.
-
 ## Requirements
 
 - Recovery has at most four Entry files in progress and handles their contents in the
@@ -64,6 +59,7 @@ Start after the pull request for `spike/bulk-insert-tuning` merges. It adds the
 
 ## References
 
+- [Benchmark and measurements](https://github.com/reedable/xaga/pull/290)
 - [`recovery/dispatch.rs`](https://github.com/reedable/xaga/blob/main/crates/xaga-core/src/recovery/dispatch.rs)
 - [`recovery/embeddings.rs`](https://github.com/reedable/xaga/blob/main/crates/xaga-core/src/recovery/embeddings.rs)
 - [`persistence/walk.rs`](https://github.com/reedable/xaga/blob/main/crates/xaga-core/src/persistence/walk.rs)
