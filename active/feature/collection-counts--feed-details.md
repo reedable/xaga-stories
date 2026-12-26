@@ -3,8 +3,8 @@
 ## Summary
 
 The app lists all Feeds again after an unread, Saved or index change, and each time it
-reads and parses every Feed file. Those changes affect only the counts. Update the
-counts without parsing files that have not changed.
+reads and parses every Feed file. Those changes affect only the counts. Save each
+Feed's details in its index row, and list Feeds from the index when it is ready.
 
 ### Evidence and examples
 
@@ -18,6 +18,13 @@ counts without parsing files that have not changed.
   change.
 - These values come only from the Feed file: title, address, description, article view,
   creation and update dates, and the number of articles outside Trash.
+- The index already has a row for each Feed, with its title, address, description,
+  dates and favorite state. It lacks the article view and the number of articles. A Feed
+  without a publisher date gets the time its row was written, so the row cannot say that
+  the date is missing (`EmbeddingEntry::from_feed`).
+- Without the search model, the index can be read but Feed changes do not reach it until
+  the model loads. See
+  [Index access](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/index_access.md#without-the-search-model).
 
 ## Sequencing
 
@@ -27,32 +34,34 @@ counts without parsing files that have not changed.
 
 ## Requirements
 
-- After an unread, Saved or index change, the Feed list shows the new counts without
-  parsing Feed files that have not changed.
+- Each Feed's index row holds every detail the Feed list shows, including the article
+  view, the number of articles outside Trash, and whether the publisher gave an update
+  date.
+- When the index is ready and holds complete Feed details, the first Feed list and every
+  list after an unread, Saved or index change parse no Feed file.
+- The list comes from the Feed files, as it does now, when **Index documents** is off, the
+  index is not ready, any Feed's details are missing from it, or Feed changes cannot
+  reach it because the search model is not loaded.
+- Both ways of listing return the same Feeds and details for the same library.
 - Adding, refreshing, importing, editing and removing a Feed, and emptying Trash, still
-  update the title, settings, dates and number of articles.
-- The Feed files stay the only authority for these values.
+  update the title, settings, dates and number of articles. A list read before the index
+  applies the change does not bring back the old values or a removed Feed.
+- The Feed files stay the only authority for these values. Recovery fills missing details
+  and corrects those that differ from the files.
+- Xaga's minor version increases, because the library storage model changes. Upgrading an
+  existing library keeps its Feed files and saved vectors.
+- Tests cover both ways of listing, each case that uses the Feed files, each kind of Feed
+  change, recovery of missing and outdated details, and an upgraded library.
 - The time and memory of a count update and of the first list are measured with two
   million rows and 1,000 Feeds, and `design_scale.md` records them.
-
-## Remaining work
-
-The user decides where the list gets Feed details when only counts have changed. None
-of these options has been measured.
-
-| Option | Benefit | Cost or risk |
-| --- | --- | --- |
-| Return counts from their own command, and keep the details already in the UI | Count changes read no Feed files. Nothing new is saved. | The first list still parses every file. Every change to a Feed file must cause a full list, including changes made by another process. |
-| Keep parsed details in memory, and parse a file again when its size or modification time changes | The UI does not change. Changes by another process are found when the list is read. | The first list still parses every file. Each list still checks every file. A change that keeps both size and time is missed. |
-| Save the details in the index | The first list is fast too. | Changes the library storage model, so it needs a minor-version increment, an upgrade, and recovery that repairs outdated details. |
-
-After the decision, add its requirements and tests, then move this story to
-`available/`.
+- The architecture documents describe the saved details, when the list uses them, and the
+  new library version.
 
 ## Out of scope
 
 - Unread and Saved counting, which the previous story in the sequence changes.
 - Parsing Feed files during refresh and recovery.
+- A faster Feed list with **Index documents** off.
 
 ## References
 
