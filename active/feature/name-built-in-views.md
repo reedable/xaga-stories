@@ -41,7 +41,10 @@ Read in the code at Xaga `4b6bf063` (2026-12-26).
   one in Favorites, not the one in its own list, such as Feeds.
 - `isFavorite` qualifies `entryId` in the same way when an article itself is opened from
   Favorites. There is then no `collectionId`. This replaces `articleScopeId`.
-- Returning to a Collection or a favorite article looks for it in this order, once the lists have loaded:
+- Opening another article from Related or Search while a favorite article is open switches
+  the list to All Items. Selecting one of the favorite article's annotations does not.
+- Returning to a Collection or a favorite article looks for it in this order, once the
+  lists have loaded:
   1. In Favorites, if `isFavorite` is true.
   2. In its own place in the sidebar. An article has none.
   3. If it is in neither, Xaga opens All Items. An article stays open for reading.
@@ -59,7 +62,7 @@ Read in the code at Xaga `4b6bf063` (2026-12-26).
 - Reading history saved with the old fields still opens the same Collections.
 - The saved reading history format changes, so the change ships in a new minor version.
 - The organization model, type identity, and vocabulary documents describe every
-  Collection as one.
+  Collection as one. The ListView document describes the new behavior.
 
 ## Out of scope
 
