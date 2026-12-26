@@ -26,7 +26,7 @@ data is not affected.” in **All Items**, while the sidebar showed its counts.
 
 ## Sequencing
 
-Start after [Keep a slow read's index files through one compaction](../../active/bugfix/compaction-fails-slow-reads.md)
+Start after [Keep a slow read's index files through one compaction](compaction-fails-slow-reads.md)
 merges. It makes these failures rare but not impossible: a read that is still running when
 a second compaction finishes can fail. It also changes the same section of
 `index_access.md`.
