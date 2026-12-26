@@ -58,8 +58,9 @@ Start after the pull request for `spike/unread-history-collections` merges. It a
   unread articles shows no number. Periods keep their order.
 - Opening a period under **Unread** reads only the files of visited articles that the
   index says are unread, and lists those whose files say so too. An article just marked
-  unread can be missing until the index applies the change and the period is opened
-  again, because an open History list is not read again when the index changes.
+  unread can be missing if the period is opened before the index applies the change.
+- The List View stays stable: when the index or the counts change, an open History list
+  is not read again, and no article is added to it or removed from it.
 - With **Index documents** off or the index initializing, opening a period under
   **Unread** reads every visited article's file, as now.
 - With a library filter, the list still shows only articles that match it.
@@ -69,7 +70,8 @@ Start after the pull request for `spike/unread-history-collections` merges. It a
 - Counts under **All**, **Saved**, and the library filter do not change.
 - Tests cover an article visited several times, one in several periods, one in Trash,
   unread articles that were never visited, a period without unread articles, and a list
-  opened before the index applies a change, with a library filter, and with indexing off.
+  opened before the index applies a change, with a library filter, and with indexing off. They also
+  check that an open list keeps its articles when the index changes.
 - `favorites.md`, `design_scale.md`, and the user guide describe the counts and
   the list. The benchmark measures the production query and opening a list, including the query.
 
@@ -78,7 +80,6 @@ Start after the pull request for `spike/unread-history-collections` merges. It a
 - Any change to the library storage model, such as a visited column.
 - Unread counts for other Collections.
 - Whether opening an article marks it read.
-- Reading an open History list again when the index changes.
 
 ## References
 
