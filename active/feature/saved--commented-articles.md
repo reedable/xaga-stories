@@ -22,7 +22,7 @@ Read in the code at Xaga `9007ecfe` (2026-12-26):
 ## Sequencing
 
 1. This story.
-2. [Export everything in Saved](bookmark-files--saved-articles.md)
+2. [Export everything in Saved](../../available/feature/bookmark-files--saved-articles.md)
 
 ## Requirements
 
