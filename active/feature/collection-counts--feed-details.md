@@ -39,9 +39,10 @@ Feed's details in its index row, and list Feeds from the index when it is ready.
   date.
 - When the index is ready and holds complete Feed details, the first Feed list and every
   list after an unread, Saved or index change parse no Feed file.
-- The list comes from the Feed files, as it does now, when **Index documents** is off, the
-  index is not ready, any Feed's details are missing from it, or Feed changes cannot
-  reach it because the search model is not loaded.
+- The list comes from the Feed files, as it does now, when **Index documents** is off or
+  the index is not ready. A Feed whose details are missing from the index, or whose file
+  has changed since it was indexed, is read from its file. This covers Feed changes that
+  cannot reach the index because the search model is not loaded.
 - Both ways of listing return the same Feeds and details for the same library.
 - Adding, refreshing, importing, editing and removing a Feed, and emptying Trash, still
   update the title, settings, dates and number of articles. A list read before the index
