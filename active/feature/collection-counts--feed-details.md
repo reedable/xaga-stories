@@ -26,12 +26,6 @@ Feed's details in its index row, and list Feeds from the index when it is ready.
   the model loads. See
   [Index access](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/index_access.md#without-the-search-model).
 
-## Sequencing
-
-1. [Count Feed articles with one index scan](collection-counts--feed-scan.md).
-   Without it, the counts themselves need the parsed files.
-2. This story.
-
 ## Requirements
 
 - Each Feed's index row holds every detail the Feed list shows, including the article
@@ -60,7 +54,8 @@ Feed's details in its index row, and list Feeds from the index when it is ready.
 
 ## Out of scope
 
-- Unread and Saved counting, which the previous story in the sequence changes.
+- Unread and Saved counting, which
+  [#291](https://github.com/reedable/xaga/pull/291) changed.
 - Parsing Feed files during refresh and recovery.
 - A faster Feed list with **Index documents** off.
 
