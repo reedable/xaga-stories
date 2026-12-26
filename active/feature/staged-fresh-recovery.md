@@ -20,16 +20,13 @@ Max:
 
 - With two million articles the stage took 778 s. `run_loop` awaits `dispatch_recovery`,
   so it handles no other message and no shutdown request in that time.
+- These figures are from before recovery read four files at once and inserted 4,096 rows
+  at a time ([#299](https://github.com/reedable/xaga/pull/299)), and read and parsed each
+  file in one task ([#302](https://github.com/reedable/xaga/pull/302)).
 - A vector takes about 62 ms. The cost of the second read was not measured.
 - Memory while vectors are computed was not measured.
 - An interrupted build resumes as an incremental recovery. That queues one message for
   each article to correct and writes missing rows one at a time.
-
-## Sequencing
-
-Start after [Read and parse each Entry file in one task](../../active/feature/read-and-parse-in-one-task.md)
-merges. It changes the same scan. Recovery already reads four files at once and inserts
-4,096 rows at a time ([#299](https://github.com/reedable/xaga/pull/299)).
 
 ## Requirements
 
