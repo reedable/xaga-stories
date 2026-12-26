@@ -19,7 +19,7 @@ the app.
 | Four readers, each with its own connection | 4 of 30 | 1 of 28 | 2 |
 | One reader, sharing the service's handle | 3 of 7 | 2 of 6 | 6 |
 
-- These reads took 4 to 10 s. No faster read failed.
+- These reads took 4 to 10 s. No faster read failed in these runs.
 - `EmbeddingsDb::compact` prunes with `older_than` zero. The embedding service compacts
   after every 100 jobs in a row, when Maintenance work follows Interactive work, and before
   and after recovery.
@@ -27,6 +27,30 @@ the app.
   created, so a version that was current until a moment ago can already be too old.
 - Lance can delete by version instead, with `Dataset::cleanup_with_policy` and
   `CleanupPolicy::before_version`.
+
+#### All Items at launch
+
+A fast read also fails at launch. On December 26, 2026, Xaga 0.34.0-dev opened with “Xaga
+couldn’t load this list” in **All Items** while the sidebar showed its counts. The list
+stays failed until the user selects **Retry**.
+
+- Startup starts recovery, which compacts first, before it gives the app the index handle.
+  The first list read therefore overlaps the compaction. The log of that launch shows
+  `list_all_entities`, then pruning, then the error notification, within one second. It
+  does not record the error itself.
+- A test ran the launch reads during a compaction, on copies of that library's index with
+  8,899 rows. The list took about 20 ms and the compaction 40 to 100 ms. The list failed
+  with “Not found” for a data file that compaction had deleted.
+
+| Rows replaced before the launch | Failed first launches, at Xaga `e6073b3d` | With the change in `aa1e0b63` |
+| ---: | ---: | ---: |
+| 1 | 46 of 132 | 0 of 135 |
+| 20 | 4 of 99 | 0 of 94 |
+| 80 | 0 of 50 | 0 of 50 |
+
+- The delay before the read varied across the compaction. With one replaced row, every
+  read failed at three of the 12 delays.
+- A second launch without new changes never failed, and neither did a retry.
 
 ## Requirements
 
