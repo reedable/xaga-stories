@@ -1,10 +1,11 @@
-# Show unread counts for History Collections
+# Show unread counts for History Collections and open their lists faster
 
 ## Summary
 
 Under **Unread**, show how many unread articles each History period lists. Find them by
-streaming the unread IDs from the index and keeping only those of visited articles. The
-user chose both the count and the approach from the measurements below.
+streaming the unread IDs from the index and keeping only those of visited articles. Use
+the same IDs when a period is opened under **Unread**, so that Xaga reads only the files
+of those articles. The user chose this behavior and approach from the measurements below.
 
 ### Evidence and examples
 
@@ -53,32 +54,31 @@ Start after the pull request for `spike/unread-history-collections` merges. It a
   are read in batches, and only those of visited articles are kept.
 - The counts update after a visit, Clear History, and a change of unread state,
   including Mark All Read, as the counts under **Saved** do.
-- History periods keep their order.
+- Every period and History favorite stays visible under **Unread**, as now. One without
+  unread articles shows no number. Periods keep their order.
+- Opening a period under **Unread** reads only the files of visited articles that the
+  index says are unread, and lists those whose files say so too. An article just marked
+  unread can be missing until the index applies the change and the period is opened
+  again, because an open History list is not read again when the index changes.
+- With **Index documents** off or the index initializing, opening a period under
+  **Unread** reads every visited article's file, as now.
+- With a library filter, the list still shows only articles that match it.
 - With **Index documents** off or the index initializing, the sidebar behaves as it does
   now. Index errors follow the rules in
   [Index access](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/index_access.md).
 - Counts under **All**, **Saved**, and the library filter do not change.
 - Tests cover an article visited several times, one in several periods, one in Trash,
-  unread articles that were never visited, and a period without unread articles.
-- `favorites.md`, `design_scale.md`, and the user guide describe the counts. The
-  benchmark measures the production query.
+  unread articles that were never visited, a period without unread articles, and a list
+  opened before the index applies a change, with a library filter, and with indexing off.
+- `favorites.md`, `design_scale.md`, and the user guide describe the counts and
+  the list. The benchmark measures the production query and opening a list, including the query.
 
 ## Out of scope
 
 - Any change to the library storage model, such as a visited column.
 - Unread counts for other Collections.
 - Whether opening an article marks it read.
-
-## Remaining work
-
-The user decides these before the story moves to `available/`:
-
-- **Periods without unread articles:** hide them under **Unread**, as **Saved** and the
-  other Collections do, or keep every period visible, as now.
-- **Opening a period under Unread:** also use the streamed IDs to choose which files to
-  read, or leave the list for a separate story. With the IDs, an article whose change is
-  not yet indexed can be missing until the index applies it. With **Index documents**
-  off, the list must still read every file.
+- Reading an open History list again when the index changes.
 
 ## References
 
