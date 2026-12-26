@@ -29,7 +29,7 @@ Max:
 
 1. The pull request for `spike/fresh-reindex-memory-ceiling` merges. It adds the
    `fresh_recovery_memory_at_design_scale` benchmark and its results.
-2. [Read four files at once and insert 4,096 rows at a time](faster-fresh-recovery.md)
+2. [Read four files at once and insert 4,096 rows at a time](../../active/feature/faster-fresh-recovery.md)
    merges. It changes the same code and sets the batch size.
 3. This story starts.
 
