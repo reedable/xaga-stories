@@ -23,7 +23,7 @@ those of `topic_counts` in the test fixture.
 ## Sequencing
 
 This story does not depend on
-[Count Feed articles with one index scan](collection-counts--feed-scan.md). If both need
+[Count Feed articles with one index scan](../../available/feature/collection-counts--feed-scan.md). If both need
 the same counting code, whichever lands second reuses it.
 
 ## Requirements
