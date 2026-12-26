@@ -52,7 +52,7 @@ little.
 
 - Interactive work during recovery. It still waits until every row is inserted.
 - The memory for the records that a fresh recovery keeps until it inserts them, which
-  [Measure fresh-reindex memory](../../active/spike/fresh-reindex-memory-ceiling.md)
+  [Fill an empty index in stages](../../available/feature/staged-fresh-recovery.md)
   covers.
 - Reading Topic and Feed files at once.
 - A setting for either value, or values that adapt to the Mac.

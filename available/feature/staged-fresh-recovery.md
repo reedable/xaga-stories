@@ -27,11 +27,9 @@ Max:
 
 ## Sequencing
 
-1. The pull request for `spike/fresh-reindex-memory-ceiling` merges. It adds the
-   `fresh_recovery_memory_at_design_scale` benchmark and its results.
-2. [Read four files at once and insert 4,096 rows at a time](../../active/feature/faster-fresh-recovery.md)
-   merges. It changes the same code and sets the batch size.
-3. This story starts.
+Start after [Read four files at once and insert 4,096 rows at a
+time](../../active/feature/faster-fresh-recovery.md) merges. It changes the same code and
+sets the batch size.
 
 ## Requirements
 
@@ -74,7 +72,7 @@ Max:
 
 - Tests cover adding, editing, and deleting during the row stage, a file that changes
   between the two reads, and quitting and restarting in each stage.
-- The memory benchmark runs with one and two million articles of 1.7 KB and 500,000 of
+- The memory benchmark, `fresh_recovery_memory_at_design_scale`, runs with one and two million articles of 1.7 KB and 500,000 of
   10 KB. At each size the row stage peaks at most 256 MiB above the scan alone.
 - Peak memory of the vector stage is measured at two library sizes with the same number of
   vectors computed, and does not grow with the text of the articles still waiting.
