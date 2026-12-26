@@ -21,7 +21,7 @@ counts without parsing files that have not changed.
 
 ## Sequencing
 
-1. [Count Feed articles with one index scan](../../available/feature/collection-counts--feed-scan.md).
+1. [Count Feed articles with one index scan](../../active/feature/collection-counts--feed-scan.md).
    Without it, the counts themselves need the parsed files.
 2. This story.
 
