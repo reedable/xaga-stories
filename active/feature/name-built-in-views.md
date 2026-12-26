@@ -1,45 +1,68 @@
-# Model All Items, Imported, and Trash as Collections
+# Model everything Xaga opens as a Collection
 
 ## Summary
 
-All Items, Imported, and Trash are Collections. Like a Site, each is derived: it has no
-saved record of its own, and its items are worked out from the articles. The code models
-them as shortcuts instead. Xaga has no shortcuts, so remove the concept.
+A Collection is something the user opens to browse the items in it. The code models only
+Feeds, Topics, Sites, and Tags that way. All Items, Imported, Trash, Smart Folders, and
+History periods are Collections too, but each is a special case. Model them all as
+Collections, and open and remember them the same way.
 
 ### Evidence and examples
 
 Read in the code at Xaga `4b6bf063` (2026-12-26).
 
-- `Shortcut` in `src/types.ts` is built on `ManagedEntity`, so All Items, Imported, and
-  Trash each carry a made-up creation date. `HistoryCollection` is built on `Shortcut`.
-- `SHORTCUTS` in `src/Shortcuts.ts` groups the three. Nothing in Xaga needs them together.
-- `selectShortcut` opens them, apart from `selectCollection`.
-- `shortcutId` records that one of them is open, in the navigation state and in saved
-  reading history.
-- The type identity document says that a "built-in shortcut does not become a collection".
-  The organization model leaves the three out of `Collection`.
+- `Collection` in `src/domain.ts` allows only a Feed, Topic, Site, or Tag.
+- All Items, Imported, and Trash are a `Shortcut`, which Xaga does not have.
+  `HistoryCollection` is built on `Shortcut`. An open Smart Folder is an object made up in
+  `useEntityListData.ts`, and so are open Tags. All of them carry a made-up creation date.
+- `SmartFolderFavorite` and `TagFavorite` in `src/utils/projectFavoriteTree.ts` model a
+  Smart Folder and a Tag a second time, for Favorites.
+- Six fields record which Collection is open: `feedId`, `topicId`, `siteHostname`,
+  `smartFolderId`, `historyPeriod`, and `shortcutId`. Nothing prevents two from being set.
+  `useEntityListData.ts` checks them in turn to find the open Collection. An open Tag is
+  recorded in `tagIds` instead.
+- The startup view in `startupViewSnapshot.ts` saves the open Collection separately, as a
+  kind and an ID.
+- Saved reading history has five of the six. It omits `smartFolderId`, so Back and Forward
+  do not return to a Smart Folder.
+- `find_destination` in `navigation.rs` uses the field names to drop a deleted Feed or
+  Topic, and to drop Topics and Sites when indexing is off.
 
 ## Requirements
 
-- All Items, Imported, and Trash are each modeled as a derived Collection, as a Site is.
-- They open the way other Collections do.
-- No type, list, field, or name groups the three.
+- All Items, Imported, Trash, Smart Folders, and History periods are each modeled as a
+  Collection. None carries a made-up creation date.
+- Every Collection opens the same way.
+- `collectionId` records which Collection is open, in the navigation state, saved reading
+  history, and the startup view. It replaces the six fields and the startup view's kind
+  and ID.
+- Opening one Tag sets `collectionId`. `tagIds` is only for browsing several Tags together,
+  which still works.
+- A favorite resolves to the Collection it refers to. `SmartFolderFavorite` and
+  `TagFavorite` are deleted.
+- No type, list, field, or name groups All Items, Imported, and Trash.
 - Nothing in the code, saved data that Xaga writes, or documentation is called a shortcut,
   except keyboard shortcuts.
-- Reading history saved with `shortcutId` still opens All Items, Imported, and Trash
-  through Back and Forward.
+- Back and Forward return to the Collection an article was opened from, including a Smart
+  Folder.
+- Reading history saved with the old fields still opens the same Collections.
+- A Site with no articles left still opens as an empty Site.
 - The saved reading history format changes, so the change ships in a new minor version.
-- The organization model, type identity, and vocabulary documents describe the three as
-  Collections.
+- The organization model, type identity, and vocabulary documents describe every
+  Collection as one.
 
 ## Out of scope
 
-- Changing what All Items, Imported, and Trash show or where they appear.
+- Changing what a Collection lists or where it appears.
+- The format of `favorites.yaml`, which stores references.
+- `articleScopeId` and `openingFeedId`, which do not record an open Collection.
 
 ## References
 
 - [Organization model](https://github.com/reedable/xaga/blob/main/docs/architecture/library/organization_model.md)
 - [Type identity](https://github.com/reedable/xaga/blob/main/docs/architecture/interface/type_identity.md)
+- [ListView behavior](https://github.com/reedable/xaga/blob/main/docs/architecture/interface/list_view.md)
 - [Xaga domain vocabulary](https://github.com/reedable/xaga/blob/main/docs/conventions/vocabulary/semantic_vocabulary.md)
 - [Domain types](https://github.com/reedable/xaga/blob/main/src/domain.ts)
+- [Open list](https://github.com/reedable/xaga/blob/main/src/components/list/useEntityListData.ts)
 - [Saved reading history](https://github.com/reedable/xaga/blob/main/crates/xaga-core/src/library/reading_history/navigation.rs)
