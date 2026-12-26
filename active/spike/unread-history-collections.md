@@ -94,7 +94,7 @@ results, and a feature story records them or the user decides that no change is 
 
 ## References
 
-- [Collection filter](https://github.com/reedable/xaga/blob/main/docs/architecture/library/pins.md#collection-filter)
+- [Collection filter](https://github.com/reedable/xaga/blob/main/docs/architecture/library/favorites.md#collection-filter)
 - [Design target](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/design_scale.md#the-declared-target)
 - [Sidebar filter counts](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/design_scale.md#sidebar-filter-counts)
 - [`reading_history.rs`](https://github.com/reedable/xaga/blob/main/crates/xaga-core/src/library/reading_history.rs)
