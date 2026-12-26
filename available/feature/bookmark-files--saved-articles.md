@@ -15,6 +15,14 @@ Read in the code at Xaga `9007ecfe` (2026-12-26):
 - The user guide mentions bookmark import only for its file size limit. Training does
   not mention bookmark import or export.
 
+Read in the code at Xaga `658e3d67` (2026-12-26), and not reproduced:
+
+- A tagged export can leave out an article, or one of its tags, while a tag is being
+  renamed or merged. `for_each_entry` reads an article's file and then looks its tag
+  names up in the current tag registry. A rename rewrites the files and then drops the
+  old name from the registry. If it finishes between those two steps, the old name
+  read from the file matches no tag. The export does not report this.
+
 ## Sequencing
 
 1. [Show imported articles in an Imported collection](../../active/feature/bookmark-files--imported-collection.md).
@@ -37,9 +45,14 @@ The second story does not depend on the first.
 - Export reads the saved article files, so it is complete while the index is
   rebuilding or off. It works in a read-only library.
 - If any article file cannot be read, the user is told that the export is incomplete.
+- A tag renamed or merged during an export does not cause a Saved or tagged export to
+  leave out an article or a tag. Each such tag is exported under its old or its new
+  name.
 - If nothing is Saved, no file is written and the user is told why.
 - Tests cover an article Saved for each of the four reasons alone, one that is not
   Saved, one in Trash, and an import of the exported file into another library.
+- A test finishes a rename after an export has read an article's file and before it
+  looks up the tags. It fails without the fix. Another does the same for a merge.
 
 ### Limitations to document
 
