@@ -17,7 +17,7 @@ Read in the code at Xaga `9007ecfe` (2026-12-26):
 
 ## Sequencing
 
-1. [Show imported articles in an Imported collection](bookmark-files--imported-collection.md).
+1. [Show imported articles in an Imported collection](../../active/feature/bookmark-files--imported-collection.md).
    Until it lands, an article exported only for its comment or annotation arrives
    Blue.
 2. [Count commented articles as Saved](saved--commented-articles.md)

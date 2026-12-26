@@ -53,7 +53,7 @@ Read in the code at Xaga `9007ecfe` (2026-12-26):
 - Removing Blue from articles imported earlier.
 - Any change to **Export Bookmarks…**. It exports only articles with a color, so it
   leaves out articles imported without one. See
-  [Export everything in Saved](bookmark-files--saved-articles.md).
+  [Export everything in Saved](../../available/feature/bookmark-files--saved-articles.md).
 
 ## References
 
