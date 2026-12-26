@@ -26,13 +26,16 @@ From the code:
 - `Entry`, `ListEntity`, and `EmbeddedEntry` implement `Serialize` by hand, and
   `Article` serializes its annotations through a custom function. `ts-rs` reads
   field and `serde` attributes, so it cannot derive what these types send.
-- Some events have no schema. `loader:closed`, `feeds:imported`, and
-  `bookmarks:imported` only declare a TypeScript type.
+- Some payloads have no schema and only declare a TypeScript type. They include the
+  events `loader:closed`, `feeds:imported`, `feeds:exported`, `bookmarks:imported`, and
+  `bookmarks:exported`, and the results of `get_fetch_settings`,
+  `get_html_reader_prefs`, `embedding_startup_state`, and `take_ui_errors`.
 
 ## Requirements
 
 - Every structured payload that a Tauri command or event sends to the UI has a
   schema generated from its Rust type, and the UI parses the payload with it.
+- Types with handwritten serialization send a payload struct that `ts-rs` reads.
 - Generated payloads use `camelCase` field names, set on the Rust type so that the
   generated schema and the sent JSON agree.
 - A payload type that also defines a saved file format keeps that format.
@@ -53,14 +56,7 @@ From the code:
 
 ## Remaining work
 
-Decide:
-
-- Whether the types with handwritten serialization get plain payload structs that
-  `ts-rs` can read, or keep their serializers with handwritten type descriptions.
-  A handwritten description can drift from its serializer.
-- Whether to keep `ts-to-zod`. It adds 93 development packages and needs its own
-  TypeScript 5 beside Xaga's TypeScript 7.
-- Whether to deliver this in one change or split it by payload group.
+Decide whether to deliver this in one pull request or several, split by payload group.
 
 ## References
 
