@@ -27,7 +27,7 @@ Max:
 
 ## Sequencing
 
-Start after [Read and parse each Entry file in one task](read-and-parse-in-one-task.md)
+Start after [Read and parse each Entry file in one task](../../active/feature/read-and-parse-in-one-task.md)
 merges. It changes the same scan. Recovery already reads four files at once and inserts
 4,096 rows at a time ([#299](https://github.com/reedable/xaga/pull/299)).
 
