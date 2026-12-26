@@ -2,42 +2,36 @@
 
 ## Summary
 
-All Items and Trash are called shortcuts in the code because they used to be in
-Favorites. They no longer are. Give these built-in views their own name, including
-in saved reading history.
+All Items, Imported, and Trash are called shortcuts in the code because these views
+used to be in Favorites. They are not favorites. Call them built-in views, including in
+saved reading history.
 
 ### Evidence and examples
 
-Read in the code at Xaga `92daf7b2` (2026-12-25).
+Read in the code at Xaga `4b6bf063` (2026-12-26).
 
-- `SHORTCUTS` in `src/Shortcuts.ts` contains only All Items and Trash.
-- `shortcutId` in the navigation state records which of the two is open.
+- `SHORTCUTS` in `src/Shortcuts.ts` contains only All Items, Imported, and Trash.
+- `shortcutId` in the navigation state records which of them is open.
 - Reading history saves it as `shortcutId` in each `HistoryDestination`. That type
   rejects unknown fields, so a version of Xaga that knows only the old name cannot
   read a record saved with a new one.
 
 ## Requirements
 
-- The semantic vocabulary defines the chosen term.
+- The semantic vocabulary defines **built-in view**. The code uses `builtInViewId`,
+  `BuiltInView`, and `BUILT_IN_VIEWS`.
 - Code, tests, and documentation that mean these views use that term, not shortcut
   or favorite.
-- Reading history saved before the rename still opens All Items and Trash through
-  Back and Forward.
-- Xaga's minor version increases if the saved field name changes.
+- Xaga writes only `builtInViewId` to saved reading history and still reads
+  `shortcutId`, so history saved before the rename still opens these views through Back
+  and Forward. The library upgrade does not rewrite saved history.
+- The change ships in a new minor version. `main` is already at the unreleased 0.34.
 
 ## Out of scope
 
 - Names that mean Favorites, which
   [#278](https://github.com/reedable/xaga/pull/278) renamed.
-- Changing what All Items and Trash show or where they appear.
-
-## Remaining work
-
-Decide:
-
-- The term. `builtInViewId` is a candidate for `shortcutId`.
-- Whether an upgrade rewrites saved reading history, or Xaga reads both names and
-  writes only the new one.
+- Changing what All Items, Imported, and Trash show or where they appear.
 
 ## References
 
