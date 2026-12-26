@@ -26,9 +26,9 @@ data is not affected.” in **All Items**, while the sidebar showed its counts.
 
 ## Sequencing
 
-Start after [Keep a slow read's index files through one compaction](compaction-fails-slow-reads.md)
-merges. It makes these failures rare but not impossible: a read that is still running when
-a second compaction finishes can fail. It also changes the same section of
+[Keep replaced index files through one compaction](https://github.com/reedable/xaga/pull/305)
+has merged. It makes these failures rare but not impossible: a read that is still running
+when a second compaction finishes can fail. It also changed the same section of
 `index_access.md`.
 
 ## Requirements
