@@ -1,44 +1,45 @@
-# Make All Items, Imported, and Trash collections
+# Model All Items, Imported, and Trash as Collections
 
 ## Summary
 
-All Items, Imported, and Trash are collections, but the code calls them shortcuts and
-handles them apart from Feeds, Topics, Sites, and Tags. Xaga has no shortcuts. Remove
-the concept and make each of the three a `Collection`. They need no name as a group.
+All Items, Imported, and Trash are Collections. Like a Site, each is derived: it has no
+saved record of its own, and its items are worked out from the articles. The code models
+them as shortcuts instead. Xaga has no shortcuts, so remove the concept.
 
 ### Evidence and examples
 
 Read in the code at Xaga `4b6bf063` (2026-12-26).
 
-- `src/Shortcuts.ts` defines the three as `Shortcut` and lists them in `SHORTCUTS`. The
-  list only fills the collection menu and finds one of the three by ID.
-- `selectShortcut` opens them. `selectCollection` opens Feeds, Topics, Sites, and Tags.
-- `shortcutId` in the navigation state records which of the three is open. Reading
-  history saves it in each `HistoryDestination`, which rejects unknown fields.
+- `Shortcut` in `src/types.ts` is built on `ManagedEntity`, so All Items, Imported, and
+  Trash each carry a made-up creation date. `HistoryCollection` is built on `Shortcut`.
+- `SHORTCUTS` in `src/Shortcuts.ts` groups the three. Nothing in Xaga needs them together.
+- `selectShortcut` opens them, apart from `selectCollection`.
+- `shortcutId` records that one of them is open, in the navigation state and in saved
+  reading history.
+- The type identity document says that a "built-in shortcut does not become a collection".
+  The organization model leaves the three out of `Collection`.
 
 ## Requirements
 
-- All Items, Imported, and Trash are each a `Collection` and open through
-  `selectCollection`.
-- `Shortcut`, `isShortcut`, `selectShortcut`, and `SHORTCUTS` are deleted. No type or list
-  replaces them as a group.
-- `collectionId` replaces `shortcutId` in the navigation state and in saved reading
-  history. Feeds, Topics, Sites, and Tags keep their own fields.
-- Xaga reads `shortcutId` in history records saved earlier and never writes it.
+- All Items, Imported, and Trash are each modeled as a derived Collection, as a Site is.
+- They open the way other Collections do.
+- No type, list, field, or name groups the three.
+- Nothing in the code, saved data that Xaga writes, or documentation is called a shortcut,
+  except keyboard shortcuts.
+- Reading history saved with `shortcutId` still opens All Items, Imported, and Trash
+  through Back and Forward.
+- The saved reading history format changes, so the change ships in a new minor version.
 - The organization model, type identity, and vocabulary documents describe the three as
-  collections and do not mention shortcuts, except keyboard shortcuts.
+  Collections.
 
 ## Out of scope
 
 - Changing what All Items, Imported, and Trash show or where they appear.
-- Keyboard shortcuts.
 
 ## References
 
-- [`Shortcuts.ts`](https://github.com/reedable/xaga/blob/main/src/Shortcuts.ts)
-- [Domain types](https://github.com/reedable/xaga/blob/main/src/domain.ts)
-- [Navigation state](https://github.com/reedable/xaga/blob/main/src/hooks/useRouter.tsx)
-- [Saved reading history](https://github.com/reedable/xaga/blob/main/crates/xaga-core/src/library/reading_history/navigation.rs)
 - [Organization model](https://github.com/reedable/xaga/blob/main/docs/architecture/library/organization_model.md)
 - [Type identity](https://github.com/reedable/xaga/blob/main/docs/architecture/interface/type_identity.md)
-- [Xaga semantic vocabulary](https://github.com/reedable/xaga/blob/main/docs/conventions/vocabulary/semantic_vocabulary.md)
+- [Xaga domain vocabulary](https://github.com/reedable/xaga/blob/main/docs/conventions/vocabulary/semantic_vocabulary.md)
+- [Domain types](https://github.com/reedable/xaga/blob/main/src/domain.ts)
+- [Saved reading history](https://github.com/reedable/xaga/blob/main/crates/xaga-core/src/library/reading_history/navigation.rs)
