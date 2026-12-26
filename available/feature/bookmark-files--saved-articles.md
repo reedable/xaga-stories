@@ -17,15 +17,13 @@ Read in the code at Xaga `9007ecfe` (2026-12-26):
 
 ## Sequencing
 
-1. [Export and import tagged articles](../../active/feature/bookmark-files--tagged-articles.md), which adds
-   `TAGS`.
-2. [Show imported articles in an Imported collection](bookmark-files--imported-collection.md).
+1. [Show imported articles in an Imported collection](bookmark-files--imported-collection.md).
    Until it lands, an article exported only for its comment or annotation arrives
    Blue.
-3. [Count commented articles as Saved](saved--commented-articles.md)
-4. This story.
+2. [Count commented articles as Saved](saved--commented-articles.md)
+3. This story.
 
-The third story does not depend on the first two.
+The second story does not depend on the first.
 
 ## Requirements
 

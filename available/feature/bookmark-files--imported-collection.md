@@ -19,12 +19,6 @@ Read in the code at Xaga `9007ecfe` (2026-12-26):
 - `ADD_DATE` becomes the article's `created` date. Nothing records that an article
   was imported, or when.
 
-## Sequencing
-
-1. [Export and import tagged articles](../../active/feature/bookmark-files--tagged-articles.md), which stops
-   using Blue for entries with tags.
-2. This story, which stops using it for all others.
-
 ## Requirements
 
 - An imported article gets a bookmark color only when the file has a supported
