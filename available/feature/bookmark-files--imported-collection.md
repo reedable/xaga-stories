@@ -21,7 +21,7 @@ Read in the code at Xaga `9007ecfe` (2026-12-26):
 
 ## Sequencing
 
-1. [Export and import tagged articles](bookmark-files--tagged-articles.md), which stops
+1. [Export and import tagged articles](../../active/feature/bookmark-files--tagged-articles.md), which stops
    using Blue for entries with tags.
 2. This story, which stops using it for all others.
 

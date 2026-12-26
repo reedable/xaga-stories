@@ -36,7 +36,7 @@ Read in the code at Xaga `9007ecfe` and in Firefox's `BookmarkHTMLUtils.sys.mjs`
 ## Sequencing
 
 1. This story.
-2. [Show imported articles in an Imported collection](bookmark-files--imported-collection.md)
+2. [Show imported articles in an Imported collection](../../available/feature/bookmark-files--imported-collection.md)
 
 ## Requirements
 
@@ -89,7 +89,7 @@ Read in the code at Xaga `9007ecfe` and in Firefox's `BookmarkHTMLUtils.sys.mjs`
 ## Out of scope
 
 - Any change to **Export Bookmarks…**. See
-  [Export everything in Saved](bookmark-files--saved-articles.md), which also adds the
+  [Export everything in Saved](../../available/feature/bookmark-files--saved-articles.md), which also adds the
   training lesson on moving articles between libraries.
 - New Xaga attributes, including ones for article comments or for tag names with
   commas.

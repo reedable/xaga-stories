@@ -17,7 +17,7 @@ Read in the code at Xaga `9007ecfe` (2026-12-26):
 
 ## Sequencing
 
-1. [Export and import tagged articles](bookmark-files--tagged-articles.md), which adds
+1. [Export and import tagged articles](../../active/feature/bookmark-files--tagged-articles.md), which adds
    `TAGS`.
 2. [Show imported articles in an Imported collection](bookmark-files--imported-collection.md).
    Until it lands, an article exported only for its comment or annotation arrives
