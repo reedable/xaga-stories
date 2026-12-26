@@ -21,10 +21,9 @@ counts without parsing files that have not changed.
 
 ## Sequencing
 
-1. [Give app index reads one access path and an index status](../../active/feature/index-status--shared-access.md).
-2. [Count Feed articles with one index scan](../../available/feature/collection-counts--feed-scan.md).
+1. [Count Feed articles with one index scan](../../available/feature/collection-counts--feed-scan.md).
    Without it, the counts themselves need the parsed files.
-3. This story.
+2. This story.
 
 ## Requirements
 

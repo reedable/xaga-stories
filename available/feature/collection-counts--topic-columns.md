@@ -22,9 +22,7 @@ those of `topic_counts` in the test fixture.
 
 ## Sequencing
 
-Start after
-[Give app index reads one access path and an index status](../../active/feature/index-status--shared-access.md)
-merges. It changes the same read. This story does not depend on
+This story does not depend on
 [Count Feed articles with one index scan](collection-counts--feed-scan.md). If both need
 the same counting code, whichever lands second reuses it.
 

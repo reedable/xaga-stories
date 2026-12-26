@@ -29,10 +29,8 @@ time and memory compare better than elapsed time. See
 
 ## Sequencing
 
-1. [Give app index reads one access path and an index status](../../active/feature/index-status--shared-access.md)
-   must merge first. It changes the same reads.
-2. This story.
-3. [Stop parsing every Feed file when counts change](../../backlog/feature/collection-counts--feed-details.md).
+1. This story.
+2. [Stop parsing every Feed file when counts change](../../backlog/feature/collection-counts--feed-details.md).
 
 ## Requirements
 
@@ -47,8 +45,8 @@ time and memory compare better than elapsed time. See
 - The number of articles in each Feed still comes from its file.
 - Counts may differ from the Feed files while a refresh is being indexed. They agree
   once indexing finishes, and the list reloads then, as it does now.
-- Unknown counts and index errors follow the rules set by the first story in the
-  sequence.
+- Unknown counts and index errors follow the rules in
+  [Index access](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/index_access.md).
 - Tests compare the scan with the file-based counts for articles in several Feeds,
   articles in Trash, Saved articles, a Feed with no indexed articles, rows without
   recorded Feed IDs, and tables without the `feeds` or `is_saved` column.

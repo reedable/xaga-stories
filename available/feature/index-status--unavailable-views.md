@@ -22,12 +22,6 @@ the app.
   and related items are disabled. Restart Xaga to retry.” It does not say whether the
   model or the index failed, or that lists and counts are affected.
 
-## Sequencing
-
-Start after
-[Give app index reads one access path and an index status](../../active/feature/index-status--shared-access.md)
-merges. It supplies the statuses used here.
-
 ## Requirements
 
 - Views that need the index follow its status:
@@ -71,6 +65,8 @@ merges. It supplies the statuses used here.
 
 ## References
 
+- [Index access and statuses](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/index_access.md), added in
+  [#285](https://github.com/reedable/xaga/pull/285)
 - [Entity list data](https://github.com/reedable/xaga/blob/main/src/components/list/useEntityListData.ts)
 - [Collection counts](https://github.com/reedable/xaga/blob/main/src/utils/collectionCounts.ts)
 - [Sites provider](https://github.com/reedable/xaga/blob/main/src/providers/SitesProvider.tsx)
