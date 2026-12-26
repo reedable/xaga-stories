@@ -28,11 +28,6 @@ the app.
 - Lance can delete by version instead, with `Dataset::cleanup_with_policy` and
   `CleanupPolicy::before_version`.
 
-## Sequencing
-
-Start after the pull request for `spike/read-handle-concurrency` merges. It adds the
-benchmark, the tests, and the measurements.
-
 ## Requirements
 
 - A compaction deletes only the versions from before the previous compaction. A read that
