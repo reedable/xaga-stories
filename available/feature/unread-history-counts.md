@@ -17,8 +17,9 @@ of those articles. The user chose this behavior and approach from the measuremen
 - `EmbeddingsDb::unread_ids` loads every unread ID, so its memory grows with the
   backlog. `count_entries` already counts periods from a set of IDs.
 
-Measured on an Apple M1 Max with two million index rows and 100,000 visited articles, of
-which 50 were unread:
+[Measured](https://github.com/reedable/xaga/blob/main/docs/architecture/runtime/design_scale.md#unread-articles-in-history)
+by `history_unread_at_design_scale` on an Apple M1 Max with two million index rows and
+100,000 visited articles, of which 50 were unread:
 
 | Step | 100,000 unread | 1 million unread | 1.9 million unread |
 | --- | ---: | ---: | ---: |
@@ -35,11 +36,6 @@ reads the file of every article visited in it:
 | 100,000 | Year to date | 18–26 s | 56–104 ms |
 
 The last column leaves out the time to find the IDs.
-
-## Sequencing
-
-Start after the pull request for `spike/unread-history-collections` merges. It adds the
-`history_unread_at_design_scale` benchmark and the results in `design_scale.md`.
 
 ## Requirements
 
