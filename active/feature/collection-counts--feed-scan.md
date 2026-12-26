@@ -30,7 +30,7 @@ time and memory compare better than elapsed time. See
 ## Sequencing
 
 1. This story.
-2. [Stop parsing every Feed file when counts change](../../backlog/feature/collection-counts--feed-details.md).
+2. [Stop parsing every Feed file when counts change](collection-counts--feed-details.md).
 
 ## Requirements
 
