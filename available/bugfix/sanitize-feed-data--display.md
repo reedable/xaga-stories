@@ -44,6 +44,15 @@ changed.
 `AddressBar.tsx` opens the displayed address on Enter, and `EditFeedDialog.tsx:88` puts the
 Feed title in a field that is saved when it differs from the saved title.
 
+## Sequencing
+
+This story lands first. [Capture](sanitize-feed-data--capture.md) follows it.
+
+Capture will save titles and descriptions with the publisher's escaping intact, such as
+`Drawing with &lt;canvas&gt;`. Files saved before it hold them as the server sent them, and
+descriptions with that escaping decoded. Once this story lands, both kinds are safe to
+display, and the first is shown as `Drawing with <canvas>`, not as `&lt;canvas&gt;`.
+
 ## Requirements
 
 - All data that comes from a Feed must be sanitized when Xaga displays it. Every hole

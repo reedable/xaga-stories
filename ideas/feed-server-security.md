@@ -3,15 +3,11 @@
 What can a compromised or malicious Feed server cause Xaga to request, and what
 can it observe? Revisit this question as Feed fetching and article loading evolve.
 
-[Close the display holes](../available/bugfix/close-feed-display-holes.md) covers
-how Xaga displays the values that a Feed server sends. Two steps remain for the
-same values, and neither may rely on the other or on the display:
-
-- Strip every value of potential dangers before saving it to `.atom` or `.md`.
-  Today only the Feed description is stripped, and raw article content is saved
-  without being used. The security documents say that ingestion keeps the supplied
-  summary HTML, so they change with this.
-- Sanitize every value again as untrusted data when reading it back.
+[Close the display holes](../available/bugfix/sanitize-feed-data--display.md) covers
+how Xaga displays the values that a Feed server sends, and
+[Strip Feed data before saving it](../available/bugfix/sanitize-feed-data--capture.md)
+covers saving them. One step remains, and it may not rely on the other two:
+sanitize every value again as untrusted data when reading it back.
 
 Feed retrieval uses GET and bounds request time and response size. Trace
 redirects and the later use of article links. Distinguish demonstrated
