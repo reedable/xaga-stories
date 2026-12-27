@@ -32,7 +32,9 @@ sections the same rearranging animation as Favorites.
 - The five sections stay virtualized. Their scroll position, keyboard Tab
   traversal, context menus, and selection keep working during and after a
   rearrangement.
-- Favorites keeps its current animation.
+- In Favorites, folder headings glide to their new places like the favorites
+  around them, and stay sticky while scrolling. Favorites themselves keep their
+  current animation.
 - Develop the animation iteratively with the user. Commit each iteration on the
   story branch, merge it into the local `develop` worktree with
   [preview-branches](https://github.com/reedable/reedable/blob/main/skills/preview-branches/SKILL.md),
