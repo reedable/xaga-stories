@@ -5,7 +5,7 @@ can it observe? Revisit this question as Feed fetching and article loading evolv
 
 [Close the display holes](../active/bugfix/sanitize-feed-data--display.md) covers
 how Xaga displays the values that a Feed server sends, and
-[Strip Feed data before saving it](../available/bugfix/sanitize-feed-data--capture.md)
+[Strip Feed data before saving it](../active/bugfix/sanitize-feed-data--capture.md)
 covers saving them. One step remains, and it may not rely on the other two:
 sanitize every value again as untrusted data when reading it back.
 

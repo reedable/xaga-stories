@@ -46,7 +46,7 @@ Feed title in a field that is saved when it differs from the saved title.
 
 ## Sequencing
 
-This story lands first. [Capture](../../available/bugfix/sanitize-feed-data--capture.md) follows it.
+This story lands first. [Capture](sanitize-feed-data--capture.md) follows it.
 
 Capture will save titles and descriptions with the publisher's escaping intact, such as
 `Drawing with &lt;canvas&gt;`. Files saved before it hold them as the server sent them, and

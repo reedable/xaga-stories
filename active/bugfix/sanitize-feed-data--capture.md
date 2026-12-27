@@ -59,7 +59,7 @@ summary are recovered from the `img src` in that saved HTML.
 
 ## Sequencing
 
-[Display](../../active/bugfix/sanitize-feed-data--display.md) lands first. This story follows it.
+[Display](sanitize-feed-data--display.md) lands first. This story follows it.
 
 ## Requirements
 
@@ -78,7 +78,7 @@ summary are recovered from the `img src` in that saved HTML.
 
 - Files that are already saved, and how saved files are read.
 - How Xaga displays Feed data, covered by
-  [Close the display holes](../../active/bugfix/sanitize-feed-data--display.md).
+  [Close the display holes](sanitize-feed-data--display.md).
 
 ## References
 
