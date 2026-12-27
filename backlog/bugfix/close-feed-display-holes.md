@@ -2,8 +2,8 @@
 
 ## Summary
 
-Make titles, dates, summaries, descriptions, and author names from a Feed safe
-wherever Xaga displays them. The display must be safe on its own, whatever was saved.
+Sanitize all data that comes from a Feed wherever Xaga displays it. The display must be
+safe on its own, whatever was saved.
 
 ### Evidence and examples
 
@@ -17,18 +17,22 @@ wherever Xaga displays them. The display must be safe on its own, whatever was s
 
 ## Requirements
 
-- Titles, descriptions, and author names display without control characters or
+- Every value that comes from a Feed is sanitized before it is displayed, with no
+  exceptions: titles, descriptions, summaries, author names, dates, links and
+  addresses, image text, and any value added later.
+- Text values display without control characters or
   characters that hide text or override its direction. Right-to-left text, joined
   scripts, and emoji still display correctly.
-- A long title, description, or author name cannot push other content out of view.
+- A long value cannot push other content out of view.
 - A summary cannot carry its own styling, cover or imitate anything outside its area,
   or show a form control. Links, emphasis, lists, and images still display.
+- A link opens only an HTTP or HTTPS address.
 - A date that cannot be a real publication date is treated as not stated.
-- This holds everywhere these values appear: the lists, sidebar, Favorites, search
+- This holds everywhere Feed data appears: the lists, sidebar, Favorites, search
   results, Related, menus, dialogs, tooltips, window titles, and the reading pane.
 - The reading pane keeps its sandbox, its script policy, and the final DOMPurify pass.
 - Displaying a value does not change the saved file.
-- Tests give each display a hostile value directly and check the result. Tests also
+- Tests give each display a hostile value of every kind directly and check the result. Tests also
   cover ordinary Feeds, including non-Latin titles.
 
 ## Out of scope
