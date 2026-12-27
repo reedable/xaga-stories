@@ -3,7 +3,7 @@
 What can a compromised or malicious Feed server cause Xaga to request, and what
 can it observe? Revisit this question as Feed fetching and article loading evolve.
 
-[Close the display holes](../backlog/bugfix/close-feed-display-holes.md) covers
+[Close the display holes](../available/bugfix/close-feed-display-holes.md) covers
 how Xaga displays the values that a Feed server sends. Two steps remain for the
 same values, and neither may rely on the other or on the display:
 
