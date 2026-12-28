@@ -37,7 +37,9 @@ This story lands first. [Capture](../sanitize-feed-data--capture/) follows it.
     `bookmarks.rs` today. Move it to where every caller in `xaga-core` can use it.
   - TypeScript does not escape anything before a save. It sends plain text, and Rust escapes
     it once. `escapeText` stays as it is, for the reader page.
-  - The CLI gets the text from `xaga-core`. It does not convert anything itself.
+  - `html_to_text` stays private to `xaga-core`. `Entry` and `Feed` each get one public method
+    that returns the title through it. The CLI and the OPML export in `src-tauri` call that
+    method and do not convert anything themselves.
 - The app sanitizes titles, Feed names, Feed descriptions and author names in one shared
   TypeScript function that calls DOMPurify. The function runs once for each value, where the
   value enters the app from Rust: in `src/platform/native/payloads.ts`, including the title of
@@ -73,7 +75,9 @@ This story lands first. [Capture](../sanitize-feed-data--capture/) follows it.
 - The index keeps two forms of each article title, Feed name and Feed description: the saved
   one, which the app sanitizes and displays, and the text that `html_to_text` makes from it,
   which text filters match. The upgrade fills the second form for the rows that exist, the way
-  `record_comments` in `library/upgrade.rs` filled `has_comment`.
+  `record_comments` in `library/upgrade.rs` filled `has_comment`. For an Annotation or a Topic
+  the second form is its title, unchanged. The CLI command `embeddings list` lists those too,
+  so it prints the second form.
 - Article titles, Feed names and Feed descriptions that are already saved unescaped are
   escaped by a one-time data migration, delivered as a library upgrade. A saved
   `Using the <canvas> element` becomes `Using the &lt;canvas&gt; element`. A saved
@@ -81,7 +85,8 @@ This story lands first. [Capture](../sanitize-feed-data--capture/) follows it.
   title is escaped, only the rest is escaped: `R&amp;D <beta>` becomes
   `R&amp;D &lt;beta&gt;`. Only a reference that ends in `;` counts as escaped, so `?a=1&copy=2`
   becomes `?a=1&amp;copy=2`. This requires a minor-version increment,
-  from 0.35 to 0.36. 0.35 already has its own upgrade.
+  from 0.35 to 0.36. 0.35 already has its own upgrade. Raise it with
+  `npm run version:minor`.
 - The migration covers every file that holds them: articles, Feed files, PDF companions and
   Trash. Until a library is upgraded it opens read-only, and these values can be shown
   without their `<...>` part.
