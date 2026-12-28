@@ -19,10 +19,13 @@ before Xaga saves it.
 
 ## Requirements
 
+- Do only what this story lists. Do not add other blocking rules, restrictions or features.
+- Do not correct the publisher's content.
+- The decisions in this story are final. Do not reopen them.
 - All data that comes in from a Feed is sanitized before it is saved.
-- HTML is sanitized with DOMPurify. Do not write a sanitizer. Rust saves the Feed, so its
-  HTML goes through DOMPurify before Rust saves it, following the pattern that website
-  articles use in `src/text/entryWorker.ts`.
+- HTML is sanitized with DOMPurify. Do not write a sanitizer, in Rust or in
+  TypeScript. Rust saves the Feed, so its HTML goes through DOMPurify before Rust saves it,
+  following the pattern that website articles use in `src/text/entryWorker.ts`.
 - Capture does not escape anything. Escaping is the publisher's responsibility, and text
   that is stripped because it was not escaped as HTML is acceptable. This includes titles
   that an Atom or JSON Feed sends as plain text. The purpose is to keep Xaga's readers safe.

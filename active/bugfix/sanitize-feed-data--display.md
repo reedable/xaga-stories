@@ -19,8 +19,11 @@ This story lands first. [Capture](sanitize-feed-data--capture.md) follows it.
 
 ## Requirements
 
+- Do only what this story lists. Do not add other blocking rules, restrictions or features.
+- Do not correct the publisher's content.
+- The decisions in this story are final. Do not reopen them.
 - All data that comes from a Feed is sanitized when Xaga displays it.
-- HTML is sanitized with DOMPurify. Do not write a sanitizer.
+- HTML is sanitized with DOMPurify. Do not write a sanitizer, in Rust or in TypeScript.
 - Text that is lost because the publisher did not escape it is acceptable. The purpose is to
   keep Xaga's readers safe.
 - A Feed name that the user types in Xaga is escaped when Xaga saves it. `News <local>` is
