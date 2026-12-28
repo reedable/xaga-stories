@@ -163,12 +163,13 @@ build new test tooling for them.
 
 ## Remaining work: the 0.37 upgrade
 
-The requirements above are delivered in 0.36, except for two gaps. Both are closed by one
+The requirements above are delivered in 0.36, except for three gaps. All are closed by one
 library upgrade, from 0.36 to 0.37:
 
 1. Text filters match article summaries as saved HTML.
 2. Feed data saved before capture sanitized it still holds what the publisher sent,
    including scripts.
+3. Topic titles and summaries are saved as typed. They are neither escaped nor sanitized.
 
 The 0.36 upgrade does not change, because libraries that already ran it would not get the
 fix. Raise the version with `npm run version:minor`. The rest of the requirements above still
@@ -196,7 +197,7 @@ about which rows the second form in the index covers. Everything else in them st
   `update_saved_text`. If the index cannot be updated, the upgrade reports an error and stays
   pending. A library without an index has nothing to fill.
 - Until a library is upgraded, text filters match the saved summary, as they do today.
-- Topics, similarity and embeddings do not change.
+- Similarity and embeddings of articles do not change.
 - Tests cover both examples in the index and in History, and prove that:
   - `<script`, `<p>` and `steal` do not find the first article, and `learn shapes` does.
   - The upgrade fills the text for an article from a 0.36 library and keeps its vector.
@@ -213,7 +214,7 @@ cleans them. The `summary` column in the index copies the article file, so it ho
   - the author names, summary and content of every article in a Feed file
 - Titles, Feed names and Feed descriptions do not change. The 0.36 upgrade escaped them, so
   they hold no tags.
-- Article text, comments, annotations, Topics and Tags do not change.
+- Article text, comments, annotations and Tags do not change.
 - It uses the hidden window and the `sanitize` function argument that a refresh uses.
   `src-tauri` passes that argument to `upgrade_library`. Do not write a sanitizer, a second
   window, a trait, a service or a queue.
@@ -233,6 +234,39 @@ cleans them. The `summary` column in the index copies the article file, so it ho
   - A failed DOMPurify step leaves the file as it was and the upgrade pending.
   - Running the upgrade twice gives the same files as running it once.
   - The CLI refuses the upgrade and leaves the library unchanged.
+
+### Escape and sanitize Topics
+
+For a Feed, the publisher escapes and Xaga sanitizes. For a Topic, Xaga is both the publisher
+and the reader, so Xaga does both. This replaces what the requirements above say about
+Topics.
+
+| Step                     | Title                  |
+| ------------------------ | ---------------------- |
+| The user types           | `Using <canvas>`       |
+| Capture escapes          | `Using &lt;canvas&gt;` |
+| Capture sanitizes, saves | `Using &lt;canvas&gt;` |
+| Display sanitizes, shows | Using `<canvas>`       |
+
+- **Capture:** when the user creates or edits a Topic, the app escapes its title and summary
+  with `escapeText`, passes the result through DOMPurify, and sends that to Rust, which saves
+  it. Escaping comes first. Sanitizing text that is not escaped would remove words such as
+  `<canvas>`. A Topic can only be created or edited in the app, so this needs no hidden
+  window. Rust does not escape a Topic again.
+- **Display:** Topic titles and summaries go through `sanitizeText` once, where they enter the
+  app from Rust, in `src/platform/native/payloads.ts`.
+- Rust uses the text that `html_to_text` makes, for text filters, the CLI, the `title_text`
+  column, and the embedding of a Topic.
+- **Migration:** the upgrade escapes the titles and summaries of saved Topics, as the 0.36
+  upgrade does for article titles, and corrects their index rows. Scripts that a user typed
+  are kept as text.
+- Editing a Topic without a change leaves its file text as it was.
+- Tests prove that:
+  - `Using <canvas>` and `<script>steal()</script>`, typed as a title and as a summary, are
+    saved escaped, shown exactly as typed, and never become markup.
+  - Saving a Topic twice does not escape it twice.
+  - The upgrade escapes saved Topics, and running it twice gives the same files.
+  - The CLI prints a Topic as the user typed it.
 
 ### Documents
 
