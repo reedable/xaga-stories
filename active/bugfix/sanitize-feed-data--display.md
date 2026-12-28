@@ -13,6 +13,8 @@ untrusted data when Xaga reads it back from the saved files and displays it.
 | Display sanitizes | `Drawing with &lt;canvas&gt;`                         | `<p>Learn <b>shapes</b></p>`                         |
 | The user sees     | Drawing with `<canvas>`                               | Learn **shapes**                                     |
 
+The table shows data saved after the library upgrade.
+
 ## Sequencing
 
 This story lands first. [Capture](sanitize-feed-data--capture.md) follows it.
@@ -23,8 +25,12 @@ This story lands first. [Capture](sanitize-feed-data--capture.md) follows it.
 - Do not correct the publisher's content.
 - The decisions in this story are final. Do not reopen them.
 - All data that comes from a Feed is sanitized when Xaga displays it.
+- Annotations, Topics and Tags are the user's own text. They are not sanitized, escaped or
+  migrated, even where they share a type or an index column with articles and Feeds.
 - HTML is sanitized with DOMPurify. Do not write a sanitizer, in Rust or in TypeScript.
-- DOMPurify runs with its default settings, except that titles keep no tags.
+- DOMPurify runs with its default settings, except that titles, Feed names, Feed descriptions
+  and author names keep no tags. For these, DOMPurify returns a DOM fragment and the app
+  shows the fragment's text content, so `&lt;canvas&gt;` is shown as `<canvas>`.
 - Use the functions Xaga already has. In Rust, `html_to_text` turns saved text into what the
   user sees, and `escape_html` escapes. In TypeScript, `escapeText` escapes. Do not write new
   ones. The migration runs `escape_html` only on the parts that are not escaped yet.
@@ -35,19 +41,30 @@ This story lands first. [Capture](sanitize-feed-data--capture.md) follows it.
 - Article titles that come from a website or from imported bookmarks are escaped when Xaga
   saves them. `Using the <canvas> element` is saved as `Using the &lt;canvas&gt; element`
   and shown as `Using the <canvas> element`.
-- Xaga keeps the publisher's escaping when it saves a Feed description. It no longer decodes
-  it. `Q&amp;A for &lt;curious&gt; readers` is saved as it is and shown as
-  `Q&A for <curious> readers`.
-- Exports, text filters, search and the CLI use titles, Feed names and Feed descriptions as
-  the user sees them, not in their escaped form. An article saved as
+- An address or identifier that Xaga saves as a title, for a PDF, a Feed without a name or an
+  article without a title, is escaped when Xaga saves it.
+- Xaga still reduces a Feed description to one line of text with `html_to_text`, and then
+  escapes that text with `escape_html` before saving it.
+  `<p>Q&amp;A for &lt;curious&gt; readers</p><p>Weekly</p>` is saved as
+  `Q&amp;A for &lt;curious&gt; readers Weekly` and shown as
+  `Q&A for <curious> readers Weekly`.
+- Exports, text filters, search, sorting and the CLI use titles, Feed names and Feed
+  descriptions as the user sees them, not in their escaped form. An article saved as
   `Using the &lt;canvas&gt; element` is exported, found and printed as
   `Using the <canvas> element`, and importing the export gives the same title.
+- The index keeps two forms of each article title, Feed name and Feed description: the saved
+  one, which the app sanitizes and displays, and the text that `html_to_text` makes from it,
+  which text filters match.
 - Article titles, Feed names and Feed descriptions that are already saved unescaped are
   escaped by a one-time data migration, delivered as a library upgrade. A saved
   `Using the <canvas> element` becomes `Using the &lt;canvas&gt; element`. A saved
   `Drawing with &lt;canvas&gt;` is already escaped and does not change. When only part of a
   title is escaped, only the rest is escaped: `R&amp;D <beta>` becomes
-  `R&amp;D &lt;beta&gt;`. This requires a minor-version increment.
+  `R&amp;D &lt;beta&gt;`. Only a reference that ends in `;` counts as escaped, so `?a=1&copy=2`
+  becomes `?a=1&amp;copy=2`. This requires a minor-version increment.
+- The migration covers every file that holds them: articles, Feed files, PDF companions and
+  Trash. Until a library is upgraded it opens read-only, and these values can be shown
+  without their `<...>` part.
 
 ## References
 
