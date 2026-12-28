@@ -25,7 +25,7 @@ against.
 Test stories live one category level below their lifecycle directory, like other
 stories: `backlog/test/`, `available/test/`, `deferred/test/`, and
 `active/test/`. They move between those directories by the same rules and follow
-the same branch and worktree policy: the story `active/test/<slug>.md` has the
+the same branch and worktree policy: the story `active/test/<slug>/` has the
 branch `test/<slug>`, checked out under the repository's worktree base at
 `test/<slug>/`.
 
@@ -37,5 +37,5 @@ minor-version increment while the app remains at major version 0.
 Follow the [Xaga completion gate](https://github.com/reedable/xaga/blob/main/docs/development/verification.md#completion-gate),
 including its formatting requirements, after the final edits. Keep the story
 active until all implementation pull requests have merged and required
-verification has passed. Delete the completed story file and push the deletion
+verification has passed. Delete the completed story directory and push the deletion
 to `origin/main`.
