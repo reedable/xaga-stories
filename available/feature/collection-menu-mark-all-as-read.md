@@ -27,10 +27,13 @@ after they are marked.
 - Choosing it marks the Collection's unread articles as read, including those that are not
   loaded in the ListView. It does not open or select the Collection, change the open article,
   or ask for confirmation.
+- It marks only the articles that opening the Collection would list under the current All,
+  Unread, or Saved choice and library filter, as **Mark All Read** does. Unread articles that
+  the filter hides stay unread.
 - Annotations, their parent articles that the Collection does not itself list, and articles in
   Trash are unchanged.
 - The item is disabled in a read-only library and when the Collection is known to have nothing
-  to mark. A count that has not been read does not disable it.
+  to mark under the current filter. A count that has not been read does not disable it.
 - Sidebar counts update. If the Collection is open, its list keeps its rows and shows them as
   read, as after **Mark All Read**.
 - An article that cannot be saved stays unread and is reported, and the others stay marked. If
@@ -48,19 +51,6 @@ after they are marked.
 - Tag menus outside the sidebar.
 - The label and behavior of the footer's **Mark All Read**.
 - Undo, and marking a whole Collection as unread.
-
-## Remaining work
-
-Decide what the item marks while **Saved** or a library filter is on. The choice does not
-matter under **All** or **Unread** without a library filter, where both options mark the same
-articles.
-
-- **Only the articles that opening the Collection would list.** This matches **Mark All Read**
-  and the count beside the row. Recommended, because marking cannot be undone and this never
-  marks articles that the filter hides.
-- **Every unread article in the Collection**, whatever the filter.
-
-Add the choice to the requirements, then move the story to `available/`.
 
 ## References
 
