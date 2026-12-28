@@ -24,6 +24,10 @@ This story lands first. [Capture](sanitize-feed-data--capture.md) follows it.
 - The decisions in this story are final. Do not reopen them.
 - All data that comes from a Feed is sanitized when Xaga displays it.
 - HTML is sanitized with DOMPurify. Do not write a sanitizer, in Rust or in TypeScript.
+- DOMPurify runs with its default settings, except that titles keep no tags.
+- Use the functions Xaga already has. In Rust, `html_to_text` turns saved text into what the
+  user sees, and `escape_html` escapes. In TypeScript, `escapeText` escapes. Do not write new
+  ones. The migration runs `escape_html` only on the parts that are not escaped yet.
 - Text that is lost because the publisher did not escape it is acceptable. The purpose is to
   keep Xaga's readers safe.
 - A Feed name that the user types in Xaga is escaped when Xaga saves it. `News <local>` is
@@ -50,3 +54,4 @@ This story lands first. [Capture](sanitize-feed-data--capture.md) follows it.
 - [Handling persisted content](https://github.com/reedable/xaga/blob/main/docs/architecture/security/handling_persisted_content.md)
 - [Upgrading a library](https://github.com/reedable/xaga/blob/main/docs/library_upgrade.md)
 - `src/text/markdownPipeline.ts`, `src/text/buildEntryHtml.ts`
+- `crates/xaga-core/src/html_text.rs`, `crates/xaga-core/src/persistence/bookmarks.rs`
