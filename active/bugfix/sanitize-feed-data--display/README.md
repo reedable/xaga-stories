@@ -238,12 +238,13 @@ cleans them. The `summary` column in the index copies the article file, so it ho
 
 ### Escape and sanitize what the user types
 
-For a Feed, the publisher escapes and Xaga sanitizes. For Topics, annotations, comments, Tags
-and Smart Folders, Xaga is both the publisher and the reader, so Xaga does both. This replaces what the
+For a Feed, the publisher escapes and Xaga sanitizes. For Topics, annotations, comments, Tags,
+Smart Folders and folders in Favorites, Xaga is both the publisher and the reader, so Xaga does
+both. This replaces what the
 requirements above say about them.
 
 It covers Topic titles and summaries, the highlighted text and the comment of an annotation,
-the comment of an article, Tag names, and Smart Folder names.
+the comment of an article, Tag names, Smart Folder names, and the names of folders in Favorites.
 
 | Step                     | Value                  |
 | ------------------------ | ---------------------- |
@@ -270,7 +271,7 @@ the comment of an article, Tag names, and Smart Folder names.
 - **Highlighted text** that is saved and read back is exactly the text that the user selected,
   so Xaga still finds the passage.
 - **Migration:** the upgrade escapes the values that are already saved: in articles, Trash, PDF
-  companions, Topics, `tags.yaml` and `smart-folders.json`. All of them are unescaped, so it escapes everything,
+  companions, Topics, `tags.yaml`, `smart-folders.json` and `favorites.yaml`. All of them are unescaped, so it escapes everything,
   including a reference such as `&lt;` that the user typed. It corrects their index rows and
   keeps the vectors.
 - An interrupted upgrade must not escape a value twice. The upgrade first writes every
@@ -288,7 +289,7 @@ the comment of an article, Tag names, and Smart Folder names.
 
 ### Documents
 
-Update `library_layout.md`, `library_version.md`, `library_upgrade.md`, `tags.md`,
+Update `library_layout.md`, `library_version.md`, `library_upgrade.md`, `tags.md`, `favorites.md`,
 `handling_persisted_content.md`, `handling_remote_content.md`,
 `handling_user_supplied_content.md` and `single_writer_library_lock.md` in the same change.
 `library_upgrade.md` says that the app and the CLI run the same conversion, which is no longer
