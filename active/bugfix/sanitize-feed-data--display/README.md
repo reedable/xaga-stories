@@ -46,7 +46,9 @@ This story lands first. [Capture](../sanitize-feed-data--capture/) follows it.
   value enters the app from Rust: in `src/platform/native/payloads.ts`, including the title of
   a Feed refresh failure, and in `readArticleAuthors` in `src/platform/TauriPlatform.ts`.
   Lists, search, sorting, menus and dialogs use the result and do not call the function. A
-  second call would remove `<canvas>` from text that is already sanitized.
+  second call would remove `<canvas>` from text that is already sanitized. For that reason
+  `ErrorConsoleSnapshotSchema` does not call it: the app sanitized that title before it sent
+  it to the Error Console.
 - Article summaries stay HTML. `markdownToHtml` already sanitizes them with DOMPurify, and that
   does not change.
 - The migration splits a value at the references that are already complete, such as `&lt;`, and
@@ -78,7 +80,8 @@ This story lands first. [Capture](../sanitize-feed-data--capture/) follows it.
   which text filters match. The upgrade fills the second form for the rows that exist, the way
   `record_comments` in `library/upgrade.rs` filled `has_comment`. For an Annotation or a Topic
   the second form is its title, unchanged. The CLI command `embeddings list` lists those too,
-  so it prints the second form.
+  so it prints the second form. The index of a library that is not upgraded yet lacks the
+  second form. There, text filters and `embeddings list` use the saved form, as they do today.
 - Article titles, Feed names and Feed descriptions that are already saved unescaped are
   escaped by a one-time data migration, delivered as a library upgrade. A saved
   `Using the <canvas> element` becomes `Using the &lt;canvas&gt; element`. A saved
