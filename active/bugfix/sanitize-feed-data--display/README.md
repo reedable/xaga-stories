@@ -161,9 +161,22 @@ build new test tooling for them.
 - `src/text/markdownPipeline.ts`, `src/text/buildEntryHtml.ts`
 - `crates/xaga-core/src/html_text.rs`, `crates/xaga-core/src/persistence/bookmarks.rs`
 
-## Remaining work: search article summaries as text
+## Remaining work: the 0.37 upgrade
 
-The requirements above are delivered in 0.36, except for this gap. Text filters match an
+The requirements above are delivered in 0.36, except for two gaps. Both are closed by one
+library upgrade, from 0.36 to 0.37:
+
+1. Text filters match article summaries as saved HTML.
+2. Feed data saved before capture sanitized it still holds what the publisher sent,
+   including scripts.
+
+The 0.36 upgrade does not change, because libraries that already ran it would not get the
+fix. Raise the version with `npm run version:minor`. The rest of the requirements above still
+apply.
+
+### Search article summaries as text
+
+Text filters match an
 article summary as saved HTML, so searching `<script`, `<p>` or `href` finds articles
 where the user never sees those words. This section replaces what the requirements above say
 about which rows the second form in the index covers. Everything else in them still applies.
@@ -177,19 +190,53 @@ about which rows the second form in the index covers. Everything else in them st
   the index (`contains_text`) and in History (`VisitFilter` in `library/reading_history.rs`).
 - The `summary_text` column holds this text for articles, as it already does for Feeds.
   `summary_text` in `embeddings/row.rs` makes it. Add no column and no new text handling.
-- Article files do not change. Their summaries stay HTML, and scripts that are already saved
-  stay in the files. The reader sanitizes them.
-- A library upgrade fills `summary_text` for the articles that the index already has, and
+- Summaries stay HTML in the article files.
+- The upgrade fills `summary_text` for the articles that the index already has, and
   keeps the vectors. It uses the summary that each row already holds, and the existing
   `update_saved_text`. If the index cannot be updated, the upgrade reports an error and stays
   pending. A library without an index has nothing to fill.
-- This requires a minor-version increment, from 0.36 to 0.37. Raise it with
-  `npm run version:minor`. The 0.36 upgrade does not change, because libraries that already
-  ran it would not get the text.
 - Until a library is upgraded, text filters match the saved summary, as they do today.
 - Topics, similarity and embeddings do not change.
 - Tests cover both examples in the index and in History, and prove that:
   - `<script`, `<p>` and `steal` do not find the first article, and `learn shapes` does.
   - The upgrade fills the text for an article from a 0.36 library and keeps its vector.
   - Running the upgrade twice gives the same result as running it once.
-- Update `library_layout.md`, `library_version.md` and `library_upgrade.md` in the same change.
+
+### Clean Feed data that is already saved
+
+In one library, 39 article files and 13 Feed files hold a `<script>` that was saved before
+capture sanitized Feed data. A refresh skips articles that are already saved, so it never
+cleans them. The `summary` column in the index copies the article file, so it holds them too.
+
+- The upgrade passes the saved HTML through DOMPurify, with the settings that capture uses:
+  - the summary of every article, including articles in Trash
+  - the author names, summary and content of every article in a Feed file
+- Titles, Feed names and Feed descriptions do not change. The 0.36 upgrade escaped them, so
+  they hold no tags.
+- Article text, comments, annotations, Topics and Tags do not change.
+- It uses the hidden window and the `sanitize` function argument that a refresh uses.
+  `src-tauri` passes that argument to `upgrade_library`. Do not write a sanitizer, a second
+  window, a trait, a service or a queue.
+- One Feed file can be several megabytes, and articles can number in the millions. The
+  upgrade sends the HTML in requests small enough to finish within the window's time limit.
+- The upgrade writes a file only when DOMPurify changes a value in it, and keeps everything
+  else in the file. It then writes the new summary and its text to the index row and keeps the
+  vector.
+- When DOMPurify fails or times out, the file stays as it was, and the upgrade reports an
+  error and stays pending.
+- The CLI has no window. `library upgrade` in the CLI refuses a library that needs this step
+  before it changes anything, and tells the user to upgrade in the app.
+- Tests prove that:
+  - A script, an `onclick` and an `<iframe>` are removed from a saved article summary, and
+    from the summary and content of an article in a Feed file. Formatting is kept.
+  - Identifiers and links do not change, and a refresh after the upgrade adds no article twice.
+  - A failed DOMPurify step leaves the file as it was and the upgrade pending.
+  - Running the upgrade twice gives the same files as running it once.
+  - The CLI refuses the upgrade and leaves the library unchanged.
+
+### Documents
+
+Update `library_layout.md`, `library_version.md`, `library_upgrade.md`,
+`handling_persisted_content.md` and `handling_remote_content.md` in the same change.
+`library_upgrade.md` says that the app and the CLI run the same conversion, which is no longer
+true for this upgrade.
