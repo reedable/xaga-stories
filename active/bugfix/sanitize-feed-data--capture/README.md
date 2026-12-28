@@ -30,7 +30,8 @@ before Xaga saves it.
   `src-tauri/src/article_processor.rs`. Articles and Feeds share its code. Do not copy it, and
   do not build a second kind of window. One Feed's refresh sends all its HTML in one request.
   The window's request, result, page script, commands and permissions change only as much as
-  carrying Feed HTML needs.
+  carrying Feed HTML needs. Cancelling a load and its diagnostics stay with articles. A Feed's
+  request has neither.
 - `xaga-core` does not know about the window. `src-tauri` passes the sanitizing step to the
   existing add and refresh functions as one function argument. Do not add a trait, a service
   or a queue for it.
@@ -88,9 +89,13 @@ These pass today and must keep passing:
 `savedFeedText.test.tsx`, from the Display story, proves that a script already in a saved
 file is still sanitized.
 
-They do not cover passing the HTML between Rust and DOMPurify in the running app, or adding a
-new Feed. Add a case for each to the existing `article_processor_webview.rs` and
-`feed_refresh_webview.rs` in `src-tauri/tests/`. The time limit is the one that the shared
+They do not cover passing the HTML between Rust and DOMPurify in the running app. Add a case
+for it to the existing `src-tauri/tests/article_processor_webview.rs`. The existing
+`src-tauri/tests/feed_refresh_webview.rs` refreshes a Feed, so it needs the window's commands
+and state registered to keep passing.
+
+Adding a new Feed needs no test of its own. It uses the same step as a refresh, and it fetches
+over HTTPS, which the test servers do not support. The time limit is the one that the shared
 window code already has. Do not build new test tooling for any of these.
 
 ## References
