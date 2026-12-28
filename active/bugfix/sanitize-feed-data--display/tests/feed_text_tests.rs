@@ -5,13 +5,16 @@ use std::collections::{HashMap, HashSet};
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 
+use crate::embeddings::pipeline::annotation_embedding_entry;
 use crate::embeddings::{EmbeddingEntry, EmbeddingsDb};
 use crate::library::{self, LibraryManifest, LibraryVersion};
 use crate::library_writer::{LibraryWriter, Tier};
 use crate::persistence::articles::read_article;
 use crate::persistence::bookmarks::{ExportedArticles, export_articles, import_bookmarks};
-use crate::persistence::feeds::{FeedStateIds, refresh_saved_feed};
-use crate::query::library_filter::{LibraryFilter, list_matching_entry_ids};
+use crate::persistence::feeds::{FeedStateIds, list_feeds, refresh_saved_feed};
+use crate::persistence::topics::read_topic;
+use crate::query::library_filter::{LibraryFilter, list_matching_entry_ids, match_library};
+use crate::types::EntityFilter;
 
 const SHOWN: &str = "Using the <canvas> element";
 const SAVED: &str = "Using the &lt;canvas&gt; element";
@@ -455,6 +458,100 @@ async fn the_upgrade_escapes_only_what_is_not_escaped_yet() {
     mark_as_not_upgraded(dir);
     upgrade(dir).await;
     assert_eq!(files(dir), once, "a second run must change nothing");
+}
+
+#[tokio::test]
+async fn the_upgrade_corrects_the_titles_already_in_the_index() {
+    let library = tempfile::tempdir().unwrap();
+    let dir = library.path();
+    mark_as_not_upgraded(dir);
+    let marked = "a marked <canvas> & more";
+    write_article(
+        dir,
+        "unescaped",
+        SHOWN,
+        &format!(
+            "annotations:\n- id: note\n  text: ['{marked}']\n  occurrence: [0]\n  color: blue\n  created_at: '2026-01-01T00:00:00Z'\n"
+        ),
+    );
+    // An interrupted upgrade wrote this file, but not its row in the index.
+    write_article(dir, "interrupted", SAVED, "");
+    let trash = library::entry_path(&library::trash_dir(dir), "trashed");
+    write(&trash, &article("trashed", SHOWN, ""));
+    write(
+        &library::feed_path(dir, "feed"),
+        "<feed xmlns=\"http://www.w3.org/2005/Atom\"><id>feed</id><title>News &lt;local&gt;</title><subtitle>Q&amp;A for &lt;curious&gt; readers</subtitle><updated>2026-01-01T00:00:00Z</updated></feed>",
+    );
+    let own = "Topic <canvas> & more";
+    write(
+        &library::topic_path(dir, "topic"),
+        &format!("---\nid: topic\ntitle: '{own}'\ncreated: '2026-01-01T00:00:00Z'\n---\n\n"),
+    );
+
+    let vector = || Some(vec![0.5; 384]);
+    let mut rows = Vec::new();
+    for id in ["unescaped", "interrupted", "trashed"] {
+        let mut article = read_article(dir, "unescaped").await.unwrap();
+        article.meta.id = id.into();
+        article.meta.is_trashed = id == "trashed";
+        rows.push(EmbeddingEntry::from_article(&article, vector(), Vec::new()));
+        if id == "unescaped" {
+            rows.push(annotation_embedding_entry(
+                &article.meta,
+                &article.annotations[0],
+                Vec::new(),
+                vector(),
+            ));
+        }
+    }
+    let feeds = list_feeds(dir, &FeedStateIds::default()).await.unwrap();
+    rows.push(EmbeddingEntry::from_feed(&feeds[0], vector()));
+    let topic = read_topic(dir, "topic").await.unwrap();
+    rows.push(EmbeddingEntry::from_topic(&topic, vector()));
+    let db = EmbeddingsDb::open(dir).await.unwrap();
+    db.create_batch(rows).await.unwrap();
+    drop(db);
+
+    upgrade(dir).await;
+
+    let db = EmbeddingsDb::open_readonly(dir).await.unwrap();
+    for (id, title) in [
+        ("unescaped", SAVED),
+        ("interrupted", SAVED),
+        ("trashed", SAVED),
+        ("feed", "News &lt;local&gt;"),
+        ("topic", own),
+        ("note", marked),
+    ] {
+        let row = db.find_entry_by_id(id).await.unwrap().unwrap();
+        assert_eq!(row.title, title, "{id}");
+        assert!(row.vector.is_some(), "{id} lost its vector");
+        if id == "feed" {
+            assert_eq!(row.summary, "Q&amp;A for &lt;curious&gt; readers");
+        }
+    }
+    let filter = LibraryFilter {
+        tag_ids: Vec::new(),
+        text: "<canvas>".into(),
+    };
+    let found = match_library(
+        dir,
+        &db,
+        &filter,
+        EntityFilter::All,
+        Vec::new(),
+        "2026-01-02T00:00:00Z",
+        None,
+    )
+    .await
+    .unwrap()
+    .ids;
+    for id in ["unescaped", "interrupted", "note"] {
+        assert!(
+            found.iter().any(|item| item == id),
+            "{id} is not found by its text"
+        );
+    }
 }
 
 #[tokio::test]
