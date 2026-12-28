@@ -42,6 +42,48 @@ before Xaga saves it.
 - Update the documents this story makes wrong in the same change:
   `handling_remote_content.md`, `handling_persisted_content.md` and `feed_refresh.md`.
 
+## Tests
+
+The tests in `tests/` were written with this story. They go into Xaga before the
+implementation starts, and stay there. Names, paths and setup may change to fit the current
+code. What a test proves may not change.
+
+| File                       | Goes to                                                                                              |
+| -------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `feed_capture_tests.rs`    | `crates/xaga-core/src/`, with `#[cfg(test)] mod feed_capture_tests;` in `lib.rs`, so that CI runs it |
+| `capturedFeedHtml.test.ts` | `src/text/`                                                                                          |
+
+The step that these tests check does not exist yet. Each file has one function that reaches
+it: `refresh` in `feed_capture_tests.rs` and `sanitize` in `capturedFeedHtml.test.ts`. The
+implementation connects those two functions to the new step and changes nothing else in the
+tests. Rust cannot run DOMPurify, so its tests put a stand-in in the place of DOMPurify. The
+stand-in is for these tests only.
+
+These fail until the story is implemented:
+
+- `feed_capture_tests.rs`
+  - The Feed name and description, and each article's title, author, summary and content, are
+    sanitized before they are saved, in the Feed file and in the article file. The
+    description is sanitized before Xaga turns it into text.
+  - The name in an RSS `<author>` is sanitized too.
+  - A refresh whose sanitizing fails returns an error and leaves every saved file as it was.
+- `capturedFeedHtml.test.ts`
+  - Titles, Feed names and author names keep their text and no tags.
+  - Summaries, article content and descriptions keep their formatting and lose their scripts.
+  - A title that the publisher did not escape loses its tag.
+
+These pass today and must keep passing:
+
+- Refreshing the same Feed twice adds no article twice, and identifiers and links are saved
+  as the Feed sent them.
+- Text that the publisher escaped is saved as supplied.
+
+`savedFeedText.test.tsx`, from the Display story, proves that a script already in a saved
+file is still sanitized.
+
+They do not cover passing the HTML between Rust and DOMPurify in the running app, a DOMPurify
+step that never finishes, or adding a new Feed. The implementation adds tests for these.
+
 ## References
 
 - [Handling untrusted remote content](https://github.com/reedable/xaga/blob/main/docs/architecture/security/handling_remote_content.md)
