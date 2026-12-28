@@ -160,3 +160,36 @@ build new test tooling for them.
 - [Upgrading a library](https://github.com/reedable/xaga/blob/main/docs/library_upgrade.md)
 - `src/text/markdownPipeline.ts`, `src/text/buildEntryHtml.ts`
 - `crates/xaga-core/src/html_text.rs`, `crates/xaga-core/src/persistence/bookmarks.rs`
+
+## Remaining work: search article summaries as text
+
+The requirements above are delivered in 0.36, except for this gap. Text filters match an
+article summary as saved HTML, so searching `<script`, `<p>` or `href` finds articles
+where the user never sees those words. This section replaces what the requirements above say
+about which rows the second form in the index covers. Everything else in them still applies.
+
+| Saved summary                                        | Text that filters match |
+| ---------------------------------------------------- | ----------------------- |
+| `<p>Learn <b>shapes</b></p><script>steal()</script>` | `Learn shapes`          |
+| `<p>Drawing with &lt;canvas&gt;</p>`                 | `Drawing with <canvas>` |
+
+- Text filters match an article summary as the text that `html_to_text` makes from it, both in
+  the index (`contains_text`) and in History (`VisitFilter` in `library/reading_history.rs`).
+- The `summary_text` column holds this text for articles, as it already does for Feeds.
+  `summary_text` in `embeddings/row.rs` makes it. Add no column and no new text handling.
+- Article files do not change. Their summaries stay HTML, and scripts that are already saved
+  stay in the files. The reader sanitizes them.
+- A library upgrade fills `summary_text` for the articles that the index already has, and
+  keeps the vectors. It uses the summary that each row already holds, and the existing
+  `update_saved_text`. If the index cannot be updated, the upgrade reports an error and stays
+  pending. A library without an index has nothing to fill.
+- This requires a minor-version increment, from 0.36 to 0.37. Raise it with
+  `npm run version:minor`. The 0.36 upgrade does not change, because libraries that already
+  ran it would not get the text.
+- Until a library is upgraded, text filters match the saved summary, as they do today.
+- Topics, similarity and embeddings do not change.
+- Tests cover both examples in the index and in History, and prove that:
+  - `<script`, `<p>` and `steal` do not find the first article, and `learn shapes` does.
+  - The upgrade fills the text for an article from a 0.36 library and keeps its vector.
+  - Running the upgrade twice gives the same result as running it once.
+- Update `library_layout.md`, `library_version.md` and `library_upgrade.md` in the same change.
