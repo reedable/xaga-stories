@@ -39,7 +39,13 @@ This story lands first. [Capture](../sanitize-feed-data--capture/) follows it.
     it once. `escapeText` stays as it is, for the reader page.
   - The CLI gets the text from `xaga-core`. It does not convert anything itself.
 - The app sanitizes titles, Feed names, Feed descriptions and author names in one shared
-  TypeScript function that calls DOMPurify. Every place that shows them uses it.
+  TypeScript function that calls DOMPurify. The function runs once for each value, where the
+  value enters the app from Rust: in `src/platform/native/payloads.ts`, including the title of
+  a Feed refresh failure, and in `readArticleAuthors` in `src/platform/TauriPlatform.ts`.
+  Lists, search, sorting, menus and dialogs use the result and do not call the function. A
+  second call would remove `<canvas>` from text that is already sanitized.
+- Article summaries stay HTML. `markdownToHtml` already sanitizes them with DOMPurify, and that
+  does not change.
 - The migration splits a value at the references that are already complete, such as `&lt;`, and
   passes each part between them to `escape_html`. That split is its only new text handling.
 - Text that is lost because the publisher did not escape it is acceptable. The purpose is to
@@ -51,6 +57,8 @@ This story lands first. [Capture](../sanitize-feed-data--capture/) follows it.
   and shown as `Using the <canvas> element`.
 - An address or identifier that Xaga saves as a title, for a PDF, a Feed without a name or an
   article without a title, is escaped when Xaga saves it.
+- The `aliases` in an article file are saved as they are today. They are not escaped or
+  migrated.
 - Xaga still reduces a Feed description to one line of text with `html_to_text`, and then
   escapes that text with `escape_html` before saving it.
   `<p>Q&amp;A for &lt;curious&gt; readers</p><p>Weekly</p>` is saved as
@@ -59,10 +67,13 @@ This story lands first. [Capture](../sanitize-feed-data--capture/) follows it.
 - Exports, text filters, search, sorting and the CLI use titles, Feed names and Feed
   descriptions as the user sees them, not in their escaped form. An article saved as
   `Using the &lt;canvas&gt; element` is exported, found and printed as
-  `Using the <canvas> element`, and importing the export gives the same title.
+  `Using the <canvas> element`, and importing the export gives the same title. In Rust, this
+  covers the bookmark and OPML exports, the text filter in History, the CLI, and the text and
+  checksum of each embedding.
 - The index keeps two forms of each article title, Feed name and Feed description: the saved
   one, which the app sanitizes and displays, and the text that `html_to_text` makes from it,
-  which text filters match.
+  which text filters match. The upgrade fills the second form for the rows that exist, the way
+  `record_comments` in `library/upgrade.rs` filled `has_comment`.
 - Article titles, Feed names and Feed descriptions that are already saved unescaped are
   escaped by a one-time data migration, delivered as a library upgrade. A saved
   `Using the <canvas> element` becomes `Using the &lt;canvas&gt; element`. A saved

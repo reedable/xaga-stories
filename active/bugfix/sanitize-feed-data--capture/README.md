@@ -40,7 +40,8 @@ before Xaga saves it.
   it, as the Display story describes.
 - Article identifiers and links do not change, so refresh keeps matching saved articles.
 - When DOMPurify fails or times out, that Feed's refresh fails and nothing from it is saved.
-  This is a new `FeedError`, reported like the other refresh failures.
+  Report it as the existing `FeedError::FeedParse`. Adding a new Feed that fails this way still
+  keeps the Feed's address, as every other failed first refresh does.
 - Capture adds no other escaping. Escaping is the publisher's responsibility, and text
   that is stripped because it was not escaped as HTML is acceptable. This includes titles
   that an Atom or JSON Feed sends as plain text. The purpose is to keep Xaga's readers safe.
