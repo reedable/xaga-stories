@@ -9,6 +9,8 @@ stays gray.
 
 - The icon of the selected Collection in the sidebar has the accent color (`--accent`).
 - The icons of Collections that are not selected stay gray.
+- The icon of a selected sidebar row is visibly bolder than in a row that is not selected, to match
+  the bold title. Every sidebar icon stays legible at that weight.
 
 ## Out of scope
 
