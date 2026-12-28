@@ -63,7 +63,8 @@ This story lands first. [Capture](../sanitize-feed-data--capture/) follows it.
 - An address or identifier that Xaga saves as a title, for a PDF, a Feed without a name or an
   article without a title, is escaped when Xaga saves it.
 - The `aliases` in an article file are saved as they are today. They are not escaped or
-  migrated.
+  migrated. The alias of a Feed article is still the title from the Feed file, so an article
+  without a title gets its escaped identifier there too.
 - Xaga still reduces a Feed description to one line of text with `html_to_text`, and then
   escapes that text with `escape_html` before saving it.
   `<p>Q&amp;A for &lt;curious&gt; readers</p><p>Weekly</p>` is saved as
@@ -77,10 +78,9 @@ This story lands first. [Capture](../sanitize-feed-data--capture/) follows it.
   checksum of each embedding.
 - The index keeps two forms of each article title, Feed name and Feed description: the saved
   one, which the app sanitizes and displays, and the text that `html_to_text` makes from it,
-  which text filters match. The upgrade fills the second form for the rows that exist, the way
-  `record_comments` in `library/upgrade.rs` filled `has_comment`. For an Annotation or a Topic
-  the second form is its title, unchanged. The CLI command `embeddings list` lists those too,
-  so it prints the second form. The index of a library that is not upgraded yet lacks the
+  which text filters match. For an Annotation or a Topic the second form is its title,
+  unchanged. The CLI command `embeddings list` lists those too, so it prints the second form
+  as it is, without converting it. The index of a library that is not upgraded yet lacks the
   second form. There, text filters and `embeddings list` use the saved form, as they do today.
 - Article titles, Feed names and Feed descriptions that are already saved unescaped are
   escaped by a one-time data migration, delivered as a library upgrade. A saved
@@ -88,9 +88,19 @@ This story lands first. [Capture](../sanitize-feed-data--capture/) follows it.
   `Drawing with &lt;canvas&gt;` is already escaped and does not change. When only part of a
   title is escaped, only the rest is escaped: `R&amp;D <beta>` becomes
   `R&amp;D &lt;beta&gt;`. Only a reference that ends in `;` counts as escaped, so `?a=1&copy=2`
-  becomes `?a=1&amp;copy=2`. This requires a minor-version increment,
+  becomes `?a=1&amp;copy=2`. Whether the name in it is a known one does not matter, so no list of
+  names is needed. This requires a minor-version increment,
   from 0.35 to 0.36. 0.35 already has its own upgrade. Raise it with
   `npm run version:minor`.
+- After the files, the upgrade writes both forms into every article and Feed row that the index
+  already has, and keeps the vectors. It takes them from the migrated files, including files
+  that did not change, because an interrupted upgrade can leave a corrected file with an old
+  row. Recovery does not find an old title in the index, so do not leave this to recovery and
+  do not change recovery. If the index cannot be updated, the upgrade reports an error and
+  stays pending, like its other steps. A library without an index has no rows to update.
+  Annotation and Topic rows get only the second form, which is their title.
+- The migration changes only these values. `patch_string_field` in `library/upgrade.rs` changes
+  one field of an article file and keeps the rest of it as it is.
 - The migration covers every file that holds them: articles, Feed files, PDF companions and
   Trash. Until a library is upgraded it opens read-only, and these values can be shown
   without their `<...>` part.
@@ -125,6 +135,8 @@ These fail until the story is implemented:
   - The text filter finds `<canvas>` and `AT&T`, and does not find `&lt;` or `&amp;`.
   - The upgrade escapes only what is not escaped yet, in articles, Trash, PDF companions and
     Feed files. A second run changes nothing.
+  - The upgrade corrects the titles, Feed names and Feed descriptions already in the index and
+    keeps the vectors. The text filter then finds `<canvas>` in titles and annotations.
 - `savedFeedText.test.tsx`
   - The sidebar, the list, Edit Feed and the reader show saved text as the user should see
     it. In the sidebar, the list and the reader, a script in it never becomes markup.
