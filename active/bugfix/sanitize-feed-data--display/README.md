@@ -69,7 +69,8 @@ This story lands first. [Capture](../sanitize-feed-data--capture/) follows it.
   `Drawing with &lt;canvas&gt;` is already escaped and does not change. When only part of a
   title is escaped, only the rest is escaped: `R&amp;D <beta>` becomes
   `R&amp;D &lt;beta&gt;`. Only a reference that ends in `;` counts as escaped, so `?a=1&copy=2`
-  becomes `?a=1&amp;copy=2`. This requires a minor-version increment.
+  becomes `?a=1&amp;copy=2`. This requires a minor-version increment,
+  from 0.35 to 0.36. 0.35 already has its own upgrade.
 - The migration covers every file that holds them: articles, Feed files, PDF companions and
   Trash. Until a library is upgraded it opens read-only, and these values can be shown
   without their `<...>` part.
@@ -81,8 +82,10 @@ This story lands first. [Capture](../sanitize-feed-data--capture/) follows it.
     reaches the screen as markup.
 - Update the documents this story makes wrong in the same change:
   `handling_persisted_content.md`, `handling_remote_content.md`,
-  `handling_user_supplied_content.md`, `feed_refresh.md`, `library_version.md` and
-  `library_upgrade.md`.
+  `handling_user_supplied_content.md`, `feed_refresh.md`, `library_layout.md`,
+  `library_version.md` and `library_upgrade.md`.
+- Existing tests that expect the unescaped form change to expect the escaped form, such as
+  `every_feed_format_saves_its_description_as_plain_text` in `atom.rs`.
 
 ## Tests
 
