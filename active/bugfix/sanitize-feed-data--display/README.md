@@ -169,7 +169,7 @@ library upgrade, from 0.36 to 0.37:
 1. Text filters match article summaries as saved HTML.
 2. Feed data saved before capture sanitized it still holds what the publisher sent,
    including scripts.
-3. Topic titles and summaries are saved as typed. They are neither escaped nor sanitized.
+3. What the user types in Xaga is saved as typed. It is neither escaped nor sanitized.
 
 The 0.36 upgrade does not change, because libraries that already ran it would not get the
 fix. Raise the version with `npm run version:minor`. The rest of the requirements above still
@@ -197,7 +197,8 @@ about which rows the second form in the index covers. Everything else in them st
   `update_saved_text`. If the index cannot be updated, the upgrade reports an error and stays
   pending. A library without an index has nothing to fill.
 - Until a library is upgraded, text filters match the saved summary, as they do today.
-- Similarity and embeddings of articles do not change.
+- Matching articles to Topics, similarity and embeddings use the same text of the summary, in
+  place of its HTML. Recovery then processes the articles whose text changed again, once.
 - Tests cover both examples in the index and in History, and prove that:
   - `<script`, `<p>` and `steal` do not find the first article, and `learn shapes` does.
   - The upgrade fills the text for an article from a 0.36 library and keeps its vector.
@@ -214,7 +215,7 @@ cleans them. The `summary` column in the index copies the article file, so it ho
   - the author names, summary and content of every article in a Feed file
 - Titles, Feed names and Feed descriptions do not change. The 0.36 upgrade escaped them, so
   they hold no tags.
-- Article text, comments, annotations and Tags do not change.
+- Article text does not change.
 - It uses the hidden window and the `sanitize` function argument that a refresh uses.
   `src-tauri` passes that argument to `upgrade_library`. Do not write a sanitizer, a second
   window, a trait, a service or a queue.
@@ -235,42 +236,57 @@ cleans them. The `summary` column in the index copies the article file, so it ho
   - Running the upgrade twice gives the same files as running it once.
   - The CLI refuses the upgrade and leaves the library unchanged.
 
-### Escape and sanitize Topics
+### Escape and sanitize what the user types
 
-For a Feed, the publisher escapes and Xaga sanitizes. For a Topic, Xaga is both the publisher
-and the reader, so Xaga does both. This replaces what the requirements above say about
-Topics.
+For a Feed, the publisher escapes and Xaga sanitizes. For Topics, annotations, comments and
+Tags, Xaga is both the publisher and the reader, so Xaga does both. This replaces what the
+requirements above say about them.
 
-| Step                     | Title                  |
+It covers Topic titles and summaries, the highlighted text and the comment of an annotation,
+the comment of an article, and Tag names.
+
+| Step                     | Value                  |
 | ------------------------ | ---------------------- |
 | The user types           | `Using <canvas>`       |
 | Capture escapes          | `Using &lt;canvas&gt;` |
 | Capture sanitizes, saves | `Using &lt;canvas&gt;` |
-| Display sanitizes, shows | Using `<canvas>`       |
+| Display sanitizes, shows | `Using <canvas>`       |
 
-- **Capture:** when the user creates or edits a Topic, the app escapes its title and summary
-  with `escapeText`, passes the result through DOMPurify, and sends that to Rust, which saves
-  it. Escaping comes first. Sanitizing text that is not escaped would remove words such as
-  `<canvas>`. A Topic can only be created or edited in the app, so this needs no hidden
-  window. Rust does not escape a Topic again.
-- **Display:** Topic titles and summaries go through `sanitizeText` once, where they enter the
-  app from Rust, in `src/platform/native/payloads.ts`.
-- Rust uses the text that `html_to_text` makes, for text filters, the CLI, the `title_text`
-  column, and the embedding of a Topic.
-- **Migration:** the upgrade escapes the titles and summaries of saved Topics, as the 0.36
-  upgrade does for article titles, and corrects their index rows. Scripts that a user typed
-  are kept as text.
-- Editing a Topic without a change leaves its file text as it was.
-- Tests prove that:
-  - `Using <canvas>` and `<script>steal()</script>`, typed as a title and as a summary, are
-    saved escaped, shown exactly as typed, and never become markup.
-  - Saving a Topic twice does not escape it twice.
-  - The upgrade escapes saved Topics, and running it twice gives the same files.
-  - The CLI prints a Topic as the user typed it.
+- **Capture:** the app escapes the value with `escapeText`, passes the result through
+  DOMPurify, and sends that to Rust, which saves it. Escaping comes first. Sanitizing text
+  that is not escaped would remove words such as `<canvas>`. The app makes these values
+  itself, so this needs no hidden window. Rust does not escape them again.
+- Tag names from an imported bookmarks file are escaped by Rust with `escape_html`, as the
+  titles in that file are.
+- **Display:** the values go through `sanitizeText` once, where they enter the app from Rust,
+  in `src/platform/native/payloads.ts`.
+- Rust uses the text that `html_to_text` makes, for text filters, the CLI, exports, the
+  `title_text` column and embeddings.
+- **Tags** are compared by that text. A Tag `R&D` typed in another editor is the same Tag as
+  the saved `R&amp;D`.
+- **Highlighted text** that is saved and read back is exactly the text that the user selected,
+  so Xaga still finds the passage.
+- **Migration:** the upgrade escapes the values that are already saved: in articles, Trash, PDF
+  companions, Topics and `tags.yaml`. All of them are unescaped, so it escapes everything,
+  including a reference such as `&lt;` that the user typed. It corrects their index rows and
+  keeps the vectors.
+- An interrupted upgrade must not escape a value twice. The upgrade first writes every
+  converted file to a staging folder in the library, and replaces the originals only when all
+  of them are there. A retry starts again if the staging folder is incomplete, and otherwise
+  only finishes replacing the files.
+- Tests prove, for each kind of value, that:
+  - `Using <canvas>`, `AT&T`, `&lt;video&gt;` and `<script>steal()</script>` are saved escaped,
+    shown exactly as typed, and never become markup.
+  - Saving a value again without a change leaves the file as it was.
+  - The upgrade escapes saved values once, also when it is interrupted while staging and while
+    replacing files.
+  - A highlighted passage that contains `&lt;` is still found after the upgrade.
+  - The CLI and exports give each value as the user typed it.
 
 ### Documents
 
-Update `library_layout.md`, `library_version.md`, `library_upgrade.md`,
-`handling_persisted_content.md` and `handling_remote_content.md` in the same change.
+Update `library_layout.md`, `library_version.md`, `library_upgrade.md`, `tags.md`,
+`handling_persisted_content.md`, `handling_remote_content.md`,
+`handling_user_supplied_content.md` and `single_writer_library_lock.md` in the same change.
 `library_upgrade.md` says that the app and the CLI run the same conversion, which is no longer
 true for this upgrade.
