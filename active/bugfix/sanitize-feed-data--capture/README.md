@@ -15,7 +15,7 @@ before Xaga saves it.
 
 ## Sequencing
 
-[Display](sanitize-feed-data--display.md) lands first. This story follows it.
+[Display](../sanitize-feed-data--display/) lands first. This story follows it.
 
 ## Requirements
 
@@ -35,6 +35,12 @@ before Xaga saves it.
 - Capture adds no other escaping. Escaping is the publisher's responsibility, and text
   that is stripped because it was not escaped as HTML is acceptable. This includes titles
   that an Atom or JSON Feed sends as plain text. The purpose is to keep Xaga's readers safe.
+- Tests cover every example in this story, and prove that:
+  - A refresh whose DOMPurify step fails leaves the saved Feed and its articles as they were.
+  - Refreshing the same Feed twice adds no article twice.
+  - Display still sanitizes a script that is already in a saved file.
+- Update the documents this story makes wrong in the same change:
+  `handling_remote_content.md`, `handling_persisted_content.md` and `feed_refresh.md`.
 
 ## References
 

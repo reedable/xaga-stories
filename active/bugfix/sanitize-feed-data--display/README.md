@@ -17,7 +17,7 @@ The table shows data saved after the library upgrade.
 
 ## Sequencing
 
-This story lands first. [Capture](sanitize-feed-data--capture.md) follows it.
+This story lands first. [Capture](../sanitize-feed-data--capture/) follows it.
 
 ## Requirements
 
@@ -31,9 +31,17 @@ This story lands first. [Capture](sanitize-feed-data--capture.md) follows it.
 - DOMPurify runs with its default settings, except that titles, Feed names, Feed descriptions
   and author names keep no tags. For these, DOMPurify returns a DOM fragment and the app
   shows the fragment's text content, so `&lt;canvas&gt;` is shown as `<canvas>`.
-- Use the functions Xaga already has. In Rust, `html_to_text` turns saved text into what the
-  user sees, and `escape_html` escapes. In TypeScript, `escapeText` escapes. Do not write new
-  ones. The migration runs `escape_html` only on the parts that are not escaped yet.
+- Use the functions Xaga already has. Do not write new ones and do not copy them.
+  - `html_to_text` turns saved text into what the user sees, in Rust.
+  - `escape_html` does all escaping on save and in the migration. It is private to
+    `bookmarks.rs` today. Move it to where every caller in `xaga-core` can use it.
+  - TypeScript does not escape anything before a save. It sends plain text, and Rust escapes
+    it once. `escapeText` stays as it is, for the reader page.
+  - The CLI gets the text from `xaga-core`. It does not convert anything itself.
+- The app sanitizes titles, Feed names, Feed descriptions and author names in one shared
+  TypeScript function that calls DOMPurify. Every place that shows them uses it.
+- The migration splits a value at the references that are already complete, such as `&lt;`, and
+  passes each part between them to `escape_html`. That split is its only new text handling.
 - Text that is lost because the publisher did not escape it is acceptable. The purpose is to
   keep Xaga's readers safe.
 - A Feed name that the user types in Xaga is escaped when Xaga saves it. `News <local>` is
@@ -65,6 +73,54 @@ This story lands first. [Capture](sanitize-feed-data--capture.md) follows it.
 - The migration covers every file that holds them: articles, Feed files, PDF companions and
   Trash. Until a library is upgraded it opens read-only, and these values can be shown
   without their `<...>` part.
+- Tests cover every example in this story, and prove that:
+  - An annotation, a Topic and a Tag containing `<canvas>` are saved and shown unchanged.
+  - Saving Edit Feed without a change leaves the saved Feed name as it was.
+  - Running the migration twice gives the same files as running it once.
+  - A script in a saved title, Feed name, Feed description, author name or summary never
+    reaches the screen as markup.
+- Update the documents this story makes wrong in the same change:
+  `handling_persisted_content.md`, `handling_remote_content.md`,
+  `handling_user_supplied_content.md`, `feed_refresh.md`, `library_version.md` and
+  `library_upgrade.md`.
+
+## Tests
+
+The tests in `tests/` were written with this story. They go into Xaga before the
+implementation starts, and stay there. Names, paths and setup may change to fit the current
+code. What a test proves may not change.
+
+| File                     | Goes to                                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------------------------- |
+| `feed_text_tests.rs`     | `crates/xaga-core/src/`, with `#[cfg(test)] mod feed_text_tests;` in `lib.rs`, so that CI runs it |
+| `savedFeedText.test.tsx` | `src/`                                                                                            |
+
+These fail until the story is implemented:
+
+- `feed_text_tests.rs`
+  - A typed Feed name, a website title, an imported bookmark title, and an address or
+    identifier used as a title are saved escaped. Saving a typed Feed name or a website
+    title again does not escape it twice.
+  - A Feed description is saved as one escaped line.
+  - An exported title is escaped once, and importing the export gives the same title.
+  - The text filter finds `<canvas>` and `AT&T`, and does not find `&lt;` or `&amp;`.
+  - The upgrade escapes only what is not escaped yet, in articles, Trash, PDF companions and
+    Feed files. A second run changes nothing.
+- `savedFeedText.test.tsx`
+  - The sidebar, the list, Edit Feed and the reader show saved text as the user should see
+    it. In the sidebar, the list and the reader, a script in it never becomes markup.
+  - Saving Edit Feed without a change does not save the name.
+
+These pass today and must keep passing:
+
+- A title that the publisher escaped is saved as supplied.
+- The upgrade does not change annotations, comments, Topics or Tags.
+- An annotation, a Topic and a Tag are saved as typed, and the list shows an annotation
+  exactly as the user marked it.
+- Edit Feed sends a changed name as the user typed it.
+
+They do not cover CLI output, Feed names in an OPML export, sorting, searching for a Feed by
+name, or a script in Edit Feed. The implementation adds tests for these.
 
 ## References
 
