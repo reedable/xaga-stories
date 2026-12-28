@@ -31,7 +31,8 @@ This story lands first. [Capture](../sanitize-feed-data--capture/) follows it.
 - DOMPurify runs with its default settings, except that titles, Feed names, Feed descriptions
   and author names keep no tags. For these, DOMPurify returns a DOM fragment and the app
   shows the fragment's text content, so `&lt;canvas&gt;` is shown as `<canvas>`.
-- Use the functions Xaga already has. Do not write new ones and do not copy them.
+- Use the functions Xaga already has. Do not copy them, and write no new ones except those that
+  this story names.
   - `html_to_text` turns saved text into what the user sees, in Rust.
   - `escape_html` does all escaping on save and in the migration. It is private to
     `bookmarks.rs` today. Move it to where every caller in `xaga-core` can use it.
