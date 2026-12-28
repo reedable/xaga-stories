@@ -238,12 +238,12 @@ cleans them. The `summary` column in the index copies the article file, so it ho
 
 ### Escape and sanitize what the user types
 
-For a Feed, the publisher escapes and Xaga sanitizes. For Topics, annotations, comments and
-Tags, Xaga is both the publisher and the reader, so Xaga does both. This replaces what the
+For a Feed, the publisher escapes and Xaga sanitizes. For Topics, annotations, comments, Tags
+and Smart Folders, Xaga is both the publisher and the reader, so Xaga does both. This replaces what the
 requirements above say about them.
 
 It covers Topic titles and summaries, the highlighted text and the comment of an annotation,
-the comment of an article, and Tag names.
+the comment of an article, Tag names, and Smart Folder names.
 
 | Step                     | Value                  |
 | ------------------------ | ---------------------- |
@@ -258,6 +258,9 @@ the comment of an article, and Tag names.
   itself, so this needs no hidden window. Rust does not escape them again.
 - Tag names from an imported bookmarks file are escaped by Rust with `escape_html`, as the
   titles in that file are.
+- The description of an imported bookmark is plain text, so Rust escapes it with `escape_html`
+  when it saves it as the summary, as it does the title. The bookmarks export writes the
+  summary as text, in place of its HTML, so importing the export gives the same words.
 - **Display:** the values go through `sanitizeText` once, where they enter the app from Rust,
   in `src/platform/native/payloads.ts`.
 - Rust uses the text that `html_to_text` makes, for text filters, the CLI, exports, the
@@ -267,7 +270,7 @@ the comment of an article, and Tag names.
 - **Highlighted text** that is saved and read back is exactly the text that the user selected,
   so Xaga still finds the passage.
 - **Migration:** the upgrade escapes the values that are already saved: in articles, Trash, PDF
-  companions, Topics and `tags.yaml`. All of them are unescaped, so it escapes everything,
+  companions, Topics, `tags.yaml` and `smart-folders.json`. All of them are unescaped, so it escapes everything,
   including a reference such as `&lt;` that the user typed. It corrects their index rows and
   keeps the vectors.
 - An interrupted upgrade must not escape a value twice. The upgrade first writes every
