@@ -86,10 +86,6 @@ This story lands first. [Capture](../sanitize-feed-data--capture/) follows it.
 
 ## Tests
 
-The tests in `tests/` were written with this story. They go into Xaga before the
-implementation starts, and stay there. Names, paths and setup may change to fit the current
-code. What a test proves may not change.
-
 | File                     | Goes to                                                                                           |
 | ------------------------ | ------------------------------------------------------------------------------------------------- |
 | `feed_text_tests.rs`     | `crates/xaga-core/src/`, with `#[cfg(test)] mod feed_text_tests;` in `lib.rs`, so that CI runs it |
@@ -120,7 +116,8 @@ These pass today and must keep passing:
 - Edit Feed sends a changed name as the user typed it.
 
 They do not cover CLI output, Feed names in an OPML export, sorting, searching for a Feed by
-name, or a script in Edit Feed. The implementation adds tests for these.
+name, or a script in Edit Feed. Cover these with small tests beside the existing ones. Do not
+build new test tooling for them.
 
 ## References
 

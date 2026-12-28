@@ -26,6 +26,12 @@ before Xaga saves it.
 - HTML is sanitized with DOMPurify. Do not write a sanitizer, in Rust or in TypeScript. Rust
   saves the Feed, so its HTML goes through DOMPurify before Rust saves it, following the
   pattern that website articles use in `src/text/entryWorker.ts`.
+- The HTML reaches DOMPurify through the hidden window that website articles already use, in
+  `src-tauri/src/article_processor.rs`. Articles and Feeds share its code. Do not copy it, and
+  do not build a second kind of window. One Feed's refresh sends all its HTML in one request.
+- `xaga-core` does not know about the window. `src-tauri` passes the sanitizing step to the
+  existing add and refresh functions as one function argument. Do not add a trait, a service
+  or a queue for it.
 - DOMPurify runs with its default settings, except that titles, Feed names and author names
   keep no tags.
 - A Feed description goes through DOMPurify first. Then Xaga turns it into text and escapes
@@ -43,10 +49,6 @@ before Xaga saves it.
   `handling_remote_content.md`, `handling_persisted_content.md` and `feed_refresh.md`.
 
 ## Tests
-
-The tests in `tests/` were written with this story. They go into Xaga before the
-implementation starts, and stay there. Names, paths and setup may change to fit the current
-code. What a test proves may not change.
 
 | File                       | Goes to                                                                                              |
 | -------------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -81,8 +83,9 @@ These pass today and must keep passing:
 `savedFeedText.test.tsx`, from the Display story, proves that a script already in a saved
 file is still sanitized.
 
-They do not cover passing the HTML between Rust and DOMPurify in the running app, a DOMPurify
-step that never finishes, or adding a new Feed. The implementation adds tests for these.
+They do not cover passing the HTML between Rust and DOMPurify in the running app, or adding a
+new Feed. Check these by running the app. The time limit is the one that the shared window
+code already has. Do not build new test tooling for any of these.
 
 ## References
 
