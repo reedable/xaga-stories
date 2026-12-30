@@ -50,6 +50,9 @@ Points to judge:
 - Only one shows at a time. An index rebuild takes precedence, as it does now, then the search model,
   then **Updating…**.
 - A read-only library still does not show **Updating…**.
+- The Sidebar no longer says **Counts appear when the library index is ready.** Nothing takes its
+  place, at the bottom of the Sidebar or beside the collections. The notes for an index that is not
+  built, failed, or is incomplete stay.
 - The status fits the Sidebar at every width that the Sidebar allows. Text wraps rather than being
   cut off.
 - It does not cover the lists. They stay usable at the minimum window height, and take the space
@@ -73,6 +76,7 @@ Update these documents:
 - `docs/architecture/interface/app_layout.md`: the status area and the space it takes from the lists.
 - `docs/architecture/interface/list_view.md`: “Restoring a view at startup” says where **Updating…**
   shows and when other progress takes its place.
+- `docs/architecture/runtime/index_access.md`: when the Sidebar shows its note.
 - `docs/user_guide.md`: where to find the progress of the model download and an index rebuild, and
   where **Updating…** shows.
 - `docs/development/browser_tests.md`: what the new browser tests cover.
