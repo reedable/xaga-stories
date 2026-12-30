@@ -29,6 +29,25 @@ counts. In `useEntityListData.ts`, `onFeedsRefreshed` reads the open list again 
 are open, and `onEmbeddingsChanged` reads an open Site again. The new result replaces the
 list.
 
+## Development style
+
+**Rapid iteration** is recommended. Tests can show that rows stay in place, but only the
+user can judge whether the Sidebar feels stable without feeling out of date.
+
+Points to judge, in the browser capture (`npm run ui:capture`) or the app:
+
+- **Should a hidden Collection that gains matching items in the background stay hidden until
+  the filter changes?** The user raised this and may change the requirement. Build first: it
+  stays hidden, because a new row pushes the others down. To see it, open "Making room for a
+  workshop", choose **Unread**, expand Topics, and mark the article as unread from
+  **Share**. The Topic "Making things" now has an unread article and is not shown.
+- **Is a row whose count reached 0 clear without a number?** Build first: it shows no number,
+  as rows at 0 do today. To see it, choose **Unread**, expand Topics, and read "A garden for
+  every season".
+- **Does the held order feel right when it no longer matches the counts?** Build first: the
+  order stays until the filter changes. To see it, use the app with a real library under
+  **Unread**, and read from several Feeds.
+
 ## Requirements
 
 ### Sidebar
@@ -116,14 +135,6 @@ under a count filter.
 - A way for the user to update the Sidebar's order without changing the filter. The user
   will decide this separately.
 - The order and counts that each filter uses.
-
-## Remaining work
-
-- Discuss with the user during iterative development: should a hidden Collection that gains
-  matching items in the background, such as unread articles from a Feed refresh, stay hidden
-  until the filter changes? Start with that behavior, as required above, because a new row
-  pushes the others down. Show it to the user early. They may change this requirement, so
-  do not treat it as final or close the story before they decide.
 
 ## References
 
