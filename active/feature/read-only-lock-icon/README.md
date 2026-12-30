@@ -22,18 +22,11 @@ also its minimum.
 **Rapid iteration**, as the user chose. Tests can show where the lock is, but only the user can judge
 whether it is noticed and understood without the word.
 
-Points to judge:
-
-- **Is the lock noticeable enough, and not alarming?** Build first: `LockIcon` in a small
-  `IconButton` with the `destructive` variant, which keeps the red tint of the badge. To see it, run
-  `npm run ui:capture`, open `/?scenario=read-only`, and choose **Continue Read-Only**.
-- **Does it sit well beside the window buttons?** Build first: the lock centered in the space between
-  the window buttons and the add button. To see it, open a read-only library in the desktop app, in a
-  window and in full screen with the pointer over the window buttons.
-
 ## Requirements
 
 - A read-only library shows the lock in place of the badge. It has no visible text.
+- The lock is the outline `LockIcon` on the round red tint of the `destructive` variant, in a small
+  button centered in the space between the window buttons and the add button.
 - It is never under the window buttons, in a window or in full screen, at every Sidebar width and
   root font size that Xaga supports. It does not overlap the add button.
 - It is centered on the same line as the other buttons in the row, and above the window's drag
