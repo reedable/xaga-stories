@@ -83,26 +83,17 @@ These pass today and must keep passing:
 
 The script does not cover the following. Add tests for them with the implementation:
 
-- What shows while the Sidebar is hidden, once that is decided.
 - An index rebuild that takes precedence over the search model's progress.
 - The Sidebar at its minimum width with enlarged text, and the window at its minimum height.
 - Counts and bytes that are not announced.
 
 ## Out of scope
 
+- Progress while the Sidebar is hidden. None of the progress above shows then.
 - The **Read-only** badge, and **Updating…** and **Update**, which share its place in the Sidebar.
 - The progress of an index rebuild in Settings, and of a library upgrade in its dialog.
 - The progress bar in the address bar.
 - The progress that views show in their own content, such as **Preparing the library index…**.
-
-## Remaining work
-
-This decision belongs to the user and blocks readiness: what shows while the Sidebar is hidden?
-
-- **Nothing.** The progress shows again with the Sidebar. This is the quietest choice, but a user who
-  keeps the Sidebar hidden cannot see why Search is disabled, or that a download is under way.
-- **The same status at the bottom of the List View.** The progress is always visible, but there is a
-  second place to build and test, and it takes space from the list.
 
 ## References
 
