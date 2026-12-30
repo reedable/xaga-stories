@@ -48,6 +48,10 @@ Points to judge, in the browser capture (`npm run ui:capture`) or the app:
 - **Does the held order feel right when it no longer matches the counts?** Build first: the
   order stays until the filter changes. To see it, use the app with a real library under
   **Unread**, and read from several Feeds.
+- **Should the other ways of marking articles as read also remove them under Unread?** These
+  are **Mark Above as Read** on a date heading, **Mark All Read** below the list, **Mark All
+  as Read** in the Sidebar, and **Mark as Read** in **Share**. Build first: they keep the
+  articles in the open list.
 
 ## Requirements
 
@@ -85,6 +89,11 @@ Points to judge, in the browser capture (`npm run ui:capture`) or the app:
 - A background change does not remove an article or annotation from the open list because it
   no longer matches the filter. This covers an index notification, a Feed refresh from the
   Sidebar or at startup, and a bookmark import. The rows show their new state in place.
+- Under **Unread**, **Mark as Read** and **Mark This and Above as Read** in an article's
+  menu remove the articles that they mark from the open list. An article that could not be
+  saved stays, and so does one that was already read. The next article stays in view and
+  takes the focus. **All** and **Saved** still list a read article, so it stays there. The
+  Sidebar does not sort or hide.
 - Items that start to belong to the list can still join it, as today.
 - Opening another Collection, changing the filter, and the List View's own refresh button
   still establish a new list. Deleting an annotation and emptying Trash still remove rows.
@@ -100,6 +109,8 @@ Points to judge, in the browser capture (`npm run ui:capture`) or the app:
 - `Tags count, order and hide by the current filter` in `e2e/sidebar-filter.spec.ts` expects
   the open Tag to leave the Sidebar when it is read. Change it to expect the Tag to stay
   until the filter changes.
+- `e2e/article-context-menu.spec.ts` expects marked articles to stay under **Unread**. Change
+  it to expect them to leave.
 
 ## Tests
 
