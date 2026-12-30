@@ -25,15 +25,8 @@ Checked on `origin/main` at `b3cadb23`.
 The user chose **rapid iteration**, as recommended. Tests can show what the folder lists and counts, but only a
 person can judge how a row with two click areas feels.
 
-Points to judge. To see them, run `npm run ui:capture` and open
-`/?fixture=favorite-groups` at the address that it prints.
-
-- **Is the chevron easy to hit without opening the folder by mistake?** Build first: the chevron's
-  area has the full height of the row and reaches from the row's left edge to the name. The rest
-  of the row opens the folder.
-- **Is it clear which part of the row acts, and which folder is open?** Build first: hovering
-  highlights only the part under the pointer. The open folder is highlighted across the whole row,
-  as other open Collections are. The highlight stays readable while the heading is pinned.
+The user tried the row in the running app, asked for changes, and accepted it on 2026-12-30. The
+answers are in *Folder row*. No points to judge remain.
 
 ## Requirements
 
@@ -41,6 +34,12 @@ Points to judge. To see them, run `npm run ui:capture` and open
 
 - Clicking the chevron area collapses or expands the folder and does not change the open list.
 - Clicking the name or the count opens the folder and does not collapse or expand it.
+- The chevron's area has the full height of the row and reaches from the row's left edge to the
+  name. It is at least 24 × 24 px.
+- Pointing at the name or the count highlights the whole row. Pointing at the chevron shows only a
+  small rounded tile around it, an even 4 px inside the row's left, top and bottom edges.
+- The open folder has one highlight across the whole row, as other open Collections do, and its
+  chevron has the accent color. The highlight stays readable while the heading is pinned.
 - The two are separate keyboard stops, the chevron first. The chevron reports whether the folder is
   expanded, and its accessible name includes the folder's name. The name reports whether the folder is open.
 - While **Filter library** is set, folders stay expanded and the chevron is disabled, as now. The
