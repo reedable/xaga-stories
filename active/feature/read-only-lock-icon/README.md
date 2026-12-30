@@ -19,7 +19,7 @@ also its minimum.
 
 ## Development style
 
-**Rapid iteration** is recommended. Tests can show where the lock is, but only the user can judge
+**Rapid iteration**, as the user chose. Tests can show where the lock is, but only the user can judge
 whether it is noticed and understood without the word.
 
 Points to judge:
@@ -62,7 +62,8 @@ These fail until the story is implemented:
 
 - The lock is between the window buttons and the add button, and level with the add button, at root
   font sizes of 16 and 24 pixels.
-- It is an icon without text, and its accessible name and tooltip say “read-only”.
+- It is an icon without text, with an accessible name and a tooltip. The copy of the test in Xaga does
+  not check their wording, which the testing conventions do not allow.
 
 This passes today and must keep passing:
 
