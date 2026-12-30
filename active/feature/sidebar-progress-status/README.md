@@ -28,18 +28,7 @@ Checked on `develop` at `b3cadb23`.
 
 ## Development style
 
-**Rapid iteration** is recommended. Tests can show where the status is, but only the user can judge
-whether it is as quiet as Mail's.
-
-Points to judge:
-
-- **Does the status look right at the bottom of the Sidebar?** Build first: a line of small
-  secondary text with a thin progress bar below it, on the Sidebar's own background, without an icon
-  or a raised panel. To see it, run `npm run ui:capture` and open `/?scenario=startup-view-scrolled`
-  for **Preparing Text Search…**, or `/?scenario=model-download-progress` for each download stage.
-- **Is it distracting when it appears and goes away?** Build first: it appears and disappears
-  without animation, and the lists above it give up and take back the space. To see it end, run
-  `window.dispatchEvent(new Event("capture:finish-startup"))` in the console of the first scenario.
+**Rapid iteration**, as the user chose. No points to judge remain.
 
 ## Requirements
 
@@ -55,8 +44,10 @@ Points to judge:
   built, failed, or is incomplete stay.
 - The status fits the Sidebar at every width that the Sidebar allows. Text wraps rather than being
   cut off.
-- It does not cover the lists. They stay usable at the minimum window height, and take the space
-  back when the work ends.
+- It is one line of small secondary text with a thin progress bar below it, on the Sidebar's own
+  background, without an icon or a raised panel. It appears and disappears without animation.
+- The lists above it give up the space and take it back when the work ends. It stays at the bottom
+  edge in a window too short for the Sidebar's rows, and covers them there.
 - It has the role `status`. A changing count or number of bytes is not announced.
 - A measured value shows as a determinate bar, and other work as an indeterminate one. Reduced
   motion keeps its current behavior.
