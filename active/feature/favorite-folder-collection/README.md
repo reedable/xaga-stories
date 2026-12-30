@@ -22,7 +22,7 @@ Checked on `origin/main` at `b3cadb23`.
 
 ## Development style
 
-**Rapid iteration** is recommended. Tests can show what the folder lists and counts, but only a
+The user chose **rapid iteration**, as recommended. Tests can show what the folder lists and counts, but only a
 person can judge how a row with two click areas feels.
 
 Points to judge. To see them, run `npm run ui:capture` and open
