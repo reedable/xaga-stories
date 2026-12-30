@@ -33,6 +33,7 @@ list.
 
 **Rapid iteration** is recommended. Tests can show that rows stay in place, but only the
 user can judge whether the Sidebar feels stable without feeling out of date.
+The user chose rapid iteration.
 
 Points to judge, in the browser capture (`npm run ui:capture`) or the app:
 
