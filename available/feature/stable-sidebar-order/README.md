@@ -117,6 +117,14 @@ under a count filter.
   will decide this separately.
 - The order and counts that each filter uses.
 
+## Remaining work
+
+- Discuss with the user during iterative development: should a hidden Collection that gains
+  matching items in the background, such as unread articles from a Feed refresh, stay hidden
+  until the filter changes? Start with that behavior, as required above, because a new row
+  pushes the others down. Show it to the user early. They may change this requirement, so
+  do not treat it as final or close the story before they decide.
+
 ## References
 
 - [Collection filter](https://github.com/reedable/xaga/blob/main/docs/architecture/library/favorites.md#collection-filter)
