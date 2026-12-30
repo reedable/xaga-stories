@@ -41,6 +41,16 @@ for (const height of [900, 480]) {
   });
 }
 
+test("the toolbar row shows no progress while the saved list is checked", async ({
+  page,
+}) => {
+  await page.goto("/?scenario=startup-view-scrolled");
+  await expect(page.getByTestId("model-setup-status")).toBeVisible();
+  await expect(
+    page.locator("[data-library-toolbar]").getByRole("status")
+  ).toHaveCount(0);
+});
+
 test("each stage of the model download shows at the bottom of the Sidebar", async ({
   page,
 }) => {
