@@ -35,23 +35,7 @@ list.
 user can judge whether the Sidebar feels stable without feeling out of date.
 The user chose rapid iteration.
 
-Points to judge, in the browser capture (`npm run ui:capture`) or the app:
-
-- **Should a hidden Collection that gains matching items in the background stay hidden until
-  the filter changes?** The user raised this and may change the requirement. Build first: it
-  stays hidden, because a new row pushes the others down. To see it, open "Making room for a
-  workshop", choose **Unread**, expand Topics, and mark the article as unread from
-  **Share**. The Topic "Making things" now has an unread article and is not shown.
-- **Is a row whose count reached 0 clear without a number?** Build first: it shows no number,
-  as rows at 0 do today. To see it, choose **Unread**, expand Topics, and read "A garden for
-  every season".
-- **Does the held order feel right when it no longer matches the counts?** Build first: the
-  order stays until the filter changes. To see it, use the app with a real library under
-  **Unread**, and read from several Feeds.
-- **Should the other ways of marking articles as read also remove them under Unread?** These
-  are **Mark Above as Read** on a date heading, **Mark All Read** below the list, **Mark All
-  as Read** in the Sidebar, and **Mark as Read** in **Share**. Build first: they keep the
-  articles in the open list.
+The user tried it on `develop` and accepted the behavior below.
 
 ## Requirements
 
@@ -65,6 +49,8 @@ Points to judge, in the browser capture (`npm run ui:capture`) or the app:
 - Only a change of the filter sorts and hides again: another choice of **All**, **Unread**
   or **Saved**, or a change to the words or Tags in **Filter library**. The new order uses
   the counts for the new filter, once they have been read.
+- A hidden Collection that gains matching items in the background stays hidden until the
+  filter changes.
 - Opening another Collection does not sort or hide. Otherwise the Collection that the user
   just clicked could move out of view.
 - Opening an article, expanding or collapsing a section, switching to the compact layout,
@@ -92,11 +78,24 @@ Points to judge, in the browser capture (`npm run ui:capture`) or the app:
 - Under **Unread**, **Mark as Read** and **Mark This and Above as Read** in an article's
   menu remove the articles that they mark from the open list. An article that could not be
   saved stays, and so does one that was already read. The next article stays in view and
-  takes the focus. **All** and **Saved** still list a read article, so it stays there. The
+  takes the focus. Each marked article first shows that it is read for 0.8 seconds, then
+  fades and closes. One that is marked as unread again before then stays. **All** and **Saved** still list a read article, so it stays there. The
   Sidebar does not sort or hide.
+- **Mark Above as Read** on a date heading, **Mark All Read** below the list, **Mark All as
+  Read** in the Sidebar, and **Mark as Read** in **Share** keep the articles in the list.
 - Items that start to belong to the list can still join it, as today.
 - Opening another Collection, changing the filter, and the List View's own refresh button
   still establish a new list. Deleting an annotation and emptying Trash still remove rows.
+
+### Context menus
+
+The user added these while trying the story.
+
+- While a context menu is open, an accent outline marks the Sidebar row or List View article
+  that it acts on, as Finder and Mail do.
+- The menu of **Trash** in the Sidebar offers **Empty Trash…**, with the same confirmation as
+  the button below the list. A read-only library disables it.
+- The confirmation says "1 article and its annotations" for one article.
 
 ### Documents and existing tests
 
