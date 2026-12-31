@@ -37,13 +37,8 @@ Sidebar, whose name and count shift within the row.
 **Rapid iteration**, chosen by the user, starting with `GRAD` 600. The tests show that nothing moves, but only a person can judge whether the
 title looks right.
 
-The user accepted `GRAD` 600 for the ListView title and then added the Sidebar to the story.
-
-Points to judge:
-
-- **Do the selected Sidebar row's name and count look right?** Build `GRAD` 600 first. In the
-  running app, select Collections and open a Favorites folder, with and without words in the
-  library filter, in light and dark appearance.
+The user accepted `GRAD` 600 for the ListView title, added the Sidebar to the story, and accepted
+`GRAD` 600 there too. No points to judge remain.
 
 ## Requirements
 
@@ -53,6 +48,7 @@ Points to judge:
 - Rows that are not selected look as they do today, with no space held for a heavier title.
 - The same holds in the list restored at startup.
 - The selected title uses `GRAD` 600.
+- The selected Sidebar name and count use `GRAD` 600.
 - Selecting a Collection or opening a Favorites folder in the Sidebar moves neither its name nor
   its count, with and without the library filter. Both are visibly heavier while selected, and
   the row's icons look as they do today.
@@ -76,8 +72,7 @@ Protection, which passes today:
   system font, so they are skipped in CI, which runs browser tests on Linux. Run them on a Mac.
 
 Not covered by the scripts: annotation rows, the restored list, and rendering in the app's WebKit
-view. Check them in the running app. Also check that the selected title is heavier on macOS 14, or
-report that no such system was available.
+view. Check them in the running app. The user does not require a check on macOS 14.
 
 The Sidebar's tests were written after the claim, in the project's `e2e/sidebar-stability.spec.ts`:
 
