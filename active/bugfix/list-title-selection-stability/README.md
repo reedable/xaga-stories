@@ -1,10 +1,11 @@
-# Keep a ListView title in place when its article is selected
+# Keep a row's text in place when it is selected
 
 ## Summary
 
 The title of the selected article in the ListView is semibold. Semibold letters are wider, so the
 title can wrap differently and take another line, which moves every row below it. Make the
-selected title heavier without changing its width.
+selected title heavier without changing its width, and do the same for the selected row in the
+Sidebar, whose name and count shift within the row.
 
 ### Evidence and examples
 
@@ -36,11 +37,13 @@ selected title heavier without changing its width.
 **Rapid iteration**, chosen by the user, starting with `GRAD` 600. The tests show that nothing moves, but only a person can judge whether the
 title looks right.
 
+The user accepted `GRAD` 600 for the ListView title and then added the Sidebar to the story.
+
 Points to judge:
 
-- **Is the selected title heavy enough, and does it still read well?** Build `GRAD` 600 first. In
-  the running app, select articles with one-, two-, and three-line titles in light and dark
-  appearance, and compare the title with the semibold name of the selected Sidebar row.
+- **Do the selected Sidebar row's name and count look right?** Build `GRAD` 600 first. In the
+  running app, select Collections and open a Favorites folder, with and without words in the
+  library filter, in light and dark appearance.
 
 ## Requirements
 
@@ -49,6 +52,10 @@ Points to judge:
 - The selected title is visibly heavier than the others, in light and dark appearance.
 - Rows that are not selected look as they do today, with no space held for a heavier title.
 - The same holds in the list restored at startup.
+- The selected title uses `GRAD` 600.
+- Selecting a Collection or opening a Favorites folder in the Sidebar moves neither its name nor
+  its count, with and without the library filter. Both are visibly heavier while selected, and
+  the row's icons look as they do today.
 - `docs/architecture/interface/list_view.md` describes how the selected title is emphasized and
   why its width must not change, and `docs/development/browser_tests.md` describes the new spec.
 
@@ -72,14 +79,20 @@ Not covered by the scripts: annotation rows, the restored list, and rendering in
 view. Check them in the running app. Also check that the selected title is heavier on macOS 14, or
 report that no such system was available.
 
+The Sidebar's tests were written after the claim, in the project's `e2e/sidebar-stability.spec.ts`:
+
+- `selecting a Collection moves nothing in its row`, and the same while the library filter is on
+- `opening a Favorites folder moves nothing in its row`
+- `a selected Collection's name is heavier in light`, and the same in dark, on a Mac only
+
 ## Out of scope
 
-- The selected Sidebar row. Its semibold name stays on one line.
 - The line with the date and site, which
   [its own story](../list-date-and-site-wrap/README.md) keeps on one line. The two stories can
   land in either order.
 
 ## References
 
+- `src/components/sidebar/Sidebar.module.css` and `FavoriteTree.module.css`
 - `src/components/list/EntityList.module.css`, `EntityListRow.tsx`, and `RestoredList.tsx`
 - [ListView behavior](https://github.com/reedable/xaga/blob/main/docs/architecture/interface/list_view.md)
