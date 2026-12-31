@@ -25,18 +25,8 @@ nothing under Related and Topics (`Inspector.tsx`). The panel shows all three.
 
 ## Development style
 
-**Rapid iteration** is the chosen style. The scripts show that the article is laid out once, but only a
-person can judge how that change looks beside the moving panel.
-
-Points to judge:
-
-- **Does the article's change of width look right with the panel's motion?** Its text moves sideways and
-  wraps again in one step.
-  - Build first: in both directions, the article takes its final width when the motion starts, and the
-    panel slides over the space with the timing of `useLayoutMotion`.
-  - To see it: run `npm run dev` with Reduce Motion off, open a long article in a window at least
-    1440 px wide, and press the button several times. Do the same with Search while the Inspector is
-    hidden.
+**Rapid iteration** was the chosen style. No points to judge remain. The user judged the motion in the
+running app and accepted it.
 
 ## Sequencing
 
@@ -69,7 +59,9 @@ state and action of this button from the same code.
 
 - Showing or hiding the Inspector lays out the article once, and the Inspector's content keeps its full
   width while the panel moves.
-- The panel uses the timing of `useLayoutMotion`. With reduced motion, the change is immediate.
+- In both directions, the article takes its final width in one step when the motion starts, and the
+  panel slides over the space with the timing of `useLayoutMotion`. With reduced motion, the change is
+  immediate.
 - The article is not reloaded.
 - A hidden Inspector takes no focus and is hidden from screen readers.
 - When Search opens inline while the Inspector is hidden, the article gives it the same space, laid out
