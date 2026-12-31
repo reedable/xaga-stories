@@ -42,19 +42,21 @@ behavior.
 
 The items, in this order, with a divider between groups:
 
-1. **Back**, **Forward**, **Reload this page** (**Stop loading this page** during a load)
-2. **Show original site**, then **Summary** and **Reader** as a choice with the current view checked
+1. **Back**, **Forward**, **Reload This Page** (**Stop Loading This Page** during a load)
+2. **Show Original Site**, then **Summary** and **Reader** as a choice with the current view checked
 3. **Open in Default Browser**, **Show QR Code**
 4. **Add to Favorites** or **Remove from Favorites**, **Mark as Read** or **Mark as Unread**,
-   **Article comment and bookmark**, **Show article details**
+   **Article Comment and Bookmark…**, **Show Article Details**
 5. **Move to Trash**, or **Restore** for an article in Trash
-6. **Search library…**
+6. **Search Library…**
 
 - Each item has the same effect as its Toolbar control, including the dialog or popover it opens.
 - An item is absent when the Toolbar does not offer its control, and disabled when that control is
   disabled. This covers Trash, a read-only library, indexing off, an Inspector already beside the
   article, and Search already open.
-- The menu and the Toolbar take their labels, state, and actions from the same code.
+- The menu and the Toolbar take their state and actions from the same code. An item that repeats an
+  item of the Share menu also takes its label. An item for an icon button uses the words of its
+  tooltip, in the capitalization and with the ellipsis that Xaga's writing style sets for menu items.
 
 ### Documentation
 
@@ -85,9 +87,9 @@ The scripts run in Chromium with the capture platform. They do not cover the fol
 the running app:
 
 - Each row of the table above, and that **Open Frame in New Window** is gone.
-- **Reload this page**, **Stop loading this page**, **Show original site**, **Open in Default
-  Browser**, **Show QR Code**, both Favorites items, and **Search library…** from the menu.
-- **Show article details** in a narrow window, and the menu while the article is in a drawer.
+- **Reload This Page**, **Stop Loading This Page**, **Show Original Site**, **Open in Default
+  Browser**, **Show QR Code**, both Favorites items, and **Search Library…** from the menu.
+- **Show Article Details** in a narrow window, and the menu while the article is in a drawer.
 
 ## Compliance
 
