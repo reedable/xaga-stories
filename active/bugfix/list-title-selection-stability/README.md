@@ -33,7 +33,7 @@ selected title heavier without changing its width.
 
 ## Development style
 
-**Rapid iteration.** The tests show that nothing moves, but only a person can judge whether the
+**Rapid iteration**, chosen by the user, starting with `GRAD` 600. The tests show that nothing moves, but only a person can judge whether the
 title looks right.
 
 Points to judge:
