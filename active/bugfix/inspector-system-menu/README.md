@@ -30,6 +30,7 @@ section headers and the ListView's rows already prevent this where Xaga offers n
   row with the heading and the Close button.
 - The tag field keeps the system menu, which offers Paste. Selected text keeps it too, including a
   word that WebKit selects because of the click.
+- A tab's label cannot be selected, so a right-click on it does not open the system's text menu.
 - A tag keeps Xaga's menu, and the text fields of the dialogs that this menu opens keep the system
   menu. React passes events from those dialogs to the Inspector, although they are elsewhere in the
   page.
