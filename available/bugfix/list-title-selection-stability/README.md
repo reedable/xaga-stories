@@ -76,7 +76,7 @@ report that no such system was available.
 
 - The selected Sidebar row. Its semibold name stays on one line.
 - The line with the date and site, which
-  [its own story](../list-date-and-site-wrap/README.md) keeps on one line. The two stories can
+  [its own story](../../../active/bugfix/list-date-and-site-wrap/README.md) keeps on one line. The two stories can
   land in either order.
 
 ## References
