@@ -33,7 +33,13 @@ publisher JavaScript:
 
 Which of these the article's page did, if either, is not known. The record does not name the page.
 
-These do not match the record:
+The same gap can delay the site icon. In another load, the article was captured at 2,726 ms, and the
+window then opened the icon's address. `Finished` arrived at 2,831 ms without `page_load` or a
+loader `favicon` event, and the load waited until `favicon` recorded `article:timeout` at 10,089 ms.
+The address probably returned a web page: every image response tried in WebKit sent `load`, including
+broken and empty ones. The record does not name the type of the response.
+
+These do not match the first record:
 
 - A page that replaces its own document with `document.open()`. WebKit runs the capture script again,
   so `script` starts twice, and the capture succeeds.
@@ -54,6 +60,8 @@ These do not match the record:
   page that the window has since moved to, or treat the site icon's document as an article.
 - The check does not require `document.readyState` to be `complete`, because an open child frame
   keeps it at `interactive`.
+- When the site icon's address returns a page that finishes without `load`, the wait for the icon ends
+  with `article:favicon-not-image`, and the captured article is kept.
 - A page that WebKit never reports as finished is still captured at the article load timeout.
 - `docs/architecture/runtime/article_loading_diagnostics.md` describes what starts the capture, and
   what `page_load` means when the script did not receive `load`.
@@ -69,6 +77,8 @@ These fail until the story is implemented:
 - A page with a blocked `load` event is captured when it finishes, with its image and site icon.
 - A page with an open child frame is captured when it finishes, with its image and site icon.
 - A visible window with an open child frame is captured when its page finishes, with its image.
+- An article whose icon address returns a page with an open child frame is kept, and the wait for the
+  icon ends before the timeout. This case was added to the project's copy after the claim.
 
 These pass today and must keep passing:
 
