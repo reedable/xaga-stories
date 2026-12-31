@@ -40,8 +40,8 @@ Points to judge:
 
 ## Sequencing
 
-Claim this story after the [reader context menu story](../../../active/feature/reader-context-menu/README.md)
-lands. Its menu takes the state and action of this button from the same code.
+The article's context menu landed in [#354](https://github.com/reedable/xaga/pull/354). It takes the
+state and action of this button from the same code.
 
 ## Requirements
 
