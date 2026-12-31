@@ -3,9 +3,9 @@
 What can a compromised or malicious Feed server cause Xaga to request, and what
 can it observe? Revisit this question as Feed fetching and article loading evolve.
 
-[Close the display holes](../active/bugfix/sanitize-feed-data--display/) covers
+[Close the display holes](https://github.com/reedable/xaga/pull/334) covers
 how Xaga displays the values that a Feed server sends, and
-[Strip Feed data before saving it](../active/bugfix/sanitize-feed-data--capture/)
+[Strip Feed data before saving it](https://github.com/reedable/xaga/pull/335)
 covers saving them. One step remains, and it may not rely on the other two:
 sanitize every value again as untrusted data when reading it back.
 
