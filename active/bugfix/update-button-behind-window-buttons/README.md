@@ -20,7 +20,13 @@ Checked on `origin/main` at `c5a2b24f`.
 
 ## Development style
 
-**Agentic.** The place is decided, and the tests measure it.
+**Rapid iteration**, chosen by the user. The tests measure the place, but not how it looks.
+
+Points to judge:
+
+- **Does Update look right at the bottom of the Sidebar?** Build first: the small button, in the
+  place and with the spacing of **Updating…**. To see it, open the desktop app from `develop` when
+  the restored list is out of date, or use the capture platform as described above.
 
 ## Requirements
 
