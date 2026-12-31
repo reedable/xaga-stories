@@ -25,7 +25,7 @@ nothing under Related and Topics (`Inspector.tsx`). The panel shows all three.
 
 ## Development style
 
-**Rapid iteration** is recommended. The scripts show that the article is laid out once, but only a
+**Rapid iteration** is the chosen style. The scripts show that the article is laid out once, but only a
 person can judge how that change looks beside the moving panel.
 
 Points to judge:
