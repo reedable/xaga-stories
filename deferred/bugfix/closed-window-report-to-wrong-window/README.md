@@ -6,6 +6,8 @@ On macOS, the report that a window was destroyed can reach a different window. T
 then never cleaned up, and the new window is removed while it is in use. Make sure that each report
 reaches the window that closed.
 
+Deferred until Tauri releases its fix, [pull request 16891](https://github.com/tauri-apps/tauri/pull/16891).
+
 ### Evidence and examples
 
 The cause is in the windowing libraries. It is
@@ -47,7 +49,7 @@ XAGA_LOADER_ROUTING_DESTINATION=10.255.255.1:8080 cargo test -p xaga --test load
 
 ## Development style
 
-**Agentic.** Tests can show which window received the report, once the decision below is made.
+**Agentic.** Tests can show which window received the report.
 
 ## Requirements
 
@@ -55,25 +57,28 @@ XAGA_LOADER_ROUTING_DESTINATION=10.255.255.1:8080 cargo test -p xaga --test load
 - A window created after another one closes is not removed by the earlier window's report.
 - This holds for every window that Xaga opens, not only visible article windows.
 
-## Open decision
+## Decision
 
-How should Xaga get the fix?
+Wait for Tauri's fix and upgrade to it. The failure has not been seen in the app. A workaround in Xaga
+would add native code to remove later, and patching `tauri-runtime-wry` would add a second fork to
+maintain.
 
-- **Wait for Tauri.** [Pull request 16891](https://github.com/tauri-apps/tauri/pull/16891) keeps the
-  `NSWindow` alive until its event is handled. It was open on 2026-12-31, and a comment on it asks
-  for unique window ids instead. Xaga needs no code of its own, but the problem stays until Tauri
-  releases a fix and Xaga upgrades to it.
-- **Keep the window alive in Xaga.** Xaga holds its own reference to each `NSWindow` until that
-  window's `Destroyed` event arrives. The issue's reproduction uses this workaround, and it stopped
-  the failure there. It has not been tried in Xaga. It needs no fork, but adds native code to remove
-  after Tauri's fix.
-- **Patch `tauri-runtime-wry`.** Xaga carries the pull request's change in a fork, as it does for
-  Wry. This fixes the cause, but adds a second fork to maintain. `wry_pdf_routing.md` says that no
-  Tauri source modifications are involved.
+## When to resume
+
+Resume when a Tauri release fixes
+[issue 16717](https://github.com/tauri-apps/tauri/issues/16717). On 2026-12-31 the issue and pull
+request 16891 were both open. The pull request keeps the `NSWindow` alive until its event is handled. A
+maintainer's comment asks for unique window ids instead, so the fix may arrive in another pull request.
+
+Reconsider the decision if the failure is seen in the app, or if Tauri declines to fix the issue.
+
+Until then, `loader_lifecycle_webview` can fail with `timed out: proxy owner released`.
 
 ## Remaining work
 
-- Script the story's tests after the decision.
+- Upgrade Tauri to the release that has the fix.
+- Script the story's tests.
+- Repeat the `loader_lifecycle_webview` command above, and confirm that no report is misdirected.
 
 ## References
 
