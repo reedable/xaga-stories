@@ -39,6 +39,8 @@ destination and confirm any boundary in the bundled app.
 - Cover HTTP and HTTPS, IPv4 and IPv6 loopback, alternate address representations,
   localhost names, and hostnames resolving to loopback. Exercise navigation,
   redirects, child frames, images, fetch, and WebSocket requests.
+- Cover this Mac's own network addresses, such as its Wi-Fi address. Loader requests
+  to that address also bypassed the proxy.
 - Verify the full bundled main/settings UI separately. Extend beyond the SVG
   fixture to other request mechanisms, including fetch and navigation; preserve
   the intentional IPC exception.
