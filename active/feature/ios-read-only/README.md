@@ -5,8 +5,8 @@
 Run Xaga on iPhone and iPad as a read-only app. The user copies a library from a Mac, then browses,
 reads, and searches it. Nothing on the device changes the library.
 
-**Claimed on 2027-01-01, before its scope is settled.** The user first reevaluates whether to build
-it, and at what scope. Do not implement it before then.
+The user reevaluated the story on 2027-01-01 and kept its scope. The simulator comes before a
+device, because it needs no signing or phone setup.
 
 ### Evidence and examples
 
@@ -40,11 +40,13 @@ Points to judge:
 ## Sequencing
 
 The stories that had to land first are merged in
-[#368](https://github.com/reedable/xaga/pull/368). Next, the user reevaluates this story.
+[#368](https://github.com/reedable/xaga/pull/368). The core must work in the simulator before work on
+the app starts.
 
 ## Requirements
 
-- First, compile `xaga-core` for iOS, and run a search on a device. Stop and report if either fails.
+- First, compile `xaga-core` for the iOS simulator, and run a search there. Then run the same search
+  on a device. Stop and report if any of these fails.
 - `src-tauri` builds the iPhone and iPad app. It installs on the user's own device with a free
   Apple ID.
 - The user copies a library, with its index, and the embedding model to the device by cable. Xaga
