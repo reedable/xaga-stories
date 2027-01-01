@@ -13,6 +13,7 @@ it instead. On iOS, Xaga may not have permission to write beside the library.
 
 - **Backup and Upgrade** opens a folder picker before it starts. On macOS, the picker starts in the
   folder that holds the library.
+- Rust opens the folder picker, so the interface never supplies a path.
 - Xaga saves the backup in the chosen folder, with the same name and contents as today.
 - Canceling the picker starts neither the backup nor the upgrade.
 - Xaga refuses a folder inside the library, and asks again.
