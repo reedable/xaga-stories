@@ -5,9 +5,8 @@
 Run Xaga on iPhone and iPad as a read-only app. The user copies a library from a Mac, then browses,
 reads, and searches it. Nothing on the device changes the library.
 
-**Deferred on purpose.** The user plans to pick this up, but will first reevaluate whether to build
-it, and at what scope, after the stories in [Sequencing](#sequencing) land. Do not refine or
-implement it before then.
+**Claimed on 2027-01-01, before its scope is settled.** The user first reevaluates whether to build
+it, and at what scope. Do not implement it before then.
 
 ### Evidence and examples
 
