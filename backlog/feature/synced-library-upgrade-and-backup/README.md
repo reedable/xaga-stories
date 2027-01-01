@@ -35,10 +35,9 @@ once the open decisions are made.
 
 ## Sequencing
 
-1. [Separate a library's location from its files](../../../active/feature/library-location/README.md)
-   lets Xaga tell what kind of location a library has. It leaves backup and upgrade as they are.
-2. Support for opening a library in iCloud, which has no story yet.
-3. This story. It must land before Xaga offers to upgrade a library in iCloud.
+1. Support for opening a library in iCloud, which has no story yet. It can build on
+   [`LibraryLocation`](https://github.com/reedable/xaga/blob/main/docs/architecture/library/library_layout.md#library-location).
+2. This story. It must land before Xaga offers to upgrade a library in iCloud.
 
 ## Requirements
 
@@ -74,7 +73,8 @@ once the open decisions are made.
 
 ## Out of scope
 
-- Where a backup is kept. See [Ask where to keep the backup](../../../active/feature/choose-backup-folder/README.md).
+- Where a backup is kept. See
+  [Ask where to keep the library backup](https://github.com/reedable/xaga/pull/369).
 - Opening a library in iCloud, and everyday reading and writing there.
 - Merging edits that two devices made to the same file.
 

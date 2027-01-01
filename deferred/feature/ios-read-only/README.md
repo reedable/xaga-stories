@@ -40,12 +40,8 @@ Points to judge:
 
 ## Sequencing
 
-1. [Separate desktop code from shared app code](../../../active/feature/desktop-module-layout/README.md),
-   which this story needs.
-2. [Ask where to keep the backup](../../../active/feature/choose-backup-folder/README.md) and
-   [Separate a library's location from its files](../../../active/feature/library-location/README.md),
-   which the user wants to land first.
-3. The user reevaluates this story.
+The stories that had to land first are merged in
+[#368](https://github.com/reedable/xaga/pull/368). Next, the user reevaluates this story.
 
 ## Requirements
 
