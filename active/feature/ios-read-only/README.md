@@ -5,25 +5,27 @@
 Run Xaga on iPhone and iPad as a read-only app. The user copies a library from a Mac, then browses,
 reads, and searches it. Nothing on the device changes the library.
 
-The user reevaluated the story on 2027-01-01 and kept its scope. The simulator comes before a
-device, because it needs no signing or phone setup.
+The user reevaluated the story on 2027-01-01 and kept its scope. The app is built and
+judged in the simulator first. The user decides when to test on a device.
 
 ### Evidence and examples
 
-Found in Xaga at `566a9804` by reading code and package sources. Nothing has been compiled for iOS.
+Found in Xaga at `566a9804` by reading code and package sources, except where noted.
 
 - **Read-only mode exists.** It opens the index without changing it, and starts neither the library
   writer nor recovery, which reads every article file. Lists, saved articles, and search work.
 - **Xaga is read-only only when it cannot write.** It becomes writable when the library version
   matches and the lock is free. iOS needs a fixed read-only setting.
-- **ONNX Runtime:** the pinned `ort-sys` 2.0.0-rc.4 lists no iOS library. Two routes exist:
-  - Microsoft's `onnxruntime-c` 1.18.0 for iOS, linked through `ORT_LIB_LOCATION`. It leaves macOS
-    unchanged, so try it first. On 2027-01-01 its download host presented a certificate for a
-    different name, so the library was not inspected.
-  - `ort-sys` 2.0.0-rc.15 lists libraries for iOS devices and the simulator. It needs a newer
-    `fastembed`, which also changes macOS.
-- **LanceDB:** `lance-linalg` and `lance-core` 9.0.0 contain iOS code for arm64. Whether the locked
-  version builds or runs there is unknown.
+- **The core works in the simulator.** On 2027-01-01, `xaga-core` at `e957005b` compiled for
+  `aarch64-apple-ios-sim` without changes. A debug program opened a copied library of eight
+  articles read-only, in an iOS 27.3 simulator, and searched it. It returned the same results and
+  scores as on macOS, and left every library file unchanged. It ran outside an app, so the iOS app
+  sandbox is untested. So is a physical device.
+- **ONNX Runtime:** the pinned `ort-sys` 2.0.0-rc.4 lists no iOS library. Microsoft's
+  `onnxruntime-c` 1.18.0 can no longer be downloaded. The search used the 1.31.0 simulator library
+  that `ort-sys` 2.0.0-rc.15 lists, checked against the SHA-256 in that package. It was linked
+  through `ORT_LIB_LOCATION` with the CoreML framework, so macOS keeps its version. The same package
+  lists a device library.
 
 ## Development style
 
@@ -45,8 +47,10 @@ the app starts.
 
 ## Requirements
 
-- First, compile `xaga-core` for the iOS simulator, and run a search there. Then run the same search
-  on a device. Stop and report if any of these fails.
+- First, compile `xaga-core` for the iOS simulator, and run a search there. Then build the app and
+  open a copied library in the simulator. Stop and report if either fails.
+- Nothing is installed on a physical device until the user asks for it. The story is not complete
+  without that test.
 - `src-tauri` builds the iPhone and iPad app. It installs on the user's own device with a free
   Apple ID.
 - The user copies a library, with its index, and the embedding model to the device by cable. Xaga
