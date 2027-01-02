@@ -59,8 +59,7 @@ the app starts.
 - The user can browse Feeds, Topics, Tags, and All Items, read saved articles, and search.
 - Controls that change the library or load web pages are hidden or disabled. An article that is not
   saved says that it cannot be opened on this device.
-- The macOS app is unchanged, and its release process does not build iOS. Pull requests check that
-  the iOS code compiles.
+- The macOS release process does not build iOS. Pull requests check that the iOS code compiles.
 
 ## Out of scope
 
